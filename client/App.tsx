@@ -12,6 +12,7 @@ import JAideUnProche from "./pages/JAideUnProche";
 import LaBlouseCoala from "./pages/LaBlouseCoala";
 import Faq from "./pages/Faq";
 import PreuvesResultats from "./pages/PreuvesResultats";
+import JEquipeUneEquipe from "./pages/JEquipeUneEquipe";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -29,6 +30,7 @@ const App = () => (
             <Route path="/la-blouse-coala" element={<LaBlouseCoala />} />
             <Route path="/faq" element={<Faq />} />
             <Route path="/preuves-resultats" element={<PreuvesResultats />} />
+            <Route path="/j-equipe-une-equipe" element={<JEquipeUneEquipe />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
