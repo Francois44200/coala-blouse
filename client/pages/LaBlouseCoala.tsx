@@ -1,0 +1,591 @@
+import { useState, useEffect } from "react";
+import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
+import { NavBar } from "@/components/coala/NavBar";
+import { Footer } from "@/components/coala/Footer";
+
+/* ── Icons ── */
+const CartIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M3 4h2l2.5 12.5a2 2 0 0 0 2 1.5h7.5a2 2 0 0 0 2-1.6L21 8H6" />
+    <circle cx="9" cy="21" r="1.4" /><circle cx="18" cy="21" r="1.4" />
+  </svg>
+);
+
+const ArrowIcon = ({ className = "" }: { className?: string }) => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+);
+
+const CheckIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 12.5l5 5L20 6" />
+  </svg>
+);
+
+const PlusIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+);
+
+const MinusIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+    <path d="M5 12h14" />
+  </svg>
+);
+
+const QuoteIcon = () => (
+  <svg width="32" height="24" viewBox="0 0 32 24" fill="currentColor" aria-hidden="true">
+    <path d="M0 24V13C0 5.8 4.5 1 11 0v4C8 5 6 7.5 6 11h5v13H0zm17 0V13c0-7.2 4.5-12 11-13v4c-3 1-5 3.5-5 7h5v13H17z" />
+  </svg>
+);
+
+/* ── Placeholder image ── */
+function PlaceholderImg({ label, tone = "cream", ratio = "4 / 5" }: { label: string; tone?: string; ratio?: string }) {
+  const palettes: Record<string, { bg: string; stripe: string }> = {
+    cream:  { bg: "#FBF7EE", stripe: "rgba(15,39,71,0.06)" },
+    navy:   { bg: "#0F2747", stripe: "rgba(255,255,255,0.06)" },
+    blue:   { bg: "#DCEAFF", stripe: "rgba(15,39,71,0.06)" },
+    accent: { bg: "#F4DDCD", stripe: "rgba(15,39,71,0.06)" },
+  };
+  const p = palettes[tone] ?? palettes.cream;
+  return (
+    <div style={{
+      aspectRatio: ratio,
+      width: "100%",
+      borderRadius: "var(--r-lg)",
+      overflow: "hidden",
+      background: `repeating-linear-gradient(135deg, ${p.bg} 0 14px, ${p.stripe} 14px 15px)`,
+      display: "flex",
+      alignItems: "flex-end",
+      padding: "18px",
+    }}>
+      <span style={{
+        display: "inline-flex", alignItems: "center", gap: "8px",
+        fontFamily: "ui-monospace, monospace", fontSize: "11px", letterSpacing: "0.04em",
+        background: "rgba(245,240,230,0.88)", backdropFilter: "blur(6px)",
+        padding: "6px 10px", borderRadius: "999px",
+        border: "1px solid rgba(15,39,71,0.12)", color: "#2A3B53",
+      }}>
+        <b style={{ padding: "2px 6px", borderRadius: "4px", background: "#2A3B53", color: "#FBF7EE", fontSize: "10px" }}>IMG</b>
+        {label}
+      </span>
+    </div>
+  );
+}
+
+/* ── Reveal hook ── */
+function useReveal() {
+  useEffect(() => {
+    const els = document.querySelectorAll(".c-reveal");
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("c-reveal--in"); }),
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+}
+
+/* ── JSON-LD ── */
+const productJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: "Blouse COALA — aide au transfert",
+  description: "Blouse de transfert réutilisable avec quatre zones de prise renforcées. Tissu certifié EN ISO 13688, lavable 200 cycles. Tailles XS à XXL. Conçue et fabriquée en France par Connect Link.",
+  brand: { "@type": "Brand", name: "Connect Link" },
+  manufacturer: {
+    "@type": "Organization",
+    name: "Connect Link",
+    url: "https://connectlink.fr",
+    address: { "@type": "PostalAddress", addressLocality: "Roubaix", addressCountry: "FR" },
+  },
+  offers: {
+    "@type": "Offer",
+    url: "https://shop.connectlink.fr",
+    priceCurrency: "EUR",
+    price: "189",
+    availability: "https://schema.org/InStock",
+    eligibleRegion: "FR",
+  },
+};
+
+/* ============================================================
+   ProductBuy — gallery + purchase panel
+   ============================================================ */
+function ProductBuy() {
+  const views = [
+    { label: "blouse · vue de face", tone: "navy" },
+    { label: "blouse · vue de dos", tone: "cream" },
+    { label: "zones de prise · détail", tone: "accent" },
+    { label: "plan technique", tone: "blue" },
+  ];
+  const [active, setActive] = useState(0);
+  const sizes = ["XS", "S", "M", "L", "XL", "XXL"];
+  const [size, setSize] = useState("M");
+  const colors = [
+    { id: "navy", label: "Marine", hex: "#0F2747" },
+    { id: "sable", label: "Sable", hex: "#E8DEC9" },
+    { id: "terra", label: "Terracotta", hex: "#C97A52" },
+  ];
+  const [color, setColor] = useState("navy");
+  const activeColor = colors.find((c) => c.id === color)!;
+
+  return (
+    <section className="c-section-pad fp-buy" id="acheter">
+      <div className="c-container">
+        <div className="fp-buy-grid">
+          {/* Gallery */}
+          <div className="fp-gallery c-reveal">
+            <div style={{ position: "relative" }}>
+              <PlaceholderImg label={views[active].label} tone={views[active].tone} ratio="4 / 5" />
+              <div className="fp-gallery-id">
+                COALA · réf. CL-B137-{color.toUpperCase()}-{size}
+              </div>
+            </div>
+            <div className="fp-thumbs" role="group" aria-label="Vues du produit">
+              {views.map((v, i) => (
+                <button
+                  key={i}
+                  className={`fp-thumb${i === active ? " fp-thumb--active" : ""}`}
+                  onClick={() => setActive(i)}
+                  aria-label={v.label}
+                  aria-pressed={i === active}
+                >
+                  <PlaceholderImg label={v.label} tone={v.tone} ratio="1 / 1" />
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Info panel */}
+          <div className="fp-info c-reveal" style={{ transitionDelay: "120ms" }}>
+            <p className="c-eyebrow"><span className="c-dot" />Blouse de transfert · réutilisable</p>
+            <h1 className="c-h1" style={{ marginTop: 14 }}>La blouse <em>COALA</em></h1>
+            <p className="c-lede" style={{ marginTop: 20 }}>
+              Une blouse textile pensée pour le transfert. Quatre zones de prise renforcées,
+              une coupe qui respecte la dignité de la personne accompagnée, un tissu certifié,
+              lavable jusqu'à 200 cycles.
+            </p>
+
+            <div className="fp-price">
+              <span className="fp-price-amount">189 €</span>
+              <span className="fp-price-meta">TTC · livraison France offerte dès 1 unité</span>
+            </div>
+
+            <div className="fp-selectors">
+              {/* Size */}
+              <div className="fp-selector-row">
+                <div className="fp-selector-label">
+                  <span>Taille</span>
+                  <a href="#guide" className="fp-selector-help">Guide des tailles ↗</a>
+                </div>
+                <div className="fp-size-grid" role="group" aria-label="Choisir une taille">
+                  {sizes.map((s) => (
+                    <button
+                      key={s}
+                      className={`fp-size-btn${s === size ? " fp-size-btn--active" : ""}`}
+                      onClick={() => setSize(s)}
+                      aria-pressed={s === size}
+                    >
+                      {s}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Color */}
+              <div className="fp-selector-row">
+                <div className="fp-selector-label">
+                  <span>Couleur · {activeColor.label}</span>
+                </div>
+                <div className="fp-color-row" role="group" aria-label="Choisir une couleur">
+                  {colors.map((c) => (
+                    <button
+                      key={c.id}
+                      className={`fp-color-btn${c.id === color ? " fp-color-btn--active" : ""}`}
+                      onClick={() => setColor(c.id)}
+                      aria-pressed={c.id === color}
+                      aria-label={c.label}
+                    >
+                      <span className="fp-color-swatch" style={{ background: c.hex }} />
+                      <span>{c.label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="fp-ctas">
+              <a
+                href="https://shop.connectlink.fr"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="c-btn c-btn--primary c-btn--lg fp-cta-primary"
+              >
+                <CartIcon /> Commander sur la boutique
+              </a>
+              <Link to="/devis" className="c-btn c-btn--secondary c-btn--lg">
+                Devis pour un établissement
+              </Link>
+            </div>
+
+            <ul className="fp-reassurance" aria-label="Garanties">
+              <li><CheckIcon /> Livraison 48-72h · France métropolitaine</li>
+              <li><CheckIcon /> Retour gratuit sous 30 jours</li>
+              <li><CheckIcon /> Conçu &amp; fabriqué à Roubaix</li>
+              <li><CheckIcon /> Tissu certifié <code className="fp-code">EN ISO 13688</code></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   FeatureGrid — 4 technical innovations
+   ============================================================ */
+function FeatureGrid() {
+  const features = [
+    {
+      tag: "01 · Zones de prise",
+      title: "Quatre poignées renforcées, ergonomiques",
+      body: "Positionnées aux épaules, aux flancs et au bassin. Coutures triples, doublure technique pour absorber la charge sans déformer le textile.",
+      tone: "navy",
+      label: "zones de prise · macro",
+    },
+    {
+      tag: "02 · Coupe",
+      title: "Une enveloppe qui respecte la pudeur",
+      body: "Coupe en H, ouverture latérale repliable. La personne accompagnée garde ses vêtements ; la blouse s'enfile et se retire en moins de 30 secondes.",
+      tone: "cream",
+      label: "coupe · enfilage",
+    },
+    {
+      tag: "03 · Tissu",
+      title: "Polyester technique 240 g/m²",
+      body: "Résistant à 200 cycles de lavage à 90°. Anti-bactérien, anti-statique, séchage rapide. Certification EN ISO 13688.",
+      tone: "blue",
+      label: "tissu · trame",
+    },
+    {
+      tag: "04 · Tailles",
+      title: "Six tailles, ajustement minute",
+      body: "Du XS au XXL. Cordons d'ajustement intégrés pour une prise en main immédiate, quel que soit le morphotype de la personne accompagnée.",
+      tone: "accent",
+      label: "ajustement · cordons",
+    },
+  ];
+
+  return (
+    <section className="c-section-pad-lg fp-features" id="features">
+      <div className="c-container">
+        <div className="c-reveal" style={{ maxWidth: "760px" }}>
+          <p className="c-eyebrow"><span className="c-dot" />Conçue par des aidants, pour des aidants</p>
+          <h2 className="c-h1" style={{ marginTop: 18, maxWidth: "22ch" }}>
+            Quatre choix techniques,<br />une seule <em>intention</em>.
+          </h2>
+        </div>
+
+        <div className="fp-features-grid">
+          {features.map((f, i) => (
+            <article key={i} className="fp-feat c-reveal" style={{ transitionDelay: `${i * 80}ms` }}>
+              <PlaceholderImg label={f.label} tone={f.tone} ratio="4 / 3" />
+              <div>
+                <p className="fp-feat-tag">{f.tag}</p>
+                <h3 className="c-h3 fp-feat-title">{f.title}</h3>
+                <p className="fp-feat-text">{f.body}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   CompareTable — COALA vs alternatives
+   ============================================================ */
+function CompareTable() {
+  const rows = [
+    { label: "Geste de transfert", coala: "4 points de prise renforcés", drap: "Improvisation textile", blouse: "Aucun point dédié" },
+    { label: "Préservation de la dignité", coala: "Coupe respectueuse, vêtements gardés", drap: "Variable", blouse: "Variable" },
+    { label: "Effort lombaire mesuré", coala: "−42% (étude pilote)", drap: "Référence", blouse: "Comparable au drap" },
+    { label: "Réutilisation", coala: "200+ cycles · 90°C", drap: "Indéfini", blouse: "Usage unique fréquent" },
+    { label: "Certification", coala: "EN ISO 13688 · Made in France", drap: "Aucune spécifique", blouse: "Variable" },
+    { label: "Coût sur 3 ans (5 aidants)", coala: "~189 € · une fois", drap: "~0 €", blouse: "~640 € · consommables" },
+  ];
+
+  return (
+    <section className="c-section-pad-lg" id="comparatif">
+      <div className="c-container">
+        <div className="c-reveal" style={{ maxWidth: "760px" }}>
+          <p className="c-eyebrow"><span className="c-dot" />Pourquoi pas un drap ou une blouse classique ?</p>
+          <h2 className="c-h1" style={{ marginTop: 18 }}>
+            Le geste de transfert<br />mérite son <em>outil dédié</em>.
+          </h2>
+          <p className="c-lede" style={{ marginTop: 24 }}>
+            On a comparé COALA aux deux pratiques les plus répandues sur le terrain. Voilà ce que ça donne en usage réel.
+          </p>
+        </div>
+
+        <div className="fp-compare-table c-reveal" style={{ marginTop: 48 }}>
+          <div className="fp-compare-row fp-compare-head" role="row">
+            <div className="fp-compare-cell fp-compare-cell--label" role="columnheader" />
+            <div className="fp-compare-cell fp-compare-cell--coala" role="columnheader">
+              <div className="fp-compare-brand fp-compare-brand--accent">COALA</div>
+              <div className="fp-compare-sub">Blouse de transfert</div>
+            </div>
+            <div className="fp-compare-cell" role="columnheader">
+              <div className="fp-compare-brand">Drap de transfert</div>
+              <div className="fp-compare-sub">Pratique courante</div>
+            </div>
+            <div className="fp-compare-cell" role="columnheader">
+              <div className="fp-compare-brand">Blouse classique</div>
+              <div className="fp-compare-sub">Médicale ou tissu</div>
+            </div>
+          </div>
+          {rows.map((row, i) => (
+            <div key={i} className="fp-compare-row" role="row">
+              <div className="fp-compare-cell fp-compare-cell--label" role="rowheader">{row.label}</div>
+              <div className="fp-compare-cell fp-compare-cell--coala" role="cell">{row.coala}</div>
+              <div className="fp-compare-cell" role="cell">{row.drap}</div>
+              <div className="fp-compare-cell" role="cell">{row.blouse}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   TechSpecs — specs list + size guide
+   ============================================================ */
+function TechSpecs() {
+  const specs = [
+    { label: "Composition", value: "Polyester technique 240 g/m² · doublure renforcée" },
+    { label: "Tailles disponibles", value: "XS · S · M · L · XL · XXL" },
+    { label: "Coloris", value: "Marine · Sable · Terracotta" },
+    { label: "Lavage", value: "Machine 90°C · séchage tambour autorisé" },
+    { label: "Cycles de lavage", value: "200+ avant remplacement" },
+    { label: "Certifications", value: "EN ISO 13688 · OEKO-TEX Standard 100" },
+    { label: "Fabrication", value: "Atelier de Roubaix · Connect Link · France" },
+    { label: "Garantie", value: "24 mois · échange ou remboursement" },
+  ];
+
+  const sizeRows = [
+    { size: "XS",  poids: "40–50 kg",   taille: "< 1,55 m",      tour: "78–86 cm" },
+    { size: "S",   poids: "50–60 kg",   taille: "1,55–1,65 m",   tour: "86–94 cm" },
+    { size: "M",   poids: "60–75 kg",   taille: "1,65–1,75 m",   tour: "94–102 cm" },
+    { size: "L",   poids: "75–90 kg",   taille: "1,75–1,85 m",   tour: "102–110 cm" },
+    { size: "XL",  poids: "90–105 kg",  taille: "1,80–1,90 m",   tour: "110–120 cm" },
+    { size: "XXL", poids: "105–125 kg", taille: "> 1,85 m",      tour: "120–132 cm" },
+  ];
+
+  return (
+    <section className="c-section-pad-lg fp-specs-section" id="specs">
+      <div className="c-container">
+        <div className="fp-specs-grid">
+          <div className="c-reveal">
+            <p className="c-eyebrow"><span className="c-dot" />Spécifications techniques</p>
+            <h2 className="c-h2" style={{ marginTop: 14 }}>Tout, sans superflu.</h2>
+            <dl className="fp-specs-list">
+              {specs.map((s, i) => (
+                <div key={i} className="fp-specs-item">
+                  <dt>{s.label}</dt>
+                  <dd>{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <a href="#" className="c-btn c-btn--ghost" style={{ marginTop: 24 }}>
+              Télécharger la fiche technique (PDF) <ArrowIcon className="c-arr" />
+            </a>
+          </div>
+
+          <div className="c-reveal" id="guide" style={{ transitionDelay: "120ms" }}>
+            <p className="c-eyebrow"><span className="c-dot" />Guide des tailles</p>
+            <h2 className="c-h2" style={{ marginTop: 14 }}>Choisir la bonne taille.</h2>
+            <p className="fp-size-intro">
+              Mesurez la <em>personne accompagnée</em>, jamais l'aidant.
+              En cas de doute entre deux tailles, préférez la plus grande.
+            </p>
+            <div className="fp-size-table" style={{ marginTop: 28 }} role="table" aria-label="Guide des tailles COALA">
+              <div className="fp-size-thead" role="row">
+                <div role="columnheader">Taille</div>
+                <div role="columnheader">Poids</div>
+                <div role="columnheader">Stature</div>
+                <div className="fp-size-col-hide" role="columnheader">Tour de poitrine</div>
+              </div>
+              {sizeRows.map((r, i) => (
+                <div key={i} className="fp-size-row" role="row">
+                  <div role="cell"><span className="fp-size-tag">{r.size}</span></div>
+                  <div role="cell">{r.poids}</div>
+                  <div role="cell">{r.taille}</div>
+                  <div className="fp-size-col-hide" role="cell">{r.tour}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   PullQuote — testimonial
+   ============================================================ */
+function PullQuote() {
+  return (
+    <section className="fp-pull c-section-pad">
+      <div className="c-container">
+        <figure className="fp-pull-figure c-reveal">
+          <QuoteIcon />
+          <blockquote className="fp-pull-text">
+            Je m'occupe de mon mari depuis quatre ans. La première fois que j'ai utilisé COALA pour
+            le transfert lit-fauteuil, j'ai compris que je n'avais pas besoin de devenir kiné. Juste
+            d'un outil pensé pour mon corps à moi.
+          </blockquote>
+          <figcaption>
+            <div className="fp-pull-name">Hélène, 67 ans</div>
+            <div className="fp-pull-role">Aidante familiale · Nantes</div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   ProductFAQ — 5 accordion items
+   ============================================================ */
+function ProductFAQ() {
+  const items = [
+    {
+      q: "COALA convient-elle à mon proche ?",
+      a: "COALA est adaptée à toute personne nécessitant une aide au transfert, du XS au XXL, valide ou semi-valide. Pour les pathologies spécifiques (escarres avancées, post-opératoire récent), demandez l'avis de l'équipe soignante.",
+    },
+    {
+      q: "Combien de temps dure une blouse ?",
+      a: "En usage domestique (1-2 transferts/jour) : 4-6 ans. En usage professionnel (10-15 transferts/jour) : 18-24 mois. Le tissu résiste à 200+ cycles de lavage à 90°C.",
+    },
+    {
+      q: "Est-ce remboursé par la sécu ou la mutuelle ?",
+      a: "COALA n'est pas un dispositif médical inscrit à la LPP. En revanche, plusieurs aides existent : APA, PCH, crédit d'impôt aidants. Voir notre page FAQ pour le détail.",
+    },
+    {
+      q: "Puis-je essayer avant d'acheter ?",
+      a: "Pas d'essai mais retour gratuit sous 30 jours, sans condition. La blouse vous est livrée sous emballage scellé pour préserver l'hygiène.",
+    },
+    {
+      q: "Comment laver la blouse ?",
+      a: "Machine 90°C, lessive standard, séchage tambour autorisé. Pas d'adoucissant (réduit la résistance des coutures). Pas de blanchiment au chlore.",
+    },
+  ];
+  const [openIdx, setOpenIdx] = useState<number | null>(0);
+
+  return (
+    <section className="c-section-pad-lg" id="faq">
+      <div className="c-container">
+        <div className="fp-faq-grid">
+          <div className="fp-faq-header c-reveal">
+            <p className="c-eyebrow"><span className="c-dot" />Questions sur la blouse</p>
+            <h2 className="c-h1" style={{ marginTop: 18 }}>
+              Cinq questions<br />qu'on nous pose<br />le <em>plus souvent</em>.
+            </h2>
+            <Link to="/faq" className="c-btn c-btn--ghost" style={{ marginTop: 24 }}>
+              Voir toutes les questions <ArrowIcon className="c-arr" />
+            </Link>
+          </div>
+
+          <div className="fp-faq-list c-reveal" style={{ transitionDelay: "120ms" }}>
+            {items.map((item, i) => (
+              <div key={i} className="fp-faq-item">
+                <button
+                  className="fp-faq-summary"
+                  onClick={() => setOpenIdx(openIdx === i ? null : i)}
+                  aria-expanded={openIdx === i}
+                >
+                  <span>{item.q}</span>
+                  <span className={`fp-faq-icon${openIdx === i ? " fp-faq-icon--open" : ""}`}>
+                    {openIdx === i ? <MinusIcon /> : <PlusIcon />}
+                  </span>
+                </button>
+                {openIdx === i && (
+                  <p className="fp-faq-answer">{item.a}</p>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   CrossLink — navigation cards to other pages
+   ============================================================ */
+function CrossLink() {
+  const items = [
+    { eyebrow: "Étape suivante", title: "Comment ça marche, concrètement ?", to: "/comment-ca-marche" },
+    { eyebrow: "Vous équipez une équipe ?", title: "Devis pour établissement", to: "/devis" },
+    { eyebrow: "Avis terrain", title: "Lire les témoignages", to: "/preuves-resultats" },
+  ];
+
+  return (
+    <section className="fp-crosslink">
+      <div className="fp-crosslink-grid">
+        {items.map((item, i) => (
+          <Link key={i} to={item.to} className="fp-crosslink-card c-reveal" style={{ transitionDelay: `${i * 60}ms` }}>
+            <div>
+              <div className="fp-crosslink-eyebrow">{item.eyebrow}</div>
+              <div className="fp-crosslink-title">{item.title}</div>
+            </div>
+            <div className="fp-crosslink-arrow" aria-hidden="true">
+              <ArrowIcon className="c-arr" />
+            </div>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   Page root
+   ============================================================ */
+export default function LaBlouseCoala() {
+  useReveal();
+
+  return (
+    <div className="coala-page">
+      <Helmet>
+        <title>COALA — La blouse de transfert · Fiche produit</title>
+        <meta
+          name="description"
+          content="Découvrez la blouse COALA en détail : quatre zones de prise renforcées, tissu certifié, tailles XS à XXL. Conçue et fabriquée en France par Connect Link."
+        />
+        <link rel="canonical" href="https://connectlink.fr/la-blouse-coala" />
+        <script type="application/ld+json">{JSON.stringify(productJsonLd)}</script>
+      </Helmet>
+
+      <NavBar />
+      <main>
+        <ProductBuy />
+        <FeatureGrid />
+        <CompareTable />
+        <TechSpecs />
+        <PullQuote />
+        <ProductFAQ />
+        <CrossLink />
+      </main>
+      <Footer />
+    </div>
+  );
+}
