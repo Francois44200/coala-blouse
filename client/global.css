@@ -274,6 +274,8 @@
 .c-logo__dot { width: 23px; height: 23px; border-radius: 999px; background: var(--navy); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .c-logo__inner { width: 9px; height: 9px; border-radius: 999px; background: var(--accent); display: block; }
 .c-logo__text { font-family: var(--font-sans); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; }
+.c-logo__img { height: 36px; width: auto; display: block; object-fit: contain; }
+.c-logo__img--footer { height: 36px; filter: brightness(0) invert(1); }
 
 /* Footer */
 .c-footer { background: var(--ink); color: rgba(245,240,230,0.78); padding: 96px 0 32px; margin-top: 80px; }

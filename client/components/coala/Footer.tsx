@@ -13,10 +13,11 @@ export function Footer() {
         <div className="c-footer__top">
           <div>
             <Link to="/" className="c-logo" aria-label="COALA — Accueil">
-              <span className="c-logo__dot" aria-hidden="true">
-                <span className="c-logo__inner" />
-              </span>
-              <span className="c-logo__text">coala</span>
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F7f3fd0e9681546ce9fd0e48acbb6e02b?format=webp&width=800&height=1200"
+                alt="COALA"
+                className="c-logo__img c-logo__img--footer"
+              />
             </Link>
             <p className="c-footer__tag">
               La blouse de transfert qui protège<br />celles et ceux qui aident.
