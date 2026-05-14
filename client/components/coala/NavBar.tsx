@@ -10,9 +10,8 @@ const CartIcon = () => (
 
 const NAV_LINKS = [
   { key: "produit", label: "La blouse", to: "/la-blouse-coala" },
-  { key: "comment", label: "Comment ça marche", to: "/comment-ca-marche" },
   { key: "pour-qui", label: "Pour qui", to: "/pour-qui" },
-  { key: "preuves", label: "Preuves", to: "/preuves-resultats" },
+  { key: "preuves", label: "Témoignages", to: "/preuves-resultats" },
   { key: "faq", label: "FAQ", to: "/faq" },
 ];
 
