@@ -41,6 +41,14 @@ export default function PourQui() {
       <Helmet>
         <title>Pour qui — COALA pour aidants et professionnels</title>
         <meta name="description" content="COALA s'adresse aux aidants familiaux qui accompagnent un proche, et aux professionnels de santé qui équipent leurs équipes." />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Pour qui — COALA pour aidants et professionnels" />
+        <meta property="og:description" content="COALA accompagne les aidants familiaux à domicile et équipe les professionnels de santé (ADMR, EHPAD, hôpitaux)." />
+        <meta property="og:url" content="https://connectlink.fr/pour-qui" />
+        <meta property="og:site_name" content="COALA" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="Pour qui — COALA" />
+        <meta name="twitter:description" content="COALA pour les aidants familiaux et les professionnels de santé." />
         <link rel="canonical" href="https://connectlink.fr/pour-qui" />
       </Helmet>
       <NavBar />

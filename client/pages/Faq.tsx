@@ -466,10 +466,15 @@ export default function Faq() {
     <div className="coala-page">
       <Helmet>
         <title>COALA — FAQ complète · centre d'aide</title>
-        <meta
-          name="description"
-          content="Toutes les questions sur la blouse COALA : produit, usage, achat, financement, pros, lavage. Recherche par mot-clé et 6 catégories."
-        />
+        <meta name="description" content="Toutes les questions sur la blouse COALA : produit, usage, achat, financement, pros, lavage. Recherche par mot-clé et 6 catégories." />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="COALA — FAQ complète · centre d'aide" />
+        <meta property="og:description" content="Toutes vos questions sur la blouse COALA : produit, usage, achat, financement, lavage. Recherche par mot-clé et 6 catégories." />
+        <meta property="og:url" content="https://connectlink.fr/faq" />
+        <meta property="og:site_name" content="COALA" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="COALA — FAQ complète" />
+        <meta name="twitter:description" content="Toutes vos questions sur la blouse COALA : produit, usage, achat, financement, lavage." />
         <link rel="canonical" href="https://connectlink.fr/faq" />
         <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
       </Helmet>

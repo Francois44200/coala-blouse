@@ -567,10 +567,15 @@ export default function LaBlouseCoala() {
     <div className="coala-page">
       <Helmet>
         <title>COALA — La blouse de transfert · Fiche produit</title>
-        <meta
-          name="description"
-          content="Découvrez la blouse COALA en détail : quatre zones de prise renforcées, tissu certifié, tailles XS à XXL. Conçue et fabriquée en France par Connect Link."
-        />
+        <meta name="description" content="Découvrez la blouse COALA en détail : quatre zones de prise renforcées, tissu certifié, tailles XS à XXL. Conçue et fabriquée en France par Connect Link." />
+        <meta property="og:type" content="product" />
+        <meta property="og:title" content="COALA — La blouse de transfert · Fiche produit" />
+        <meta property="og:description" content="Quatre zones de prise renforcées, tissu certifié, tailles XS à XXL. Conçue et fabriquée en France par Connect Link." />
+        <meta property="og:url" content="https://connectlink.fr/la-blouse-coala" />
+        <meta property="og:site_name" content="COALA" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="COALA — La blouse de transfert · Fiche produit" />
+        <meta name="twitter:description" content="Quatre zones de prise renforcées, tissu certifié, tailles XS à XXL. Conçue et fabriquée en France." />
         <link rel="canonical" href="https://connectlink.fr/la-blouse-coala" />
         <script type="application/ld+json">{JSON.stringify(productJsonLd)}</script>
       </Helmet>

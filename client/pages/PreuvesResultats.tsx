@@ -381,10 +381,15 @@ export default function PreuvesResultats() {
     <div className="coala-page">
       <Helmet>
         <title>COALA — Témoignages &amp; résultats terrain</title>
-        <meta
-          name="description"
-          content="Découvrez les témoignages d'aidants familiaux et de professionnels de santé sur la blouse COALA. −42% d'effort lombaire mesuré, 94% de satisfaction."
-        />
+        <meta name="description" content="Découvrez les témoignages d'aidants familiaux et de professionnels de santé sur la blouse COALA. −42% d'effort lombaire mesuré, 94% de satisfaction." />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="COALA — Témoignages & résultats terrain" />
+        <meta property="og:description" content="Témoignages d'aidants et de professionnels de santé sur la blouse COALA. −42% d'effort lombaire mesuré, 94% de satisfaction." />
+        <meta property="og:url" content="https://connectlink.fr/preuves-resultats" />
+        <meta property="og:site_name" content="COALA" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="COALA — Témoignages & résultats" />
+        <meta name="twitter:description" content="Témoignages d'aidants et de professionnels de santé. −42% d'effort lombaire mesuré." />
         <link rel="canonical" href="https://connectlink.fr/preuves-resultats" />
       </Helmet>
 

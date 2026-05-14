@@ -16,6 +16,8 @@ const NotFound = () => {
     <div className="coala-page">
       <Helmet>
         <title>Page introuvable — COALA</title>
+        <meta name="description" content="Cette page n'existe pas ou a été déplacée. Retournez à l'accueil COALA." />
+        <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <NavBar />
       <main>

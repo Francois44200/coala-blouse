@@ -565,10 +565,15 @@ export default function JEquipeUneEquipe() {
     <div className="coala-page">
       <Helmet>
         <title>COALA pour les professionnels — Équipez vos équipes (ADMR, EHPAD, services à domicile)</title>
-        <meta
-          name="description"
-          content="COALA, l'aide textile au transfert pour vos équipes : prévention TMS, sécurisation des transferts, démonstration, devis. Adaptée aux ADMR, EHPAD, hôpitaux et services à domicile."
-        />
+        <meta name="description" content="COALA, l'aide textile au transfert pour vos équipes : prévention TMS, sécurisation des transferts, démonstration, devis. Adaptée aux ADMR, EHPAD, hôpitaux et services à domicile." />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="COALA pour les professionnels — Équipez vos équipes" />
+        <meta property="og:description" content="Prévention TMS, sécurisation des transferts : la blouse COALA pour ADMR, EHPAD, hôpitaux et services à domicile. Devis sous 48h." />
+        <meta property="og:url" content="https://connectlink.fr/j-equipe-une-equipe" />
+        <meta property="og:site_name" content="COALA" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="COALA pour les professionnels" />
+        <meta name="twitter:description" content="La blouse de transfert pour ADMR, EHPAD, hôpitaux. Devis sous 48h." />
         <link rel="canonical" href="https://connectlink.fr/j-equipe-une-equipe" />
         <script type="application/ld+json">{JSON.stringify(serviceJsonLd)}</script>
       </Helmet>
