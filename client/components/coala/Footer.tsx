@@ -35,39 +35,31 @@ export function Footer() {
               <Link to="/comment-ca-marche">Comment ça marche</Link>
               <Link to="/preuves-resultats">Preuves &amp; témoignages</Link>
               <Link to="/faq">FAQ</Link>
-              <Link to="/la-blouse-coala#specs">Spécifications</Link>
             </div>
             <div className="c-footer__col">
               <h4>Parcours</h4>
-              <a href="https://shop.connectlink.fr" target="_blank" rel="noopener noreferrer">
-                Commander en ligne
-              </a>
-              <Link to="/j-equipe-une-equipe">Espace professionnels</Link>
+              <Link to="/j-aide-un-proche">J'aide un proche</Link>
+              <Link to="/j-equipe-une-equipe">J'équipe une équipe</Link>
               <Link to="/devis">Demander un devis</Link>
               <Link to="/facture-aides-subventions">Facture &amp; subventions</Link>
-              <Link to="/questions-sur-coala">Questions sur COALA</Link>
             </div>
             <div className="c-footer__col">
               <h4>Entreprise</h4>
               <Link to="/a-propos">À propos de Connect Link</Link>
-              <Link to="/actualites">Actualités</Link>
-              <Link to="/a-propos#partenaires">Devenir partenaire</Link>
-              <Link to="/a-propos#presse">Espace presse</Link>
               <Link to="/contact">Contact</Link>
             </div>
             <div className="c-footer__col">
               <h4>Suivez-nous</h4>
-              <Link to="/vu-sur-instagram">Instagram</Link>
-              <a href="#" aria-label="TikTok">TikTok</a>
-              <a href="#" aria-label="LinkedIn">LinkedIn</a>
-              <a href="#" aria-label="YouTube">YouTube</a>
+              <a href="https://www.linkedin.com/company/connect-link-blouse-coala" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="https://www.youtube.com/@ConnectLink-COALA" target="_blank" rel="noopener noreferrer">YouTube</a>
+              <a href="https://www.instagram.com/coala_connectlink/" target="_blank" rel="noopener noreferrer">Instagram</a>
             </div>
           </div>
         </div>
 
         <div className="c-footer__bottom">
           <div className="c-footer__legal">
-            <span>© 2025 Connect Link · COALA®</span>
+            <span>© 2025 Connect Link · COALA® — Conçu &amp; fabriqué en France à Roubaix</span>
             <Link to="/mentions-legales">Mentions légales</Link>
             <Link to="/politique-confidentialite">Politique de confidentialité</Link>
             <Link to="/cgv">CGV</Link>

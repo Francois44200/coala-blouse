@@ -1,25 +1,48 @@
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
+import { NavBar } from "@/components/coala/NavBar";
+import { Footer } from "@/components/coala/Footer";
 
 const NotFound = () => {
   const location = useLocation();
 
   useEffect(() => {
-    console.error(
-      "404 Error: User attempted to access non-existent route:",
-      location.pathname,
-    );
+    console.error("404:", location.pathname);
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">404</h1>
-        <p className="text-xl text-gray-600 mb-4">Oops! Page not found</p>
-        <a href="/" className="text-blue-500 hover:text-blue-700 underline">
-          Return to Home
-        </a>
-      </div>
+    <div className="coala-page">
+      <Helmet>
+        <title>Page introuvable — COALA</title>
+      </Helmet>
+      <NavBar />
+      <main>
+        <section className="c-section-pad-lg" style={{ minHeight: "60vh", display: "flex", alignItems: "center" }}>
+          <div className="c-container">
+            <div style={{ maxWidth: "560px" }}>
+              <p className="c-eyebrow"><span className="c-dot" />Erreur 404</p>
+              <h1 className="c-h1" style={{ marginTop: 16 }}>Page introuvable.</h1>
+              <p className="c-lede" style={{ marginTop: 20 }}>
+                La page <code style={{ fontFamily: "ui-monospace, monospace", fontSize: "0.9em", background: "var(--bg-elev)", padding: "2px 6px", borderRadius: "4px" }}>{location.pathname}</code> n'existe pas ou a été déplacée.
+              </p>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "40px", alignItems: "center" }}>
+                <Link to="/" className="c-btn c-btn--primary c-btn--lg">
+                  Retour à l'accueil
+                </Link>
+                <Link to="/faq" className="c-btn c-btn--secondary">
+                  Voir la FAQ
+                </Link>
+                <Link to="/contact" className="c-btn c-btn--ghost">
+                  Nous contacter →
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
     </div>
   );
 };

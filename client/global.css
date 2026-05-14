@@ -1237,3 +1237,63 @@
 @media (max-width: 480px) {
   .je-deploy-grid { grid-template-columns: 1fr; }
 }
+
+/* ============================================================
+   COALA — Pour qui (/pour-qui)
+   ============================================================ */
+.pq-hero {
+  padding: 64px 0 80px; position: relative; isolation: isolate;
+}
+.pq-hero::before {
+  content: '';
+  position: absolute; inset: -80px -10% auto -10%; height: 420px;
+  background:
+    radial-gradient(55% 65% at 75% 20%, color-mix(in srgb, #DCEAFF 55%, transparent) 0%, transparent 60%),
+    radial-gradient(45% 55% at 5% 55%, color-mix(in srgb, #F4DDCD 45%, transparent) 0%, transparent 60%);
+  z-index: -1; pointer-events: none;
+}
+.pq-hero-inner { padding-top: 24px; max-width: 760px; }
+.pq-hero-title { margin-top: 18px; }
+.pq-hero-lede { margin-top: 24px; }
+
+.pq-cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.pq-card {
+  background: var(--surface); border: 1px solid var(--hair);
+  border-radius: var(--r-lg); overflow: hidden;
+  display: flex; flex-direction: column;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.pq-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-float); }
+.pq-card--navy { background: var(--ink); border-color: var(--ink); }
+.pq-card--navy .pq-card-eyebrow { color: rgba(245,240,230,0.55); }
+.pq-card--navy .pq-card-title { color: #F5F0E6; }
+.pq-card--navy .pq-card-desc { color: rgba(245,240,230,0.72); }
+.pq-card--navy .pq-card-list { color: rgba(245,240,230,0.65); }
+.pq-card--navy .pq-card-list li::before { background: var(--accent); }
+.pq-card-icon {
+  padding: 36px 36px 0;
+}
+.pq-card-icon--warm { color: var(--accent); }
+.pq-card-icon--blue { color: #DCEAFF; }
+.pq-card-body { padding: 24px 36px 36px; display: flex; flex-direction: column; flex: 1; }
+.pq-card-eyebrow {
+  font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); font-weight: 500; margin: 0 0 14px;
+}
+.pq-card-title { margin-top: 0; }
+.pq-card-desc { margin-top: 16px; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+.pq-card-list {
+  list-style: none; padding: 0; margin: 24px 0 0;
+  display: flex; flex-direction: column; gap: 10px;
+  font-size: 14.5px; color: var(--muted);
+}
+.pq-card-list li { display: flex; align-items: center; gap: 10px; }
+.pq-card-list li::before {
+  content: ''; width: 6px; height: 6px; border-radius: 999px;
+  background: var(--accent); flex-shrink: 0;
+}
+.pq-card-cta { margin-top: auto; padding-top: 32px; align-self: flex-start; }
+.pq-bottom { border-top: 1px solid var(--hair); }
+.pq-bottom-inner { max-width: 640px; }
+
+@media (max-width: 860px) { .pq-cards-grid { grid-template-columns: 1fr; } }

@@ -109,10 +109,13 @@ function Hero() {
               </Link>
             </div>
             <div className="je-hero-trust">
+              {/* TODO: validate with Connect Link */}
               <span>Devis sous 48h</span>
               <span className="je-sep">·</span>
+              {/* TODO: validate with Connect Link */}
               <span>Formation incluse dès 5 blouses</span>
               <span className="je-sep">·</span>
+              {/* TODO: validate with Connect Link */}
               <span>Livraison groupée sur site</span>
             </div>
           </div>
@@ -164,6 +167,7 @@ function HeroVisual() {
           <div className="je-visual-card-desc">d'effort lombaire lors des transferts aidés</div>
         </div>
 
+        {/* TODO: validate with Connect Link */}
         <div className="je-visual-card je-visual-card--mid">
           <div className="je-visual-dot" />
           <span>Formation incluse · 90 min par équipe</span>
