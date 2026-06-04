@@ -117,7 +117,7 @@ export default function JAideUnProche() {
           property="og:description"
           content="Blouse textile pour accompagner les transferts. Lavable, réutilisable, conçue en France."
         />
-        <link rel="canonical" href="https://connectlink.fr/j-aide-un-proche/" />
+        <link rel="canonical" href="https://connectlink.fr/j-aide-un-proche" />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 

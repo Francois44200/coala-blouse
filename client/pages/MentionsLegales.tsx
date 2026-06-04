@@ -19,11 +19,19 @@ export default function MentionsLegales() {
             <div style={{ marginTop: "48px", display: "flex", flexDirection: "column", gap: "32px", color: "var(--ink-2)", fontSize: "15px", lineHeight: "1.65" }}>
               <div>
                 <h2 style={{ fontSize: "17px", fontWeight: 500, color: "var(--ink)", marginBottom: "12px" }}>Éditeur</h2>
-                <p>Connect Link SAS — {/* TODO: validate with Connect Link */} SIRET, adresse, capital social à renseigner</p>
+                <p>
+                  <strong>Connect Link SAS</strong><br />
+                  70 rue du Docteur Versin<br />
+                  59120 Loos · France<br />
+                  Email : <a href="mailto:contact@connectlink.fr" style={{ color: "var(--accent)", textDecoration: "none" }}>contact@connectlink.fr</a>
+                </p>
               </div>
               <div>
                 <h2 style={{ fontSize: "17px", fontWeight: 500, color: "var(--ink)", marginBottom: "12px" }}>Hébergement</h2>
-                <p>{/* TODO: validate with Connect Link */} Hébergeur à renseigner</p>
+                <p>
+                  Ce site est hébergé par <strong>Netlify</strong><br />
+                  <a href="https://netlify.com" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)", textDecoration: "none" }}>www.netlify.com</a>
+                </p>
               </div>
               <div>
                 <h2 style={{ fontSize: "17px", fontWeight: 500, color: "var(--ink)", marginBottom: "12px" }}>Propriété intellectuelle</h2>

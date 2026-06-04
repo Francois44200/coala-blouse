@@ -21,16 +21,25 @@ export default function Contact() {
               Contactez-<em>nous</em>.
             </h1>
             <p className="c-lede" style={{ marginTop: 24, maxWidth: "52ch" }}>
-              Formulaire de contact en cours de préparation. Pour toute demande urgente, écrivez-nous directement.
+              Vous avez une question sur COALA ? Vous souhaitez un devis ou une démonstration ? Contactez directement notre équipe.
             </p>
             <div style={{
               marginTop: "40px", padding: "32px", background: "var(--bg-elev)",
               borderRadius: "var(--r-lg)", border: "1px solid var(--hair)",
-              maxWidth: "480px", display: "flex", flexDirection: "column", gap: "12px",
+              maxWidth: "480px", display: "flex", flexDirection: "column", gap: "16px",
             }}>
-              <p style={{ margin: 0, fontSize: "14px", color: "var(--muted)", textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: 500 }}>Connect Link</p>
-              <a href="mailto:hello@connectlink.fr" style={{ fontSize: "18px", color: "var(--ink)", fontWeight: 500, textDecoration: "none" }}>hello@connectlink.fr</a>
-              <p style={{ margin: 0, fontSize: "14px", color: "var(--ink-2)" }}>Atelier de Roubaix · France</p>
+              <div>
+                <p style={{ margin: 0, fontSize: "13px", color: "var(--muted)", textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: 600, marginBottom: "6px" }}>Email</p>
+                <a href="mailto:contact@connectlink.fr" style={{ fontSize: "16px", color: "var(--ink)", fontWeight: 500, textDecoration: "none" }}>contact@connectlink.fr</a>
+              </div>
+              <div>
+                <p style={{ margin: 0, fontSize: "13px", color: "var(--muted)", textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: 600, marginBottom: "6px" }}>Adresse</p>
+                <p style={{ margin: 0, fontSize: "15px", color: "var(--ink)", lineHeight: "1.5" }}>
+                  70 rue du Docteur Versin<br />
+                  Bio-incubateur Eurasanté<br />
+                  59120 Loos · France
+                </p>
+              </div>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "32px", alignItems: "center" }}>
               <Link to="/devis" className="c-btn c-btn--primary">
