@@ -277,31 +277,27 @@ function Hero() {
 }
 
 function LogosBar() {
-  const items = [
-    { name: "French Tech", serif: true },
-    { name: "Silver Surfer", serif: true },
-    { name: "Silver Eco", serif: true },
-    { name: "VYV³", serif: false },
-    { name: "Eurasanté", serif: false },
-    { name: "ADMR", serif: false },
-    { name: "Lambin-Ravau", serif: false },
-  ];
+  const partners = ["Eurasanté", "VYV³", "ADMR", "AG2R La Mondiale", "BPI France", "Métropole Européenne de Lille", "Groupe AHNAC", "Euramaterials", "Eurasilver"];
+  const awards = ["French Tech", "Silver Surfer", "Silver Eco Festival", "Innovation & Prévention", "Salon SAP", "Lambin-Ravau"];
   return (
     <section aria-label="Partenaires et distinctions" style={{ padding: "24px 0 56px" }}>
       <div className="c-container c-reveal">
-        <p style={{ fontSize: 12, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)", textAlign: "center", marginBottom: 24 }}>
-          Soutenu, primé et déployé avec
-        </p>
-        <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", borderTop: "1px solid var(--hair)", borderBottom: "1px solid var(--hair)" }} role="list">
-          {items.map((it, i) => (
-            <li key={it.name} style={{ padding: "22px 28px", borderRight: i < items.length - 1 ? "1px solid var(--hair)" : "none", color: "var(--ink-2)", fontSize: 15 }}>
-              {it.serif
-                ? <span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 17 }}>{it.name}</span>
-                : <span style={{ fontWeight: 500 }}>{it.name}</span>
-              }
-            </li>
-          ))}
-        </ul>
+        <div style={{ borderTop: "1px solid var(--hair)", borderBottom: "1px solid var(--hair)", padding: "28px 0" }}>
+          <p style={{ fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)", textAlign: "center", marginBottom: 16 }}>Déployé avec &amp; soutenu par</p>
+          <ul style={{ listStyle: "none", padding: 0, margin: "0 0 20px", display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0", alignItems: "center" }} role="list">
+            {partners.map((name) => (
+              <li key={name} style={{ padding: "8px 20px", color: "var(--ink-2)", fontSize: 14, fontWeight: 500, borderRight: "1px solid var(--hair)" }}>{name}</li>
+            ))}
+          </ul>
+          <p style={{ fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)", textAlign: "center", marginBottom: 16 }}>Primé &amp; reconnu</p>
+          <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0", alignItems: "center" }} role="list">
+            {awards.map((name) => (
+              <li key={name} style={{ padding: "8px 20px", borderRight: "1px solid var(--hair)", color: "var(--ink-2)", fontSize: 14 }}>
+                <span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 16 }}>{name}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
@@ -343,11 +339,33 @@ function Problem() {
   );
 }
 
+const LinkIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+  </svg>
+);
+const ZapIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+  </svg>
+);
+const LayersIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+    <polyline points="2 17 12 22 22 17" />
+    <polyline points="2 12 12 17 22 12" />
+  </svg>
+);
+
 function Solution() {
   const benefits = [
-    { icon: <ShieldIcon />, title: "Sécurise le geste", body: "Prises renforcées, points d'appui répartis, anti-glissement." },
-    { icon: <WeightIcon />, title: "Soulage l'aidant", body: "Posture corrigée, effort réparti, moins de tensions lombaires." },
-    { icon: <LeafIcon />, title: "Respecte la personne", body: "Tissu doux, port digne, participation active possible." },
+    { icon: <ShieldIcon />, title: "Sécurise le geste", body: "Quatre zones de prise renforcées, points d'appui répartis, anti-glissement intégré." },
+    { icon: <WeightIcon />, title: "Soulage l'aidant", body: "Posture corrigée, effort réparti sur le corps — moins de tensions lombaires mesuré." },
+    { icon: <LeafIcon />, title: "Respecte la personne", body: "Tissu certifié, port digne, participation active de la personne accompagnée favorisée." },
+    { icon: <LinkIcon />, title: "Complémentaire au matériel", body: "Ne remplace pas le lève-personne. S'utilise en complément pour les transferts avec participation partielle." },
+    { icon: <ZapIcon />, title: "Efficace dès la première utilisation", body: "Enfilage en moins d'une minute. Aucun temps d'installation, aucun bras de levier, aucun accessoire." },
+    { icon: <LayersIcon />, title: "Adaptable à tous les contextes", body: "Domicile, EHPAD, hôpital, service SAP. Lit, fauteuil, debout, salle de bain — un seul outil." },
   ];
   return (
     <section className="c-section-pad-lg" id="produit" style={{ background: "var(--bg-elev)" }}>
