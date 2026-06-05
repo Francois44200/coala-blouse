@@ -472,9 +472,11 @@ export default function Faq() {
         <meta property="og:description" content="Toutes vos questions sur la blouse COALA : produit, usage, achat, financement, lavage. Recherche par mot-clé et 6 catégories." />
         <meta property="og:url" content="https://blousecoala.fr/faq" />
         <meta property="og:site_name" content="COALA" />
-        <meta name="twitter:card" content="summary" />
+        <meta property="og:image" content="https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png?width=1200&height=630&crop=center" />
+        <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="COALA — FAQ complète" />
         <meta name="twitter:description" content="Toutes vos questions sur la blouse COALA : produit, usage, achat, financement, lavage." />
+        <meta name="twitter:image" content="https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png?width=1200&height=630&crop=center" />
         <link rel="canonical" href="https://blousecoala.fr/faq" />
         <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
       </Helmet>

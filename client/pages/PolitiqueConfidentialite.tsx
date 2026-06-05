@@ -8,6 +8,7 @@ export default function PolitiqueConfidentialite() {
       <Helmet>
         <title>Politique de confidentialité — Connect Link</title>
         <meta name="description" content="Politique de confidentialité de Connect Link — collecte, traitement et protection des données personnelles." />
+        <link rel="canonical" href="https://blousecoala.fr/politique-confidentialite" />
         <meta name="robots" content="noindex" />
       </Helmet>
       <NavBar />

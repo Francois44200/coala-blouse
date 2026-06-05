@@ -3,6 +3,40 @@ import { Link } from "react-router-dom";
 import { NavBar } from "@/components/coala/NavBar";
 import { Footer } from "@/components/coala/Footer";
 
+const aProposJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Accueil", item: "https://blousecoala.fr/" },
+        { "@type": "ListItem", position: 2, name: "À propos", item: "https://blousecoala.fr/a-propos" },
+      ],
+    },
+    {
+      "@type": "Organization",
+      name: "Connect Link",
+      alternateName: "COALA",
+      url: "https://blousecoala.fr",
+      logo: "https://blousecoala.fr/favicon.png",
+      email: "contact@connectlink.fr",
+      /* À VALIDER : année de création 2022, label French Tech, SIRET à confirmer avec Connect Link */
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "70 rue du Docteur Yersin",
+        addressLocality: "Loos",
+        postalCode: "59120",
+        addressCountry: "FR",
+      },
+      sameAs: [
+        "https://www.linkedin.com/company/connect-link-blouse-coala",
+        "https://www.youtube.com/@ConnectLink-COALA",
+        "https://www.instagram.com/coala_connectlink/",
+      ],
+    },
+  ],
+};
+
 export default function APropos() {
   return (
     <div className="coala-page">
@@ -10,6 +44,7 @@ export default function APropos() {
         <title>À propos — Connect Link, créateur de COALA</title>
         <meta name="description" content="Connect Link, entreprise roubaisienne créatrice de COALA, la blouse de transfert qui protège aidants et soignants." />
         <link rel="canonical" href="https://blousecoala.fr/a-propos" />
+        <script type="application/ld+json">{JSON.stringify(aProposJsonLd)}</script>
       </Helmet>
       <NavBar />
       <main>

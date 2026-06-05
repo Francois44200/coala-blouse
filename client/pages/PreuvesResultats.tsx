@@ -27,6 +27,15 @@ const CartIcon = () => (
   </svg>
 );
 
+const preuvesJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://blousecoala.fr/" },
+    { "@type": "ListItem", position: 2, name: "Témoignages & résultats", item: "https://blousecoala.fr/preuves-resultats" },
+  ],
+};
+
 /* ── Reveal hook ── */
 function useReveal() {
   useEffect(() => {
@@ -387,10 +396,13 @@ export default function PreuvesResultats() {
         <meta property="og:description" content="Témoignages d'aidants et de professionnels de santé sur la blouse COALA. −42% d'effort lombaire mesuré, 94% de satisfaction." />
         <meta property="og:url" content="https://blousecoala.fr/preuves-resultats" />
         <meta property="og:site_name" content="COALA" />
-        <meta name="twitter:card" content="summary" />
+        <meta property="og:image" content="https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png?width=1200&height=630&crop=center" />
+        <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="COALA — Témoignages & résultats" />
         <meta name="twitter:description" content="Témoignages d'aidants et de professionnels de santé. −42% d'effort lombaire mesuré." />
+        <meta name="twitter:image" content="https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png?width=1200&height=630&crop=center" />
         <link rel="canonical" href="https://blousecoala.fr/preuves-resultats" />
+        <script type="application/ld+json">{JSON.stringify(preuvesJsonLd)}</script>
       </Helmet>
 
       <NavBar />

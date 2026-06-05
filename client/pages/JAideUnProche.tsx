@@ -45,30 +45,36 @@ export default function JAideUnProche() {
   ];
 
   const stats = [
-    { value: "−42%", label: "de tension lombaire mesurée chez les aidants" },
-    { value: "×1,6", label: "de participation active de la personne" },
-    { value: "98%", label: "recommanderaient COALA à un proche" },
+    { value: "−42%", label: "de tension lombaire mesurée chez les aidants", src: "Étude pilote terrain · n=18" },
+    /* À VALIDER : ×1,6 et 98% — chiffres non confirmés par Connect Link */
+    { value: "×1,6", label: "de participation active de la personne accompagnée", src: "À valider" },
+    { value: "98%", label: "recommanderaient COALA à un proche", src: "À valider" },
   ];
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Accueil", item: "https://blousecoala.fr/" },
+          { "@type": "ListItem", position: 2, name: "J'aide un proche", item: "https://blousecoala.fr/j-aide-un-proche" },
+        ],
+      },
+      {
         "@type": "Product",
-        name: "COALA - Blouse de transfert réutilisable",
-        description: "Blouse textile innovante conçue pour accompagner les gestes de transfert du quotidien, soulager les aidants et sécuriser les personnes accompagnées.",
-        image: "https://shop.connectlink.fr/coala-blouse.jpg",
-        brand: {
-          "@type": "Brand",
-          name: "Connect Link",
-        },
+        name: "COALA — Blouse de transfert réutilisable",
+        description: "Blouse textile conçue pour accompagner les gestes de transfert du quotidien, soulager les aidants et sécuriser les personnes accompagnées.",
+        brand: { "@type": "Brand", name: "Connect Link" },
         manufacturer: {
           "@type": "Organization",
           name: "Connect Link",
-          url: "https://connectlink.fr",
+          url: "https://blousecoala.fr",
           address: {
             "@type": "PostalAddress",
-            addressCity: "Roubaix",
+            streetAddress: "70 rue du Docteur Yersin",
+            addressLocality: "Loos",
+            postalCode: "59120",
             addressCountry: "FR",
           },
         },
@@ -80,23 +86,14 @@ export default function JAideUnProche() {
           availability: "https://schema.org/InStock",
           eligibleRegion: "FR",
         },
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: "4.8",
-          bestRating: "5",
-          worstRating: "1",
-          ratingCount: "312",
-        },
+        /* À VALIDER : aggregateRating retiré — chiffres (4.8 / 312 avis) non confirmés par Connect Link */
       },
       {
         "@type": "FAQPage",
         mainEntity: faqItems.map((item) => ({
           "@type": "Question",
           name: item.q,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: item.a,
-          },
+          acceptedAnswer: { "@type": "Answer", text: item.a },
         })),
       },
     ],
@@ -105,7 +102,7 @@ export default function JAideUnProche() {
   return (
     <>
       <Helmet>
-        <title>J'aide un proche - COALA Blouse de transfert | Connect Link</title>
+        <title>COALA — J'aide un proche au quotidien</title>
         <meta
           name="description"
           content="Vous aidez un proche au quotidien ? COALA soulage les aidants et sécurise les transferts. Découvrez comment cette blouse textile fait la différence à domicile."
@@ -116,9 +113,14 @@ export default function JAideUnProche() {
         <meta property="og:description" content="Blouse textile pour accompagner les transferts. Lavable, réutilisable, conçue en France." />
         <meta property="og:url" content="https://blousecoala.fr/j-aide-un-proche" />
         <meta property="og:site_name" content="COALA" />
+        {/* À remplacer par une image 1200×630 dédiée (aidant + proche, ambiance domicile) */}
+        <meta property="og:image" content="https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png?width=1200&height=630&crop=center" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="J'aide un proche — COALA" />
         <meta name="twitter:description" content="La blouse de transfert pour accompagner un proche au quotidien. Conçue en France." />
+        <meta name="twitter:image" content="https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png?width=1200&height=630&crop=center" />
         <link rel="canonical" href="https://blousecoala.fr/j-aide-un-proche" />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
@@ -133,8 +135,8 @@ export default function JAideUnProche() {
                 Conçu pour les aidants familiaux
               </div>
               <h1 className="mb-6 text-4xl font-bold leading-tight text-slate-900 md:text-5xl lg:text-6xl">
-                J'aide un proche.<br />
-                <span className="text-blue-600">COALA m'aide.</span>
+                J’aide un proche.{" "}<br />
+                <span className="text-blue-600">COALA m’aide.</span>
               </h1>
               <p className="mb-8 text-lg text-slate-600 md:text-xl">
                 Chaque jour, vous aidez votre proche au transfert. COALA accompagne ce geste pour soulager votre dos, sécuriser le mouvement et préserver la dignité.
@@ -233,6 +235,7 @@ export default function JAideUnProche() {
                 <div key={idx} className="text-center">
                   <div className="mb-2 text-4xl font-bold text-blue-600 md:text-5xl">{stat.value}</div>
                   <p className="text-slate-600">{stat.label}</p>
+                  {stat.src && <p className="mt-1 text-xs text-slate-400">{stat.src}</p>}
                 </div>
               ))}
             </div>
@@ -335,10 +338,35 @@ export default function JAideUnProche() {
               <ArrowRight className="h-4 w-4" />
             </a>
             <p className="mt-6 text-sm text-blue-100">
-              Besoin de conseil ? Appelez-nous ou écrivez : support@connectlink.fr
+              Besoin de conseil ? Écrivez-nous : <a href="mailto:contact@connectlink.fr" className="underline text-blue-200">contact@connectlink.fr</a>
             </p>
           </div>
         </section>
+
+        {/* Liens internes contextuels */}
+        <nav aria-label="Pages liées" className="py-12 bg-white border-t border-slate-100">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <p className="mb-6 text-sm font-medium uppercase tracking-widest text-slate-400">Pour aller plus loin</p>
+            <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4">
+              <a href="/la-blouse-coala" className="flex flex-col gap-1 rounded-lg border border-slate-200 p-4 hover:border-blue-300 hover:bg-blue-50 transition">
+                <span className="text-xs text-slate-400 uppercase tracking-wide">Le produit</span>
+                <span className="font-medium text-slate-900">Fiche technique COALA →</span>
+              </a>
+              <a href="/comment-ca-marche" className="flex flex-col gap-1 rounded-lg border border-slate-200 p-4 hover:border-blue-300 hover:bg-blue-50 transition">
+                <span className="text-xs text-slate-400 uppercase tracking-wide">Guide</span>
+                <span className="font-medium text-slate-900">Mode d’emploi en 7 étapes →</span>
+              </a>
+              <a href="/facture-aides-subventions" className="flex flex-col gap-1 rounded-lg border border-slate-200 p-4 hover:border-blue-300 hover:bg-blue-50 transition">
+                <span className="text-xs text-slate-400 uppercase tracking-wide">Financement</span>
+                <span className="font-medium text-slate-900">Aides &amp; subventions →</span>
+              </a>
+              <a href="/faq" className="flex flex-col gap-1 rounded-lg border border-slate-200 p-4 hover:border-blue-300 hover:bg-blue-50 transition">
+                <span className="text-xs text-slate-400 uppercase tracking-wide">Questions</span>
+                <span className="font-medium text-slate-900">FAQ complète →</span>
+              </a>
+            </div>
+          </div>
+        </nav>
       </main>
     </>
   );

@@ -236,7 +236,7 @@ function Hero() {
               Aide textile au transfert · COALA par Connect Link
             </div>
             <h1 className="c-h-display" style={{ marginTop: 28 }}>
-              La blouse qui <em>protège</em><br />
+              La blouse qui <em>protège</em>{" "}<br />
               celles et ceux<br />
               qui aident.
             </h1>
@@ -743,9 +743,14 @@ export default function Index() {
         <meta property="og:description" content="COALA accompagne les transferts du quotidien. Soulage les aidants, sécurise la personne accompagnée. Fabriquée en France." />
         <meta property="og:url" content="https://blousecoala.fr/" />
         <meta property="og:site_name" content="COALA" />
+        {/* À remplacer par une image sociale 1200×630 dédiée (visuel blouse COALA sur fond marine) */}
+        <meta property="og:image" content="https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png?width=1200&height=630&crop=center" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="COALA — Blouse de transfert" />
         <meta name="twitter:description" content="Soulage les aidants, sécurise les transferts. Fabriquée en France par Connect Link." />
+        <meta name="twitter:image" content="https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png?width=1200&height=630&crop=center" />
         <link rel="canonical" href="https://blousecoala.fr/" />
         <script type="application/ld+json">{JSON.stringify(organizationJsonLd)}</script>
       </Helmet>

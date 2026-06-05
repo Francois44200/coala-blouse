@@ -571,9 +571,14 @@ export default function JEquipeUneEquipe() {
         <meta property="og:description" content="Prévention TMS, sécurisation des transferts : la blouse COALA pour ADMR, EHPAD, hôpitaux et services à domicile. Devis sous 48h." />
         <meta property="og:url" content="https://blousecoala.fr/j-equipe-une-equipe" />
         <meta property="og:site_name" content="COALA" />
-        <meta name="twitter:card" content="summary" />
+        {/* À remplacer par une image 1200×630 dédiée (soignant EHPAD, ambiance pro) */}
+        <meta property="og:image" content="https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png?width=1200&height=630&crop=center" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="COALA pour les professionnels" />
         <meta name="twitter:description" content="La blouse de transfert pour ADMR, EHPAD, hôpitaux. Devis sous 48h." />
+        <meta name="twitter:image" content="https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png?width=1200&height=630&crop=center" />
         <link rel="canonical" href="https://blousecoala.fr/j-equipe-une-equipe" />
         <script type="application/ld+json">{JSON.stringify(serviceJsonLd)}</script>
       </Helmet>

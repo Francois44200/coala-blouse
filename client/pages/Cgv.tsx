@@ -8,6 +8,7 @@ export default function Cgv() {
       <Helmet>
         <title>CGV — Connect Link</title>
         <meta name="description" content="Conditions générales de vente de Connect Link — achat de la blouse COALA." />
+        <link rel="canonical" href="https://blousecoala.fr/cgv" />
         <meta name="robots" content="noindex" />
       </Helmet>
       <NavBar />

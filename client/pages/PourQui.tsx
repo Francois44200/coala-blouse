@@ -46,9 +46,11 @@ export default function PourQui() {
         <meta property="og:description" content="COALA accompagne les aidants familiaux à domicile et équipe les professionnels de santé (ADMR, EHPAD, hôpitaux)." />
         <meta property="og:url" content="https://blousecoala.fr/pour-qui" />
         <meta property="og:site_name" content="COALA" />
-        <meta name="twitter:card" content="summary" />
+        <meta property="og:image" content="https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png?width=1200&height=630&crop=center" />
+        <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Pour qui — COALA" />
         <meta name="twitter:description" content="COALA pour les aidants familiaux et les professionnels de santé." />
+        <meta name="twitter:image" content="https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png?width=1200&height=630&crop=center" />
         <link rel="canonical" href="https://blousecoala.fr/pour-qui" />
       </Helmet>
       <NavBar />

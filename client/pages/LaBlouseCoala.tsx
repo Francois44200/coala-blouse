@@ -573,9 +573,14 @@ export default function LaBlouseCoala() {
         <meta property="og:description" content="Quatre zones de prise renforcées, tissu certifié, tailles XS à XXL. Conçue et fabriquée en France par Connect Link." />
         <meta property="og:url" content="https://blousecoala.fr/la-blouse-coala" />
         <meta property="og:site_name" content="COALA" />
+        {/* À remplacer par une image produit 1200×630 (blouse face + zones de prise) */}
+        <meta property="og:image" content="https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png?width=1200&height=630&crop=center" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="COALA — La blouse de transfert · Fiche produit" />
         <meta name="twitter:description" content="Quatre zones de prise renforcées, tissu certifié, tailles XS à XXL. Conçue et fabriquée en France." />
+        <meta name="twitter:image" content="https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png?width=1200&height=630&crop=center" />
         <link rel="canonical" href="https://blousecoala.fr/la-blouse-coala" />
         <script type="application/ld+json">{JSON.stringify(productJsonLd)}</script>
       </Helmet>

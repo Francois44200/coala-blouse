@@ -9,7 +9,7 @@ export default function VuSurInstagram() {
       <Helmet>
         <title>COALA — Vu sur Instagram</title>
         <meta name="description" content="Vous avez vu COALA sur Instagram ? Voici tout ce que vous devez savoir sur la blouse de transfert en 30 secondes." />
-        <link rel="canonical" href="https://connectlink.fr/vu-sur-instagram" />
+        <link rel="canonical" href="https://blousecoala.fr/vu-sur-instagram" />
       </Helmet>
       <NavBar />
       <main>
@@ -18,7 +18,7 @@ export default function VuSurInstagram() {
           <div className="c-container">
             <p className="c-eyebrow"><span className="c-dot" />Bienvenue depuis Instagram</p>
             <h1 className="c-h-display" style={{ marginTop: 16, maxWidth: "22ch" }}>
-              Vu sur Instagram ?<br />Voici COALA en<br /><em>30 secondes</em>.
+              Vu sur Instagram ?{" "}<br />Voici COALA en{" "}<br /><em>30 secondes</em>.
             </h1>
             <p className="c-lede" style={{ marginTop: 24, maxWidth: "52ch" }}>
               COALA est la blouse de transfert qui soulage les aidants et sécurise les personnes accompagnées. Lavable, réutilisable, fabriquée en France. Cette page est en cours de préparation.
