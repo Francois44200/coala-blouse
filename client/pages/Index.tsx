@@ -691,9 +691,22 @@ const organizationJsonLd = {
   "@type": "Organization",
   name: "Connect Link",
   alternateName: "COALA",
-  url: "https://connectlink.fr",
-  address: { "@type": "PostalAddress", addressLocality: "Roubaix", addressCountry: "FR" },
-  contactPoint: { "@type": "ContactPoint", contactType: "customer service", availableLanguage: "French" },
+  url: "https://blousecoala.fr",
+  logo: "https://blousecoala.fr/favicon.png",
+  email: "contact@connectlink.fr",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "70 rue du Docteur Yersin",
+    addressLocality: "Loos",
+    postalCode: "59120",
+    addressCountry: "FR",
+  },
+  sameAs: [
+    "https://www.linkedin.com/company/connect-link-blouse-coala",
+    "https://www.youtube.com/@ConnectLink-COALA",
+    "https://www.instagram.com/coala_connectlink/",
+  ],
+  contactPoint: { "@type": "ContactPoint", contactType: "customer service", availableLanguage: "French", email: "contact@connectlink.fr" },
 };
 
 /* ============================================================
@@ -705,11 +718,17 @@ export default function Index() {
   return (
     <div className="coala-page">
       <Helmet>
-        <title>COALA — La blouse de transfert qui protège celles et ceux qui aident</title>
-        <meta name="description" content="COALA accompagne les gestes de transfert du quotidien — pour soulager les aidants, sécuriser les personnes accompagnées et retrouver de la fluidité dans les soins. Conçue et fabriquée en France par Connect Link." />
-        <meta property="og:title" content="COALA — La blouse de transfert qui protège celles et ceux qui aident" />
-        <meta property="og:description" content="COALA accompagne les gestes de transfert du quotidien. Conçue et fabriquée en France par Connect Link." />
-        <link rel="canonical" href="https://connectlink.fr/" />
+        <title>COALA — Blouse de transfert pour aidants et soignants</title>
+        <meta name="description" content="COALA accompagne les transferts du quotidien — soulage les aidants, sécurise la personne accompagnée. Conçue et fabriquée en France par Connect Link." />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="COALA — Blouse de transfert pour aidants et soignants" />
+        <meta property="og:description" content="COALA accompagne les transferts du quotidien. Soulage les aidants, sécurise la personne accompagnée. Fabriquée en France." />
+        <meta property="og:url" content="https://blousecoala.fr/" />
+        <meta property="og:site_name" content="COALA" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="COALA — Blouse de transfert" />
+        <meta name="twitter:description" content="Soulage les aidants, sécurise les transferts. Fabriquée en France par Connect Link." />
+        <link rel="canonical" href="https://blousecoala.fr/" />
         <script type="application/ld+json">{JSON.stringify(organizationJsonLd)}</script>
       </Helmet>
 

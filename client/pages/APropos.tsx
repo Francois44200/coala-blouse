@@ -9,7 +9,7 @@ export default function APropos() {
       <Helmet>
         <title>À propos — Connect Link, créateur de COALA</title>
         <meta name="description" content="Connect Link, entreprise roubaisienne créatrice de COALA, la blouse de transfert qui protège aidants et soignants." />
-        <link rel="canonical" href="https://connectlink.fr/a-propos" />
+        <link rel="canonical" href="https://blousecoala.fr/a-propos" />
       </Helmet>
       <NavBar />
       <main>

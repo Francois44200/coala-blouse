@@ -112,12 +112,14 @@ export default function JAideUnProche() {
         />
         <meta name="robots" content="index, follow" />
         <meta property="og:type" content="website" />
-        <meta property="og:title" content="J'aide un proche - COALA Blouse de transfert" />
-        <meta
-          property="og:description"
-          content="Blouse textile pour accompagner les transferts. Lavable, réutilisable, conçue en France."
-        />
-        <link rel="canonical" href="https://connectlink.fr/j-aide-un-proche" />
+        <meta property="og:title" content="J'aide un proche — Blouse COALA pour aidants" />
+        <meta property="og:description" content="Blouse textile pour accompagner les transferts. Lavable, réutilisable, conçue en France." />
+        <meta property="og:url" content="https://blousecoala.fr/j-aide-un-proche" />
+        <meta property="og:site_name" content="COALA" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="J'aide un proche — COALA" />
+        <meta name="twitter:description" content="La blouse de transfert pour accompagner un proche au quotidien. Conçue en France." />
+        <link rel="canonical" href="https://blousecoala.fr/j-aide-un-proche" />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 

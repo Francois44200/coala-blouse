@@ -99,8 +99,8 @@ const productJsonLd = {
   manufacturer: {
     "@type": "Organization",
     name: "Connect Link",
-    url: "https://connectlink.fr",
-    address: { "@type": "PostalAddress", addressLocality: "Roubaix", addressCountry: "FR" },
+    url: "https://blousecoala.fr",
+    address: { "@type": "PostalAddress", streetAddress: "70 rue du Docteur Yersin", addressLocality: "Loos", postalCode: "59120", addressCountry: "FR" },
   },
   offers: {
     "@type": "Offer",
@@ -571,12 +571,12 @@ export default function LaBlouseCoala() {
         <meta property="og:type" content="product" />
         <meta property="og:title" content="COALA — La blouse de transfert · Fiche produit" />
         <meta property="og:description" content="Quatre zones de prise renforcées, tissu certifié, tailles XS à XXL. Conçue et fabriquée en France par Connect Link." />
-        <meta property="og:url" content="https://connectlink.fr/la-blouse-coala" />
+        <meta property="og:url" content="https://blousecoala.fr/la-blouse-coala" />
         <meta property="og:site_name" content="COALA" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="COALA — La blouse de transfert · Fiche produit" />
         <meta name="twitter:description" content="Quatre zones de prise renforcées, tissu certifié, tailles XS à XXL. Conçue et fabriquée en France." />
-        <link rel="canonical" href="https://connectlink.fr/la-blouse-coala" />
+        <link rel="canonical" href="https://blousecoala.fr/la-blouse-coala" />
         <script type="application/ld+json">{JSON.stringify(productJsonLd)}</script>
       </Helmet>
 

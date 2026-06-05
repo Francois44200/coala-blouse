@@ -8,6 +8,7 @@ export default function MentionsLegales() {
       <Helmet>
         <title>Mentions légales — Connect Link</title>
         <meta name="description" content="Mentions légales du site connectlink.fr — éditeur, hébergeur, propriété intellectuelle." />
+        <link rel="canonical" href="https://blousecoala.fr/mentions-legales" />
         <meta name="robots" content="noindex" />
       </Helmet>
       <NavBar />

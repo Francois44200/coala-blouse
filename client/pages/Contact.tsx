@@ -9,7 +9,7 @@ export default function Contact() {
       <Helmet>
         <title>Contact — Connect Link / COALA</title>
         <meta name="description" content="Contactez l'équipe Connect Link pour toute question sur COALA : commande, devis, démonstration, partenariat." />
-        <link rel="canonical" href="https://connectlink.fr/contact" />
+        <link rel="canonical" href="https://blousecoala.fr/contact" />
       </Helmet>
       <NavBar />
       <main>
@@ -35,7 +35,7 @@ export default function Contact() {
               <div>
                 <p style={{ margin: 0, fontSize: "13px", color: "var(--muted)", textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: 600, marginBottom: "6px" }}>Adresse</p>
                 <p style={{ margin: 0, fontSize: "15px", color: "var(--ink)", lineHeight: "1.5" }}>
-                  70 rue du Docteur Versin<br />
+                  70 rue du Docteur Yersin<br />
                   Bio-incubateur Eurasanté<br />
                   59120 Loos · France
                 </p>

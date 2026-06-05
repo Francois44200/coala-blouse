@@ -9,7 +9,7 @@ export default function CommentCaMarche() {
       <Helmet>
         <title>COALA — Comment ça marche</title>
         <meta name="description" content="Découvrez comment utiliser la blouse COALA pour les transferts : geste, technique, cas d'usage, formation." />
-        <link rel="canonical" href="https://connectlink.fr/comment-ca-marche" />
+        <link rel="canonical" href="https://blousecoala.fr/comment-ca-marche" />
       </Helmet>
       <NavBar />
       <main>

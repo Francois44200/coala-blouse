@@ -9,7 +9,7 @@ export default function Devis() {
       <Helmet>
         <title>COALA — Demander un devis (structures de soin)</title>
         <meta name="description" content="Demandez un devis COALA pour équiper vos équipes. Structures d'aide à domicile, EHPAD, hôpitaux : devis personnalisé sous 48h." />
-        <link rel="canonical" href="https://connectlink.fr/devis" />
+        <link rel="canonical" href="https://blousecoala.fr/devis" />
       </Helmet>
       <NavBar />
       <main>
