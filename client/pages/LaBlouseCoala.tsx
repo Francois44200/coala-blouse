@@ -106,7 +106,7 @@ const productJsonLd = {
     "@type": "Offer",
     url: "https://shop.connectlink.fr",
     priceCurrency: "EUR",
-    price: "189",
+    price: "149",
     availability: "https://schema.org/InStock",
     eligibleRegion: "FR",
   },
@@ -165,14 +165,13 @@ function ProductBuy() {
             <p className="c-eyebrow"><span className="c-dot" />Blouse de transfert · réutilisable</p>
             <h1 className="c-h1" style={{ marginTop: 14 }}>La blouse <em>COALA</em></h1>
             <p className="c-lede" style={{ marginTop: 20 }}>
-              Une blouse textile pensée pour le transfert. Quatre zones de prise renforcées,
-              une coupe qui respecte la dignité de la personne accompagnée, un tissu certifié,
-              lavable jusqu'à 200 cycles.
+              Une blouse textile pensée pour le transfert. Quatre zones de prise renforcées et une structure exosquelette qui protège l'aidant.{" "}
+              COALA ne se voit pas, ne se sent pas mais vous protège lorsque vous en avez besoin.
             </p>
 
             <div className="fp-price">
-              <span className="fp-price-amount">189 €</span>
-              <span className="fp-price-meta">TTC · livraison France offerte dès 1 unité</span>
+              <span className="fp-price-amount">149 €</span>
+              <span className="fp-price-meta">TTC · livraison France offerte dès 200€ de commande</span>
             </div>
 
             <div className="fp-selectors">
