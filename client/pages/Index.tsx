@@ -130,7 +130,7 @@ function SolutionVisual() {
 /* Renseigner src avec l'URL de l'image uploadée pour chaque étape */
 const stepImages = [
   { src: "https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F0a03b36aafd94e879a675579ed372b0d", label: "01 / ENFILER" },
-  { src: "", label: "02 / ACCOMPAGNER" },
+  { src: "https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2Fbc9ace64599c4ec3bb75db9bf60439cf", label: "02 / ACCOMPAGNER" },
   { src: "", label: "03 / TRANSFÉRER" },
 ];
 
