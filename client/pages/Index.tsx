@@ -113,31 +113,12 @@ function HeroVisual() {
 function SolutionVisual() {
   return (
     <div style={{ width: "100%" }}>
-      <div style={{ position: "relative", background: "var(--bg-elev)", border: "1px solid var(--hair)", borderRadius: 20, padding: 32, aspectRatio: "4/5", overflow: "hidden" }}>
+      <div style={{ position: "relative", background: "var(--bg-elev)", backgroundImage: "url(https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2Feb04f1d723b64f49bc6ed25c988cf50a)", backgroundRepeat: "no-repeat", backgroundPosition: "center", backgroundSize: "cover", border: "1px solid rgba(211,184,114,1)", borderRadius: 20, padding: 32, aspectRatio: "4/5", overflow: "hidden" }}>
         <div aria-hidden="true" style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(to right, rgba(13,31,54,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(13,31,54,0.04) 1px, transparent 1px)", backgroundSize: "32px 32px", maskImage: "radial-gradient(70% 70% at 50% 50%, #000 60%, transparent 100%)", WebkitMaskImage: "radial-gradient(70% 70% at 50% 50%, #000 60%, transparent 100%)" }} />
         <span style={{ position: "absolute", top: 16, left: 20, fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)" }}>01</span>
-        <span style={{ position: "absolute", top: 16, right: 20, fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)" }}>FR · CL-B137</span>
-        <span style={{ position: "absolute", bottom: 16, left: 20, fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)" }}>échelle 1:8</span>
+        <span style={{ position: "absolute", top: 16, right: 20, fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)" }}>HP COALA - M</span>
         <span style={{ position: "absolute", bottom: 16, right: 20, fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 14, color: "var(--ink-2)" }}>vue technique</span>
 
-        <svg viewBox="0 0 400 480" style={{ position: "relative", zIndex: 1, width: "100%", height: "100%", display: "block" }} fill="none" aria-hidden="true">
-          <path d="M 100 90 Q 120 70 150 70 L 250 70 Q 280 70 300 90 L 330 130 Q 340 140 336 152 L 316 170 L 306 150 Q 304 144 300 150 L 300 420 Q 300 440 280 440 L 120 440 Q 100 440 100 420 L 100 150 Q 96 144 94 150 L 84 170 L 64 152 Q 60 140 70 130 Z" stroke="#0D1F36" strokeWidth="1.2" />
-          <path d="M 150 70 Q 200 110 250 70" stroke="#0D1F36" strokeWidth="1.2" fill="rgba(13,31,54,0.06)" />
-          <line x1="200" y1="120" x2="200" y2="430" stroke="#0D1F36" strokeWidth="1" strokeDasharray="3 4" />
-          <rect x="115" y="175" width="65" height="105" rx="8" stroke="#C97A52" strokeWidth="1.4" fill="rgba(201,122,82,0.06)" />
-          <rect x="220" y="175" width="65" height="105" rx="8" stroke="#C97A52" strokeWidth="1.4" fill="rgba(201,122,82,0.06)" />
-          <rect x="130" y="125" width="50" height="14" rx="4" stroke="#C97A52" strokeWidth="1.4" fill="rgba(201,122,82,0.12)" />
-          <rect x="220" y="125" width="50" height="14" rx="4" stroke="#C97A52" strokeWidth="1.4" fill="rgba(201,122,82,0.12)" />
-          <rect x="110" y="320" width="50" height="14" rx="4" stroke="#C97A52" strokeWidth="1.4" fill="rgba(201,122,82,0.12)" />
-          <rect x="240" y="320" width="50" height="14" rx="4" stroke="#C97A52" strokeWidth="1.4" fill="rgba(201,122,82,0.12)" />
-          <line x1="155" y1="132" x2="50" y2="100" stroke="#2A3B53" strokeWidth="0.8" />
-          <line x1="285" y1="225" x2="365" y2="225" stroke="#2A3B53" strokeWidth="0.8" />
-          <line x1="135" y1="327" x2="50" y2="380" stroke="#2A3B53" strokeWidth="0.8" />
-          <text x="50" y="92" fontFamily="Geist, sans-serif" fontSize="11" fill="#2A3B53">[01] poignée épaule</text>
-          <text x="365" y="222" textAnchor="end" fontFamily="Geist, sans-serif" fontSize="11" fill="#2A3B53">[02] zone de prise</text>
-          <text x="50" y="394" fontFamily="Geist, sans-serif" fontSize="11" fill="#2A3B53">[03] sangle de hanche</text>
-          <text x="200" y="98" textAnchor="middle" fontFamily="Instrument Serif, serif" fontStyle="italic" fontSize="14" fill="#0D1F36">coala</text>
-        </svg>
       </div>
     </div>
   );
