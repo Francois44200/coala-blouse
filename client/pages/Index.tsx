@@ -130,8 +130,7 @@ function SolutionVisual() {
 function StepIllu({ n }: { n: number }) {
   if (n === 0) return (
     <svg viewBox="0 0 240 180" width="100%" height="100%" aria-hidden="true">
-      <rect width="240" height="180" fill="#0F2747" />
-      <path d="M 90 50 Q 110 35 130 35 L 150 35 Q 170 35 180 50 L 188 70 L 178 76 L 174 64 L 172 150 L 96 150 L 96 64 L 92 76 L 80 70 Z" fill="#F2E9DC" opacity="0.92" />
+      <rect width="240" height="180" fill="none" style={{ backgroundImage: "url(https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F0a03b36aafd94e879a675579ed372b0d)", backgroundRepeat: "no-repeat", backgroundPosition: "center", backgroundSize: "cover" }} />
       <rect x="104" y="92" width="28" height="40" rx="3" stroke="#C97A52" strokeWidth="1.2" fill="none" strokeDasharray="3 2" />
       <rect x="138" y="92" width="28" height="40" rx="3" stroke="#C97A52" strokeWidth="1.2" fill="none" strokeDasharray="3 2" />
       <text x="120" y="170" textAnchor="middle" fill="rgba(242,233,220,0.5)" fontSize="10" letterSpacing="2">01 / ENFILER</text>
@@ -369,7 +368,7 @@ function Solution() {
 
 function HowItWorks() {
   const steps = [
-    { n: "01", title: "Enfiler", body: "La personne accompagnée porte COALA comme une blouse classique. Mise en place rapide, par devant ou par le bas selon la situation.", meta: "< 1 min" },
+    { n: "01", title: "Enfiler", body: "La personne accompagnée porte COALA comme une blouse classique. Mise en place rapide, par devant ou par le bas selon la situation.", meta: "< 10 Secondes" },
     { n: "02", title: "Accompagner", body: "L'aidant identifie les zones de prise — épaules, taille, hanches. Position basse, dos droit, prise stable, sans tirer sur les vêtements.", meta: "posture sécurisée" },
     { n: "03", title: "Transférer", body: "Le mouvement est guidé. La personne peut participer activement, l'aidant accompagne sans forcer. Lit, fauteuil, debout, sortie de salle de bain.", meta: "geste fluide" },
   ];
