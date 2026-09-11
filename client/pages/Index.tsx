@@ -643,9 +643,9 @@ function CTAFinal() {
             <div className="home-trust-grid" style={{ marginTop: 64, paddingTop: 32, borderTop: "1px solid rgba(245,240,230,0.18)" }}>
               {[
                 { strong: "24 h", sub: "délai de réponse moyen" },
-                { strong: "30 j", sub: "satisfait ou remboursé" },
+                { strong: "14\u00a0 j", sub: "pour un retour" },
                 { strong: "Facture", sub: "acquittée systématique" },
-                { strong: "Made in France", sub: "Roubaix · Hauts-de-France" },
+                { strong: "Design in France", sub: "" },
               ].map((t, i) => (
                 <div key={i}>
                   <strong style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 32, fontWeight: 400, color: "#F5F0E6", display: "block", letterSpacing: "-0.01em" }}>{t.strong}</strong>
