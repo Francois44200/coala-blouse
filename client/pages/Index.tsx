@@ -265,7 +265,7 @@ function LogosBar() {
 
 function Problem() {
   const cards = [
-    { stat: "20%", label: "des aidants déclarent une douleur du dos chronique liée aux transferts.", source: "Source DREES, 2022" },
+    { stat: "94%", label: "des aidants déclarent une douleur du dos chronique liée aux transferts.", source: "Source DREES, 2022" },
     { stat: "7 min", label: "la durée moyenne d'un transfert lit→fauteuil quand on n'a pas d'aide adaptée.", source: "Observation terrain" },
     { stat: "×3", label: "le risque de chute lors d'un transfert mal sécurisé en chambre.", source: "HAS, prévention chutes" },
   ];
@@ -280,7 +280,7 @@ function Problem() {
           </h2>
           <p className="c-lede" style={{ marginTop: 20 }}>
             Lever, déplacer, redresser, accompagner. Chaque jour, des millions de gestes
-            répétés — souvent improvisés, parfois douloureux, toujours sous tension.
+            répétés — parfois douloureux, toujours sous tension.
             COALA s'est conçue à partir de ce terrain-là.
           </p>
         </div>
