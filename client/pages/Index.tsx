@@ -355,7 +355,7 @@ function Solution() {
               Une blouse pensée<br />pour <em>accompagner</em><br />le geste.
             </h2>
             <p className="c-lede" style={{ marginTop: 24 }}>
-              COALA est portée par la personne accompagnée. Les zones de prise renforcées permettent à l'aidant de saisir, soutenir et guider le mouvement — sans forcer, sans matériel lourd, sans installation.
+              COALA est portée par la personne aidante. Les zones de prise renforcées permettent à la personne accompagnée de saisir à pleines mainset participer activement en toute sécurité— sans forcer, sans matériel lourd, sans installation.
             </p>
             <ul style={{ listStyle: "none", padding: 0, margin: "36px 0 0", display: "flex", flexDirection: "column", gap: 22 }} role="list">
               {benefits.map((b, i) => (
