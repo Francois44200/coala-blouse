@@ -127,38 +127,22 @@ function SolutionVisual() {
 /* ============================================================
    Step Images
    ============================================================ */
-/* Renseigner src avec l'URL de l'image uploadée pour chaque étape */
 const stepImages = [
   { src: "https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F0a03b36aafd94e879a675579ed372b0d", label: "01 / ENFILER" },
   { src: "https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2Fbc9ace64599c4ec3bb75db9bf60439cf", label: "02 / ACCOMPAGNER" },
-  { src: "", label: "03 / TRANSFÉRER" },
+  { src: "https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F3a46e9d90cd840f0a0631429d562624c", label: "03 / TRANSFÉRER" },
 ];
 
 function StepIllu({ n }: { n: number }) {
   const step = stepImages[n];
-
-  if (step.src) {
-    return (
-      <img
-        src={step.src}
-        alt={step.label}
-        loading="lazy"
-        decoding="async"
-        style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "center" }}
-      />
-    );
-  }
-
   return (
-    <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, padding: 20, border: "1px dashed rgba(242,233,220,0.28)", borderRadius: 12, color: "rgba(242,233,220,0.55)", textAlign: "center" }}>
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect x="3" y="4" width="18" height="16" rx="2" />
-        <circle cx="9" cy="10" r="1.6" />
-        <path d="M 4 18 L 10 13 L 14 16 L 17 14 L 20 17" />
-      </svg>
-      <span style={{ fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase" }}>{step.label}</span>
-      <span style={{ fontSize: 11.5 }}>Encart image à uploader</span>
-    </div>
+    <img
+      src={step.src}
+      alt={step.label}
+      loading="lazy"
+      decoding="async"
+      style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "center" }}
+    />
   );
 }
 
