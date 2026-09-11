@@ -389,12 +389,27 @@ function HowItWorks() {
         </ol>
         <div style={{ borderBottom: "1px solid var(--hair)" }} />
 
-        <div className="c-reveal" style={{ marginTop: 56, padding: "22px 28px", background: "var(--ink)", color: "var(--bg)", borderRadius: 999, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 22 }}>Voir la démonstration vidéo (2 min)</span>
-          <Link to="/comment-ca-marche" aria-label="Voir la vidéo de démonstration" style={{ width: 44, height: 44, borderRadius: 999, background: "var(--accent)", color: "white", display: "inline-flex", alignItems: "center", justifyContent: "center", textDecoration: "none" }}>
+        <a
+          className="c-reveal"
+          href="https://www.youtube.com/watch?v=l8cmaHFffg0"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ marginTop: 56, padding: "16px 20px", background: "var(--ink)", color: "var(--bg)", borderRadius: 999, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 20, textDecoration: "none" }}
+        >
+          <span style={{ display: "flex", alignItems: "center", gap: 20, minWidth: 0 }}>
+            <img
+              src="https://img.youtube.com/vi/l8cmaHFffg0/mqdefault.jpg"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              style={{ width: 96, height: 56, objectFit: "cover", borderRadius: 999, flexShrink: 0 }}
+            />
+            <span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 22 }}>Voir la démonstration vidéo (2 min)</span>
+          </span>
+          <span aria-hidden="true" style={{ width: 44, height: 44, borderRadius: 999, background: "var(--accent)", color: "white", display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
             <PlayIcon />
-          </Link>
-        </div>
+          </span>
+        </a>
       </div>
     </section>
   );
