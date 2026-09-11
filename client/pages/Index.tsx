@@ -263,6 +263,24 @@ function LogosBar() {
   );
 }
 
+function ImageBanner() {
+  return (
+    <section aria-label="Présentation visuelle de COALA" style={{ padding: "0 0 56px" }}>
+      <div className="c-container c-reveal">
+        <div style={{ borderRadius: 22, overflow: "hidden", boxShadow: "0 24px 56px -28px rgba(15,39,71,0.28)" }}>
+          <img
+            src="https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F002999264da94becb7d6f75da0bb8cda?format=webp&width=800&height=1200"
+            alt="Présentation visuelle de COALA"
+            loading="lazy"
+            decoding="async"
+            style={{ display: "block", width: "100%", aspectRatio: "16 / 5", objectFit: "cover", objectPosition: "center" }}
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Problem() {
   const cards = [
     { stat: "94%", label: "des aidants déclarent une douleur du dos chronique liée aux transferts.", source: "Source DREES, 2022" },
@@ -719,6 +737,7 @@ export default function Index() {
       <main>
         <Hero />
         <LogosBar />
+        <ImageBanner />
         <Problem />
         <Solution />
         <HowItWorks />
