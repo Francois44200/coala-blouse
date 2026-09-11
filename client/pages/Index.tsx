@@ -321,9 +321,9 @@ function Solution() {
   const benefits = [
     { icon: <ShieldIcon />, title: "Sécurise le geste", body: "Quatre zones de prise renforcées, points d'appui répartis, poignées nettoyables à la lingette desinfectante" },
     { icon: <WeightIcon />, title: "Soulage l'aidant", body: "Posture non contraignante, effort réparti sur le corps — moins de sollicitation, moins de risque, plus de participation." },
-    { icon: <LeafIcon />, title: "Respecte la personne", body: "Tissu certifié, port digne, participation active de la personne accompagnée favorisée." },
+    { icon: <LeafIcon />, title: "Respecte la personne", body: "Invisible de l'extérieur, imperceptible pour l'utilisateur, participation active de la personne accompagnée favorisée." },
     { icon: <LinkIcon />, title: "Complémentaire au matériel", body: "Ne remplace pas le lève-personne. S'utilise en complément pour les transferts avec participation partielle." },
-    { icon: <ZapIcon />, title: "Efficace dès la première utilisation", body: "Enfilage en moins d'une minute. Aucun temps d'installation, aucun bras de levier, aucun accessoire." },
+    { icon: <ZapIcon />, title: "Efficace dès la première utilisation", body: "Enfilage en quelques secondes. Aucun temps d'installation, aucun bras de levier, aucun accessoire." },
     { icon: <LayersIcon />, title: "Adaptable à tous les contextes", body: "Domicile, EHPAD, hôpital, service SAP. Lit, fauteuil, debout, salle de bain — un seul outil." },
   ];
   return (
