@@ -59,7 +59,7 @@ export function Footer() {
 
         <div className="c-footer__bottom">
           <div className="c-footer__legal">
-            <span>© 2025 Connect Link · COALA® — Conçu &amp; fabriqué en France à Roubaix</span>
+            <span>© 2025 Connect Link · COALA® — Conçu en France</span>
             <Link to="/mentions-legales">Mentions légales</Link>
             <Link to="/politique-confidentialite">Politique de confidentialité</Link>
             <Link to="/cgv">CGV</Link>
