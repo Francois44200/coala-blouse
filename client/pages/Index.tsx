@@ -79,55 +79,15 @@ function useReveal() {
 function HeroVisual() {
   return (
     <div style={{ position: "relative", aspectRatio: "5/6", width: "100%" }}>
-      <div style={{ position: "absolute", inset: 0, borderRadius: 22, overflow: "hidden", boxShadow: "0 24px 56px -28px rgba(15,39,71,0.32), 0 2px 6px rgba(15,39,71,0.06)" }}>
-        {/* Background gradient */}
-        <svg viewBox="0 0 400 480" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style={{ display: "block", position: "absolute", inset: 0 }} aria-hidden="true">
-          <defs>
-            <linearGradient id="hv-bg" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#173B66" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#0F2747" stopOpacity="1" />
-            </linearGradient>
-            <radialGradient id="hv-halo" cx="50%" cy="35%" r="55%">
-              <stop offset="0%" stopColor="#2D6BE0" stopOpacity="0.35" />
-              <stop offset="100%" stopColor="#0F2747" stopOpacity="0" />
-            </radialGradient>
-          </defs>
-          <rect width="400" height="480" fill="url(#hv-bg)" />
-          <rect width="400" height="480" fill="url(#hv-halo)" />
-        </svg>
-
-        {/* Blouse silhouette */}
-        <svg style={{ position: "absolute", left: "50%", top: "50%", width: "58%", transform: "translate(-50%,-50%)", filter: "drop-shadow(0 30px 40px rgba(0,0,0,0.35))" }} viewBox="0 0 320 420" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="hv-bl" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#FBF7EE" stopOpacity="0.96" />
-              <stop offset="100%" stopColor="#E8DEC9" stopOpacity="0.92" />
-            </linearGradient>
-          </defs>
-          <path d="M 80 70 Q 100 50 130 50 L 190 50 Q 220 50 240 70 L 270 110 Q 280 120 276 132 L 256 150 L 246 130 Q 244 124 240 130 L 240 360 Q 240 380 220 380 L 100 380 Q 80 380 80 360 L 80 130 Q 76 124 74 130 L 64 150 L 44 132 Q 40 120 50 110 Z" fill="url(#hv-bl)" stroke="rgba(15,39,71,0.18)" strokeWidth="1" />
-          <path d="M 130 50 Q 160 80 190 50" fill="rgba(15,39,71,0.85)" />
-          <line x1="160" y1="80" x2="160" y2="370" stroke="rgba(15,39,71,0.18)" strokeWidth="1.2" strokeDasharray="3 3" />
-          <rect x="92" y="160" width="56" height="92" rx="6" fill="none" stroke="#C97A52" strokeWidth="1.4" strokeDasharray="4 3" />
-          <rect x="172" y="160" width="56" height="92" rx="6" fill="none" stroke="#C97A52" strokeWidth="1.4" strokeDasharray="4 3" />
-          <path d="M 105 105 L 145 105" stroke="#C97A52" strokeWidth="3" strokeLinecap="round" />
-          <path d="M 175 105 L 215 105" stroke="#C97A52" strokeWidth="3" strokeLinecap="round" />
-          <text x="160" y="130" textAnchor="middle" fontFamily="Geist, sans-serif" fontSize="11" fontWeight="600" fill="rgba(15,39,71,0.55)" letterSpacing="0.1em">COALA</text>
-        </svg>
-
-        {/* Floating card — top left */}
-        <div style={{ position: "absolute", top: "5%", left: "4%", background: "rgba(251,247,238,0.96)", backdropFilter: "blur(8px)", border: "1px solid rgba(15,39,71,0.08)", borderRadius: 14, padding: "14px 16px", boxShadow: "0 12px 32px -16px rgba(0,0,0,0.4)", minWidth: 200 }}>
-          <div style={{ fontSize: 11, fontWeight: 500, color: "#C97A52", letterSpacing: "0.12em", textTransform: "uppercase" }}>Zone de prise</div>
-          <div style={{ marginTop: 6, fontSize: 14, fontWeight: 500, color: "#0D1F36" }}>Renforcée &amp; ergonomique</div>
-          <div style={{ marginTop: 4, fontSize: 12, color: "#6B7891" }}>x4 par blouse · normes EN ISO 13688</div>
-        </div>
+      <div style={{ position: "absolute", inset: 0, borderRadius: 22, overflow: "hidden", boxShadow: "0 24px 56px -28px rgba(15,39,71,0.32), 0 2px 6px rgba(15,39,71,0.06)", backgroundImage: "url(https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F3db594d5efc34d709b60baa2c75efe10)", backgroundRepeat: "no-repeat", backgroundPosition: "center", backgroundSize: "cover" }}>
 
         {/* Floating card — bottom right */}
         <div style={{ position: "absolute", bottom: "6%", right: "4%", background: "rgba(251,247,238,0.96)", backdropFilter: "blur(8px)", border: "1px solid rgba(15,39,71,0.08)", borderRadius: 14, padding: "14px 16px", boxShadow: "0 12px 32px -16px rgba(0,0,0,0.4)", minWidth: 240 }}>
           <div style={{ fontFamily: "var(--font-sans)", fontSize: 44, fontWeight: 500, letterSpacing: "-0.03em", color: "#0D1F36", lineHeight: 1 }}>
-            −42<span style={{ fontSize: 22, color: "#C97A52" }}>%</span>
+            95<span style={{ fontSize: 22, color: "#C97A52" }}>%</span>
           </div>
-          <div style={{ marginTop: 8, fontSize: 12.5, color: "#2A3B53", lineHeight: 1.35 }}>d'effort lombaire mesuré<br />lors d'un transfert lit/fauteuil</div>
-          <div style={{ marginTop: 8, fontSize: 11, color: "#6B7891", fontStyle: "italic" }}>Étude pilote terrain · n=18 aidants</div>
+          <div style={{ marginTop: 8, fontSize: 12.5, color: "#2A3B53", lineHeight: 1.35 }}>d'impact sur la Santé et les Conditions de Travail des Soignants&nbsp;</div>
+          <div style={{ marginTop: 8, fontSize: 11, color: "#6B7891", fontStyle: "italic" }}>Étude ARACT 2026 · n=48 soignants / n=665 patients / Utilisation quotidienne sur 12 mois</div>
         </div>
 
         {/* Floating card — bottom left */}
@@ -258,11 +218,11 @@ function Hero() {
             </div>
 
             <div style={{ marginTop: 36, fontSize: 13.5, color: "var(--muted)", display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
-              <span>Conçu en France</span>
+              <span>Conçu et développé en France</span>
               <span style={{ opacity: 0.5 }}>·</span>
               <span>Lavable &amp; réutilisable</span>
               <span style={{ opacity: 0.5 }}>·</span>
-              <span>Utilisé en ADMR, EHPAD &amp; à domicile</span>
+              <span>Utilisé en EHPAD &amp; à domicile</span>
             </div>
           </div>
 
@@ -277,8 +237,8 @@ function Hero() {
 }
 
 function LogosBar() {
-  const partners = ["Eurasanté", "VYV³", "ADMR", "AG2R La Mondiale", "BPI France", "Métropole Européenne de Lille", "Groupe AHNAC", "Euramaterials", "Eurasilver"];
-  const awards = ["French Tech", "Silver Surfer", "Silver Eco Festival", "Innovation & Prévention", "Salon SAP", "Lambin-Ravau"];
+  const partners = ["Eurasanté", "VYV³", "ADMR", "AG2R La Mondiale", "BPI France", "Métropole Européenne de Lille", "Groupe AHNAC", "Euramaterials"];
+  const awards = ["French Tech", "Silver Surfer", "Silver Eco Festival", "Innovation & Prévention", "Salon SAP", "SantExpo 2026"];
   return (
     <section aria-label="Partenaires et distinctions" style={{ padding: "24px 0 56px" }}>
       <div className="c-container c-reveal">
@@ -292,8 +252,8 @@ function LogosBar() {
           <p style={{ fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)", textAlign: "center", marginBottom: 16 }}>Primé &amp; reconnu</p>
           <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0", alignItems: "center" }} role="list">
             {awards.map((name) => (
-              <li key={name} style={{ padding: "8px 20px", borderRight: "1px solid var(--hair)", color: "var(--ink-2)", fontSize: 14 }}>
-                <span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 16 }}>{name}</span>
+              <li key={name} style={{ padding: "8px 20px", borderRight: "1px solid var(--hair)", color: "var(--ink-2)", fontSize: 14, fontFamily: name === "SantExpo 2026" ? "__Inter_d65c78, sans-serif" : "var(--font-serif)", fontStyle: name === "SantExpo 2026" ? "normal" : "italic" }}>
+                {name === "SantExpo 2026" ? name : <span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 16 }}>{name}</span>}
               </li>
             ))}
           </ul>
