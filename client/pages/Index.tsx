@@ -129,7 +129,7 @@ function SolutionVisual() {
    ============================================================ */
 /* Renseigner src avec l'URL de l'image uploadée pour chaque étape */
 const stepImages = [
-  { src: "", label: "01 / ENFILER" },
+  { src: "https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F0a03b36aafd94e879a675579ed372b0d", label: "01 / ENFILER" },
   { src: "", label: "02 / ACCOMPAGNER" },
   { src: "", label: "03 / TRANSFÉRER" },
 ];
@@ -371,7 +371,7 @@ function Solution() {
 function HowItWorks() {
   const steps = [
     { n: "01", title: "Enfiler", body: "La personne accompagnée porte COALA comme une blouse classique. Mise en place rapide, par devant ou par le bas selon la situation.", meta: "< 10 Secondes" },
-    { n: "02", title: "Accompagner", body: "L'aidant identifie les zones de prise — épaules, taille, hanches. Position basse, dos droit, prise stable, sans tirer sur les vêtements.", meta: "posture sécurisée" },
+    { n: "02", title: "Accompagner", body: "L'aidant identifie les zones de prise — épaules et hanches. Position basse, dos droit, prise stable, sans contraintes sur le dos et les bras.", meta: "posture sécurisée" },
     { n: "03", title: "Transférer", body: "Le mouvement est guidé. La personne peut participer activement, l'aidant accompagne sans forcer. Lit, fauteuil, debout, sortie de salle de bain.", meta: "geste fluide" },
   ];
   return (
