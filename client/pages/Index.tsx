@@ -79,7 +79,7 @@ function useReveal() {
 function HeroVisual() {
   return (
     <div style={{ position: "relative", aspectRatio: "5/6", width: "100%" }}>
-      <div style={{ position: "absolute", inset: 0, borderRadius: 22, overflow: "hidden", boxShadow: "0 24px 56px -28px rgba(15,39,71,0.32), 0 2px 6px rgba(15,39,71,0.06)", backgroundImage: "url(https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F3db594d5efc34d709b60baa2c75efe10)", backgroundRepeat: "no-repeat", backgroundPosition: "center", backgroundSize: "cover" }}>
+      <div style={{ position: "absolute", inset: 0, borderRadius: 0, overflow: "hidden", boxShadow: "0 24px 56px -28px rgba(15,39,71,0.32), 0 2px 6px rgba(15,39,71,0.06)", backgroundImage: "url(https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F3db594d5efc34d709b60baa2c75efe10)", backgroundRepeat: "no-repeat", backgroundPosition: "center", backgroundSize: "cover" }}>
 
         {/* Floating card — bottom right */}
         <div style={{ position: "absolute", bottom: "6%", right: "4%", background: "rgba(251,247,238,0.96)", backdropFilter: "blur(8px)", border: "1px solid rgba(15,39,71,0.08)", borderRadius: 14, padding: "14px 16px", boxShadow: "0 12px 32px -16px rgba(0,0,0,0.4)", minWidth: 240 }}>
@@ -267,7 +267,7 @@ function ImageBanner() {
   return (
     <section aria-label="Présentation visuelle de COALA" style={{ padding: "0 0 56px" }}>
       <div className="c-container c-reveal">
-        <div style={{ width: "70%", margin: "0 auto", borderRadius: 22, overflow: "hidden", boxShadow: "0 24px 56px -28px rgba(15,39,71,0.28)" }}>
+        <div style={{ width: "70%", margin: "0 auto", borderRadius: 0, overflow: "hidden", boxShadow: "0 24px 56px -28px rgba(15,39,71,0.28)" }}>
           <img
             src="https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F002999264da94becb7d6f75da0bb8cda?format=webp&width=800&height=1200"
             alt="Présentation visuelle de COALA"
