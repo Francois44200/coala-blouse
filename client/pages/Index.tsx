@@ -416,7 +416,7 @@ function HowItWorks() {
 }
 
 function Parcours() {
-  const aidantsBullets = ["Conseil avant achat par téléphone ou email", "Livraison à domicile, retours sous 30 jours", "Facture acquittée pour les démarches d'aide", "Tutoriels vidéo & service client humain"];
+  const aidantsBullets = ["Conseil avant achat", "Livraison à domicile, retours sous 14 jours", "Facture acquittée pour les démarches d'aide", "Tutoriels vidéo & service client humain"];
   const prosBullets = ["Démonstration sur site possible", "Tarifs structure & commandes groupées", "Tailles et matériaux adaptés à votre terrain", "Accompagnement formation et retours d'usage"];
 
   return (
@@ -438,7 +438,7 @@ function Parcours() {
             </div>
             <h3 className="c-h2" style={{ marginBottom: 16 }}>J'aide un proche</h3>
             <p style={{ color: "var(--ink-2)", fontSize: 16, lineHeight: 1.5, maxWidth: "42ch" }}>
-              Pour celles et ceux qui accompagnent au quotidien. Comprendre, choisir, commander COALA — avec facture acquittée fournie pour vos démarches.
+              Pour celles et ceux qui accompagnent au quotidien. Comprendre, choisir, commander COALA — Profitez de nos tutos bonnes pratiques.
             </p>
             <ul style={{ listStyle: "none", padding: 0, margin: "28px 0 0", display: "flex", flexDirection: "column", gap: 12 }} role="list">
               {aidantsBullets.map((b, i) => (
@@ -449,8 +449,8 @@ function Parcours() {
               ))}
             </ul>
             <div style={{ marginTop: "auto", paddingTop: 28, borderTop: "1px solid var(--hair)", display: "flex", alignItems: "baseline", gap: 16 }}>
-              <span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 42, letterSpacing: "-0.02em", lineHeight: 1, color: "var(--ink)", whiteSpace: "nowrap" }}>12 800+</span>
-              <span style={{ fontSize: 13, color: "var(--muted)" }}>aidants équipés à domicile</span>
+              <span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 42, letterSpacing: "-0.02em", lineHeight: 1, color: "var(--ink)", whiteSpace: "nowrap" }}>1500+</span>
+              <span style={{ fontSize: 13, color: "var(--muted)" }}>soignants et aidants équipés à domicile</span>
             </div>
             <div style={{ marginTop: 28, display: "flex", gap: 12, flexWrap: "wrap" }}>
               <Link to="/j-aide-un-proche" className="c-btn c-btn--primary">
