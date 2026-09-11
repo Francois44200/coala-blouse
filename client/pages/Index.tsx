@@ -338,7 +338,7 @@ const LayersIcon = () => (
 
 function Solution() {
   const benefits = [
-    { icon: <ShieldIcon />, title: "Sécurise le geste", body: "Quatre zones de prise renforcées, points d'appui répartis, anti-glissement intégré." },
+    { icon: <ShieldIcon />, title: "Sécurise le geste", body: "Quatre zones de prise renforcées, points d'appui répartis, poignées nettoyables à la lingette desinfectante" },
     { icon: <WeightIcon />, title: "Soulage l'aidant", body: "Posture corrigée, effort réparti sur le corps — moins de tensions lombaires mesuré." },
     { icon: <LeafIcon />, title: "Respecte la personne", body: "Tissu certifié, port digne, participation active de la personne accompagnée favorisée." },
     { icon: <LinkIcon />, title: "Complémentaire au matériel", body: "Ne remplace pas le lève-personne. S'utilise en complément pour les transferts avec participation partielle." },
@@ -355,7 +355,7 @@ function Solution() {
               Une blouse pensée<br />pour <em>accompagner</em><br />le geste.
             </h2>
             <p className="c-lede" style={{ marginTop: 24 }}>
-              COALA est portée par la personne aidante. Les zones de prise renforcées permettent à la personne accompagnée de saisir à pleines mainset participer activement en toute sécurité— sans forcer, sans matériel lourd, sans installation.
+              COALA est portée par la personne aidante. Les zones de prise renforcées permettent à la personne accompagnée de saisir à pleines mains et participer activement en toute sécurité— sans forcer, sans matériel lourd, sans installation.
             </p>
             <ul style={{ listStyle: "none", padding: 0, margin: "36px 0 0", display: "flex", flexDirection: "column", gap: 22 }} role="list">
               {benefits.map((b, i) => (
