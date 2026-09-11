@@ -125,38 +125,40 @@ function SolutionVisual() {
 }
 
 /* ============================================================
-   Step Illustrations
+   Step Images
    ============================================================ */
+/* Renseigner src avec l'URL de l'image uploadée pour chaque étape */
+const stepImages = [
+  { src: "", label: "01 / ENFILER" },
+  { src: "", label: "02 / ACCOMPAGNER" },
+  { src: "", label: "03 / TRANSFÉRER" },
+];
+
 function StepIllu({ n }: { n: number }) {
-  if (n === 0) return (
-    <svg viewBox="0 0 240 180" width="100%" height="100%" aria-hidden="true">
-      <rect width="240" height="180" fill="none" style={{ backgroundImage: "url(https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F0a03b36aafd94e879a675579ed372b0d)", backgroundRepeat: "no-repeat", backgroundPosition: "center", backgroundSize: "cover" }} />
-      <rect x="104" y="92" width="28" height="40" rx="3" stroke="#C97A52" strokeWidth="1.2" fill="none" strokeDasharray="3 2" />
-      <rect x="138" y="92" width="28" height="40" rx="3" stroke="#C97A52" strokeWidth="1.2" fill="none" strokeDasharray="3 2" />
-      <text x="120" y="170" textAnchor="middle" fill="rgba(242,233,220,0.5)" fontSize="10" letterSpacing="2">01 / ENFILER</text>
-    </svg>
-  );
-  if (n === 1) return (
-    <svg viewBox="0 0 240 180" width="100%" height="100%" aria-hidden="true">
-      <rect width="240" height="180" fill="#0F2747" />
-      <circle cx="92" cy="50" r="10" fill="#F2E9DC" />
-      <path d="M 78 75 L 78 130 M 78 130 L 70 165 M 78 130 L 86 165 M 78 90 L 110 100 M 78 95 L 60 110" stroke="#F2E9DC" strokeWidth="3" strokeLinecap="round" fill="none" />
-      <circle cx="150" cy="55" r="10" fill="#F4DDCD" />
-      <path d="M 142 75 L 142 135 M 142 135 L 134 165 M 142 135 L 150 165 M 142 90 L 110 100" stroke="#F4DDCD" strokeWidth="3" strokeLinecap="round" fill="none" />
-      <circle cx="110" cy="100" r="8" fill="none" stroke="#C97A52" strokeWidth="1.4" strokeDasharray="2 2" />
-      <text x="120" y="170" textAnchor="middle" fill="rgba(242,233,220,0.5)" fontSize="10" letterSpacing="2">02 / ACCOMPAGNER</text>
-    </svg>
-  );
+  const step = stepImages[n];
+
+  if (step.src) {
+    return (
+      <img
+        src={step.src}
+        alt={step.label}
+        loading="lazy"
+        decoding="async"
+        style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "center" }}
+      />
+    );
+  }
+
   return (
-    <svg viewBox="0 0 240 180" width="100%" height="100%" aria-hidden="true">
-      <rect width="240" height="180" fill="#0F2747" />
-      <rect x="20" y="100" width="60" height="30" rx="4" fill="#1A3A66" stroke="#F2E9DC" strokeWidth="1" opacity="0.6" />
-      <rect x="160" y="80" width="60" height="50" rx="4" fill="#1A3A66" stroke="#F2E9DC" strokeWidth="1" opacity="0.6" />
-      <path d="M 90 115 Q 120 80 150 105" stroke="#C97A52" strokeWidth="1.6" strokeDasharray="4 3" fill="none" />
-      <path d="M 144 100 L 152 106 L 144 112" stroke="#C97A52" strokeWidth="1.6" fill="none" />
-      <circle cx="120" cy="86" r="6" fill="#F2E9DC" />
-      <text x="120" y="170" textAnchor="middle" fill="rgba(242,233,220,0.5)" fontSize="10" letterSpacing="2">03 / TRANSFÉRER</text>
-    </svg>
+    <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, padding: 20, border: "1px dashed rgba(242,233,220,0.28)", borderRadius: 12, color: "rgba(242,233,220,0.55)", textAlign: "center" }}>
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <circle cx="9" cy="10" r="1.6" />
+        <path d="M 4 18 L 10 13 L 14 16 L 17 14 L 20 17" />
+      </svg>
+      <span style={{ fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase" }}>{step.label}</span>
+      <span style={{ fontSize: 11.5 }}>Encart image à uploader</span>
+    </div>
   );
 }
 
