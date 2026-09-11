@@ -273,7 +273,7 @@ function ImageBanner() {
             alt="Présentation visuelle de COALA"
             loading="lazy"
             decoding="async"
-            style={{ display: "block", width: "100%", aspectRatio: "16 / 5", objectFit: "cover", objectPosition: "center" }}
+            style={{ display: "block", width: "100%", height: "auto", objectFit: "contain" }}
           />
         </div>
       </div>
