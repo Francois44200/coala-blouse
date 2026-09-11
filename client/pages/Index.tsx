@@ -417,7 +417,7 @@ function HowItWorks() {
 
 function Parcours() {
   const aidantsBullets = ["Conseil avant achat", "Livraison à domicile, retours sous 14 jours", "Facture acquittée pour les démarches d'aide", "Tutoriels vidéo & service client humain"];
-  const prosBullets = ["Démonstration sur site possible", "Tarifs structure & commandes groupées", "Tailles et matériaux adaptés à votre terrain", "Accompagnement formation et retours d'usage"];
+  const prosBullets = ["Démonstration sur site ou par visio", "Broderie et personnalisation en commandes groupées", "Accompagnement formation et retours d'usage", "Modèle COALA Pro dédié et durable"];
 
   return (
     <section className="c-section-pad-lg" id="parcours">
@@ -470,7 +470,7 @@ function Parcours() {
             </div>
             <h3 className="c-h2" style={{ marginBottom: 16, color: "#F5F0E6" }}>J'équipe une équipe</h3>
             <p style={{ color: "rgba(245,240,230,0.85)", fontSize: 16, lineHeight: 1.5, maxWidth: "42ch" }}>
-              ADMR, EHPAD, hôpitaux, services à domicile. Devis, démonstration sur site, déploiement accompagné — pour réduire la pénibilité et prévenir les TMS.
+              Services à domicile, EHPAD, hôpitaux, Handicap . Devis, démonstration sur site ou visio, déploiement accompagné — pour réduire la pénibilité et prévenir les TMS.
             </p>
             <ul style={{ listStyle: "none", padding: 0, margin: "28px 0 0", display: "flex", flexDirection: "column", gap: 12 }} role="list">
               {prosBullets.map((b, i) => (
@@ -481,7 +481,7 @@ function Parcours() {
               ))}
             </ul>
             <div style={{ marginTop: "auto", paddingTop: 28, borderTop: "1px solid rgba(245,240,230,0.18)", display: "flex", alignItems: "baseline", gap: 16 }}>
-              <span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 42, letterSpacing: "-0.02em", lineHeight: 1, color: "#F5F0E6", whiteSpace: "nowrap" }}>38</span>
+              <span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 42, letterSpacing: "-0.02em", lineHeight: 1, color: "#F5F0E6", whiteSpace: "nowrap" }}>200+</span>
               <span style={{ fontSize: 13, color: "rgba(245,240,230,0.65)" }}>structures partenaires déployées</span>
             </div>
             <div style={{ marginTop: 28, display: "flex", gap: 12, flexWrap: "wrap" }}>
