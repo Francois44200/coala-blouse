@@ -371,8 +371,8 @@ function Solution() {
 function HowItWorks() {
   const steps = [
     { n: "01", title: "Enfiler", body: "Le soignant porte COALA comme sa blouse habituelle. Enfilage et mise en place rapide, identique à une blouse classique lorsque les tenseurs sont relâchés et les poignées rentrées.", meta: "< 10 Secondes" },
-    { n: "02", title: "Accompagner", body: "L'aidant identifie les zones de prise — épaules et hanches. Position basse, dos droit, prise stable, sans contraintes sur le dos et les bras.", meta: "posture sécurisée" },
-    { n: "03", title: "Transférer", body: "Le mouvement est guidé. La personne peut participer activement, l'aidant accompagne sans forcer. Lit, fauteuil, debout, sortie de salle de bain.", meta: "geste fluide" },
+    { n: "02", title: "Accompagner", body: "La personne aidée identifie et saisie les zones de prise — épaules et hanches. Position basse, dos droit, prise stable, sans contraintes sur le dos et les bras.", meta: "posture non-contraignante des bras et du dos" },
+    { n: "03", title: "Transférer", body: "Le mouvement est guidé. La personne peut participer activement, l'aidant accompagne sans forcer. Lit, fauteuil, debout, sortie de salle de bain.", meta: "geste fluide et sécurisé" },
   ];
   return (
     <section className="c-section-pad-lg" id="fonctionnement">
