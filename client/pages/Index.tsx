@@ -273,7 +273,7 @@ function ImageBanner() {
             alt="Présentation visuelle de COALA"
             loading="lazy"
             decoding="async"
-            style={{ display: "block", width: "100%", height: "auto", objectFit: "contain" }}
+            style={{ display: "block", width: "100%", height: "auto", objectFit: "contain", borderRadius: 0 }}
           />
         </div>
       </div>
@@ -284,7 +284,7 @@ function ImageBanner() {
 function Problem() {
   const cards = [
     { stat: "94%", label: "des aidants déclarent une douleur du dos chronique liée aux transferts.", source: "Source DREES, 2022" },
-    { stat: "7 min", label: "la durée moyenne d'un transfert lit→fauteuil quand on n'a pas d'aide adaptée.", source: "Observation terrain" },
+    { stat: "4 min", label: "la durée moyenne d'un transfert lit→fauteuil à l'aide d'une machine", source: "Observation terrain" },
     { stat: "×3", label: "le risque de chute lors d'un transfert mal sécurisé en chambre.", source: "HAS, prévention chutes" },
   ];
   return (
@@ -306,7 +306,7 @@ function Problem() {
         <div className="home-problem-grid" style={{ marginTop: 64, borderTop: "1px solid var(--hair)", borderBottom: "1px solid var(--hair)" }}>
           {cards.map((c, i) => (
             <div key={i} className="c-reveal" style={{ padding: "40px 32px 36px", borderRight: i < cards.length - 1 ? "1px solid var(--hair)" : "none", transitionDelay: `${i * 80}ms` }}>
-              <div style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "clamp(64px,7vw,88px)", lineHeight: 1, color: "var(--ink)", letterSpacing: "-0.02em" }}>{c.stat}</div>
+              <div style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "clamp(64px,7vw,88px)", lineHeight: 1, color: "var(--ink)", letterSpacing: "-0.02em", overflow: "hidden" }}>{c.stat}</div>
               <p style={{ marginTop: 20, fontSize: 17, lineHeight: 1.45, color: "var(--ink-2)", maxWidth: "32ch" }}>{c.label}</p>
               <p style={{ marginTop: 16, fontSize: 12, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--muted)" }}>{c.source}</p>
             </div>
