@@ -553,9 +553,22 @@ function Preuves() {
         <div className="c-reveal" style={{ marginTop: 80, paddingTop: 32, borderTop: "1px solid var(--hair)", display: "flex", alignItems: "center", gap: 40, flexWrap: "wrap" }}>
           <span style={{ fontSize: 12, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)", flexShrink: 0 }}>Vu dans la presse</span>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 32, fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 22, color: "var(--ink-2)" }}>
-            {["BFM", "Les Échos", "France Inter", "Hospimedia", "Silver Eco", "La Voix du Nord"].map((p) => (
-              <span key={p}>{p}</span>
-            ))}
+            {[
+              { name: "La Tribune", href: "https://www.youtube.com/watch?v=8uEgNJhQlwQ" },
+              { name: "Les Échos" },
+              { name: "France Inter" },
+              { name: "Hospimedia" },
+              { name: "Silver Eco" },
+              { name: "La Voix du Nord" },
+            ].map((p) =>
+              p.href ? (
+                <a key={p.name} href={p.href} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>
+                  {p.name}
+                </a>
+              ) : (
+                <span key={p.name}>{p.name}</span>
+              ),
+            )}
           </div>
         </div>
       </div>
