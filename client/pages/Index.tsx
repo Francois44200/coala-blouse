@@ -501,9 +501,9 @@ function Parcours() {
 
 function Preuves() {
   const stats = [
-    { val: "−42", unit: "%", label: "de tension lombaire mesurée\nchez les auxiliaires de vie", src: "Étude pilote n=18 · CHU Lille" },
-    { val: "×1,6", unit: "", label: "de participation active\nde la personne accompagnée", src: "Observation terrain · 6 services" },
-    { val: "98", unit: "%", label: "recommanderaient COALA\nà un collègue ou un proche", src: "Enquête NPS · 312 répondants" },
+    { val: "95", unit: "%", label: "des utilisateurs qui ont vu s'améliorer leur santé et leurs conditions de travail après 1 an avec COALA", src: "étude ARACT Haut de France 2026" },
+    { val: "0", unit: "", label: "évènement indésirable remontée lors de la prise en charge de 665 patients avec COALA", src: "étude ARACT Haut de France 2026" },
+    { val: "84", unit: "%", label: "Des clients 2025 ont commandé de nouveau en 2026", src: "Données coala" },
   ];
   return (
     <section className="c-section-pad-lg" id="preuves">
@@ -525,10 +525,10 @@ function Preuves() {
               les résidentes participent davantage au mouvement.
             </blockquote>
             <footer style={{ marginTop: "auto", paddingTop: 36, display: "flex", alignItems: "center", gap: 16 }}>
-              <div aria-hidden="true" style={{ width: 48, height: 48, borderRadius: 999, background: "var(--navy)", color: "#F5F0E6", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 500, fontSize: 14, letterSpacing: "0.04em", flexShrink: 0 }}>MC</div>
+              <div aria-hidden="true" style={{ width: 48, height: 48, borderRadius: 999, background: "var(--navy)", color: "#F5F0E6", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 500, fontSize: 14, letterSpacing: "0.04em", flexShrink: 0 }}>ED</div>
               <div>
-                <div style={{ fontWeight: 500, color: "var(--ink)", fontSize: 15 }}>Marie Chevallier</div>
-                <div style={{ color: "var(--muted)", fontSize: 13, marginTop: 2 }}>Directrice EHPAD Les Tilleuls · Lille</div>
+                <div style={{ fontWeight: 500, color: "var(--ink)", fontSize: 15 }}>Emmanuelle D.</div>
+                <div style={{ color: "var(--muted)", fontSize: 13, marginTop: 2 }}>Cadre de santé - Nancy</div>
               </div>
             </footer>
           </article>
@@ -553,7 +553,7 @@ function Preuves() {
         <div className="c-reveal" style={{ marginTop: 80, paddingTop: 32, borderTop: "1px solid var(--hair)", display: "flex", alignItems: "center", gap: 40, flexWrap: "wrap" }}>
           <span style={{ fontSize: 12, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)", flexShrink: 0 }}>Vu dans la presse</span>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 32, fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 22, color: "var(--ink-2)" }}>
-            {["Le Monde", "Les Échos", "France Inter", "Hospimedia", "Silver Eco", "La Voix du Nord"].map((p) => (
+            {["BFM", "Les Échos", "France Inter", "Hospimedia", "Silver Eco", "La Voix du Nord"].map((p) => (
               <span key={p}>{p}</span>
             ))}
           </div>
