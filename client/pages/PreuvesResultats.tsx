@@ -185,13 +185,13 @@ function Hero() {
             </div>
           </div>
 
-          <div className="pr-hero-media pr-hero-media--empty c-reveal" style={{ transitionDelay: "120ms" }}>
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="16" rx="2" />
-              <circle cx="9" cy="10" r="1.6" />
-              <path d="M 4 18 L 10 13 L 14 16 L 17 14 L 20 17" />
-            </svg>
-            <span style={{ fontSize: 11.5 }}>Encart photo à uploader</span>
+          <div className="pr-hero-media c-reveal" style={{ transitionDelay: "120ms" }}>
+            <img
+              src="https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F513dfe4a239f4e3b9fd44a59bbeb753f"
+              alt="Aidante utilisant la blouse COALA lors d'un transfert"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
         </div>
       </div>
