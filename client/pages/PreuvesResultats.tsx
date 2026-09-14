@@ -51,10 +51,10 @@ function useReveal() {
 
 /* ── Data ── */
 const STATS = [
-  { value: "−42%", label: "d'effort lombaire mesuré lors d'un transfert lit-fauteuil", source: "Étude pilote terrain · n=18" },
-  { value: "8",    label: "transferts par jour en moyenne, sans douleur lombaire reportée", source: "Suivi 90 jours · 18 aidants" },
-  { value: "94%",  label: "des aidants déclarent se sentir plus en sécurité après 2 semaines", source: "Questionnaire auto-déclaré" },
-  { value: "200+", label: "cycles de lavage à 90°C avant remplacement du tissu", source: "Test laboratoire certifié" },
+  { value: "95%", label: "d'impact sur la santé et les condition de travail", source: "Étude ARACT 2026 sur 48 soignants" },
+  { value: "65%", label: "Des patients sont compatibles avec COALA pour des transferts ou des manoeuvres au lit", source: "Étude Connect Link 2024 sur 95 patients" },
+  { value: "0", label: "Évènements indésirables remontées depuis Novembre 2024", source: "Suivi client Connect Link et étude ARACT 2026" },
+  { value: "665", label: "Patients adressés avec COALA lors de l'étude d'impact ARACT 2026", source: "Étude ARACT 2026" },
 ];
 
 const TESTIMONIALS = [
@@ -67,7 +67,7 @@ const TESTIMONIALS = [
     rating: 5,
   },
   {
-    quote: "On a équipé nos 12 auxiliaires de vie avec COALA il y a 8 mois. Les arrêts lombaires ont baissé de moitié. C'est la seule chose qu'on ait changée dans nos pratiques cette année-là.",
+    quote: "On a équipé nos 12 auxiliaires de vie avec COALA il y a 8 mois. Les arrêts ont baissé de moitié. C'est la seule chose qu'on ait changée dans nos pratiques cette année-là.",
     name: "Isabelle R.",
     role: "Responsable SAAD",
     location: "Lyon",
@@ -83,7 +83,7 @@ const TESTIMONIALS = [
     rating: 5,
   },
   {
-    quote: "La formation incluse est ce qui fait la différence. En 90 minutes, mes équipes ont compris le geste. On a pas eu un seul incident de glisse depuis le déploiement.",
+    quote: "La formation incluse est ce qui fait la différence. En 60 minutes, mes équipes ont compris le geste. On a pas eu un seul incident de transfert depuis le déploiement.",
     name: "Dr. Arnaud V.",
     role: "Médecin coordonnateur, EHPAD",
     location: "Roubaix",
@@ -91,15 +91,15 @@ const TESTIMONIALS = [
     rating: 5,
   },
   {
-    quote: "Honnêtement, j'étais sceptique. Une blouse pour ça ? Mais après la première semaine, je ne m'imagine plus faire un transfert sans elle. La sensation de prise est vraiment différente.",
+    quote: "Honnêtement, j'étais sceptique. Une blouse pour ça ? Mais après la première semaine, je ne m'imagine plus travailler sans elle. La sensation de prise est vraiment différente.",
     name: "Sylvie T.",
     role: "Aide à domicile, ADMR",
-    location: "Rennes",
+    location: "Bretagne",
     type: "pro",
     rating: 5,
   },
   {
-    quote: "J'ai 71 ans et j'aide mon mari handicapé. J'avais peur de me blesser le dos. Avec COALA, j'ai l'impression que le poids est réparti différemment. C'est difficile à expliquer mais ça marche.",
+    quote: "J'ai 71 ans et j'aide mon mari handicapé. J'avais peur de me blesser le dos. Avec COALA, j'ai l'impression que le poids est réparti différemment. C'est difficile à expliquer mais c'est très efficace.",
     name: "Monique L.",
     role: "Aidante familiale",
     location: "Toulouse",
@@ -107,9 +107,9 @@ const TESTIMONIALS = [
     rating: 5,
   },
   {
-    quote: "On l'a intégré dans notre protocole d'accueil. Chaque nouveau résident reçoit sa blouse dès le premier jour. Le taux de satisfaction des familles a progressé significativement.",
+    quote: "On l'a intégré dans notre protocole d'accueil. Chaque nouvel intervenant reçoit sa blouse dès le premier jour. C'est un véritable EPI pour nos intervenantes.",
     name: "Claire B.",
-    role: "Directrice, résidence séniors",
+    role: "Directrice, Service de Soins à Domicile",
     location: "Strasbourg",
     type: "pro",
     rating: 5,
@@ -123,10 +123,10 @@ const TESTIMONIALS = [
     rating: 5,
   },
   {
-    quote: "On a 3 sites en Bretagne, 60 blouses déployées. Les retours terrain sont unanimes. Le geste est plus précis, les glissades au déshabillage ont pratiquement disparu.",
+    quote: "On a 3 sites en Bretagne, 60 blouses déployées. Les retours terrain sont unanimes. Le geste est plus précis, les accidents de travail lié aux manutentions ont pratiquement disparu.",
     name: "François L.",
     role: "Directeur EHPAD, groupe mutualiste",
-    location: "Brest",
+    location: "Pays de la Loire",
     type: "pro",
     rating: 5,
   },
@@ -221,7 +221,7 @@ function PullQuote() {
           </blockquote>
           <figcaption>
             <div className="pr-pull-name">Dr. Arnaud V.</div>
-            <div className="pr-pull-role">Médecin coordonnateur · EHPAD Les Pins · Roubaix</div>
+            <div className="pr-pull-role">Médecin coordonnateur · EHPAD Associatif · Roubaix</div>
           </figcaption>
         </figure>
       </div>
