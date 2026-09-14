@@ -249,9 +249,9 @@ function ImageBanner() {
 
 function Problem() {
   const cards = [
-    { stat: "94%", label: "des aidants déclarent une douleur du dos chronique liée aux transferts.", source: "Source DREES, 2022" },
-    { stat: "4 min", label: "la durée moyenne d'un transfert lit→fauteuil à l'aide d'une machine", source: "Observation terrain" },
-    { stat: "×3", label: "le risque de chute lors d'un transfert mal sécurisé en chambre.", source: "HAS, prévention chutes" },
+    { stat: "94%", label: "des maladies des soignants et aidants sont des TMS", source: "ASSURANCE MALADIE 2025" },
+    { stat: "4 min", label: "la durée moyenne d'un transfert lit→fauteuil à l'aide d'une machine", source: "éTUDE BRCS 2021" },
+    { stat: "×3", label: "la proportion de personnes âgées dépendantes à domicile d'ici 2030", source: "RAPPORT IGAS 2025" },
   ];
   return (
     <section className="c-section-pad" id="probleme">
