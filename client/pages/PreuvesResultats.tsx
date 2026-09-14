@@ -160,27 +160,38 @@ function Hero() {
   return (
     <section className="pr-hero">
       <div className="c-container">
-        <div className="pr-hero-inner c-reveal">
-          <p className="c-eyebrow"><span className="c-dot" />Preuves &amp; témoignages</p>
-          <h1 className="c-h-display pr-hero-title">
-            Ce que disent<br />celles et ceux<br />qui <em>l'utilisent</em>.
-          </h1>
-          <p className="c-lede pr-hero-lede">
-            Des aidants familiaux, des auxiliaires de vie, des directeurs d'établissements.
-            Des témoignages réels, des chiffres mesurés sur le terrain.
-          </p>
-          <div className="pr-hero-ctas">
-            <a
-              href="https://shop.connectlink.fr"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="c-btn c-btn--primary c-btn--lg"
-            >
-              <CartIcon /> Commander la blouse
-            </a>
-            <a href="#temoignages" className="c-btn c-btn--ghost">
-              Lire les témoignages <ArrowIcon className="c-arr" />
-            </a>
+        <div className="pr-hero-grid">
+          <div className="pr-hero-inner c-reveal">
+            <p className="c-eyebrow"><span className="c-dot" />Preuves &amp; témoignages</p>
+            <h1 className="c-h-display pr-hero-title">
+              Ce que disent<br />celles et ceux<br />qui <em>l'utilisent</em>.
+            </h1>
+            <p className="c-lede pr-hero-lede">
+              Des aidants familiaux, des auxiliaires de vie, des directeurs d'établissements.
+              Des témoignages réels, des chiffres mesurés sur le terrain.
+            </p>
+            <div className="pr-hero-ctas">
+              <a
+                href="https://shop.connectlink.fr"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="c-btn c-btn--primary c-btn--lg"
+              >
+                <CartIcon /> Commander la blouse
+              </a>
+              <a href="#temoignages" className="c-btn c-btn--ghost">
+                Lire les témoignages <ArrowIcon className="c-arr" />
+              </a>
+            </div>
+          </div>
+
+          <div className="pr-hero-media pr-hero-media--empty c-reveal" style={{ transitionDelay: "120ms" }}>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <circle cx="9" cy="10" r="1.6" />
+              <path d="M 4 18 L 10 13 L 14 16 L 17 14 L 20 17" />
+            </svg>
+            <span style={{ fontSize: 11.5 }}>Encart photo à uploader</span>
           </div>
         </div>
       </div>
