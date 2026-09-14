@@ -658,10 +658,10 @@ function CTAFinal() {
                 { strong: "24 h", sub: "délai de réponse moyen" },
                 { strong: "14\u00a0 j", sub: "pour un retour" },
                 { strong: "Facture", sub: "acquittée systématique" },
-                { strong: "Design in France", sub: "" },
+                { strong: "Adopté par 1000+ aidants et soignants en France", sub: "", wide: true },
               ].map((t, i) => (
-                <div key={i}>
-                  <strong style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 32, fontWeight: 400, color: "#F5F0E6", display: "block", letterSpacing: "-0.01em" }}>{t.strong}</strong>
+                <div key={i} className={t.wide ? "home-trust-grid__wide" : undefined}>
+                  <strong style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: t.wide ? 22 : 32, fontWeight: 400, color: "#F5F0E6", display: "block", letterSpacing: "-0.01em", lineHeight: t.wide ? 1.25 : undefined, textWrap: t.wide ? "balance" : undefined }}>{t.strong}</strong>
                   <span style={{ marginTop: 6, display: "block", fontSize: 13, color: "rgba(245,240,230,0.65)" }}>{t.sub}</span>
                 </div>
               ))}
