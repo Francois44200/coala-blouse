@@ -59,13 +59,13 @@ export function Footer() {
 
         <div className="c-footer__bottom">
           <div className="c-footer__legal">
-            <span>© 2025 Connect Link · COALA® — Conçu en France</span>
+            <span>© 2025 Connect Link · COALA®&nbsp;</span>
             <Link to="/mentions-legales">Mentions légales</Link>
             <Link to="/politique-confidentialite">Politique de confidentialité</Link>
             <Link to="/cgv">CGV</Link>
           </div>
           <div className="c-footer__flag">
-            <FlagIcon /> Made in France · Roubaix
+            <FlagIcon /> Innovation Française Brevetée
           </div>
         </div>
       </div>
