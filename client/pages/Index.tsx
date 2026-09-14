@@ -555,11 +555,11 @@ function Preuves() {
           <div style={{ display: "flex", flexWrap: "wrap", gap: 32, fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 22, color: "var(--ink-2)" }}>
             {[
               { name: "La Tribune", href: "https://www.youtube.com/watch?v=8uEgNJhQlwQ" },
-              { name: "Les Échos" },
-              { name: "France Inter" },
-              { name: "Hospimedia" },
-              { name: "Silver Eco" },
-              { name: "La Voix du Nord" },
+              { name: "L'Essentiel de l'Éco" },
+              { name: "M6" },
+              { name: "France 3" },
+              { name: "L'achat Logistisque" },
+              { name: "L'entretien textile" },
             ].map((p) =>
               p.href ? (
                 <a key={p.name} href={p.href} target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}>
