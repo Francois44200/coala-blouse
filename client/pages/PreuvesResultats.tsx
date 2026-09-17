@@ -342,11 +342,11 @@ function FinalCta() {
             <span className="c-dot" />Prêt à essayer ?
           </p>
           <h2 className="c-h1 pr-final-cta-title">
-            30 jours pour vous faire<br />votre propre <em>avis</em>.
+            14 jours pour vous faire<br />votre propre <em>avis</em>.
           </h2>
           <p className="c-lede pr-final-cta-lede">
             Retour gratuit sans condition si COALA ne vous convient pas.
-            Livraison 48h, formation incluse dès 5 blouses.
+            Livraison 48h, formation au déploiement.
           </p>
           <div className="pr-final-cta-btns">
             <a
@@ -355,7 +355,7 @@ function FinalCta() {
               rel="noopener noreferrer"
               className="c-btn c-btn--primary c-btn--lg"
             >
-              <CartIcon /> Commander · 189 €
+              <CartIcon /> Commander · dès 129 €
             </a>
             <Link to="/devis" className="c-btn c-btn--secondary c-btn--lg">
               Devis établissement
