@@ -90,14 +90,6 @@ function HeroVisual() {
           <div style={{ marginTop: 8, fontSize: 11, color: "#6B7891", fontStyle: "italic" }}>Étude ARACT 2026 · n=48 soignants / n=665 patients / Utilisation quotidienne sur 12 mois</div>
         </div>
 
-        {/* Floating card — bottom left */}
-        <div style={{ position: "absolute", bottom: "6%", left: "4%", background: "rgba(251,247,238,0.96)", backdropFilter: "blur(8px)", border: "1px solid rgba(15,39,71,0.08)", borderRadius: 14, padding: "8px 14px", boxShadow: "0 12px 32px -16px rgba(0,0,0,0.4)" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12, color: "#2A3B53" }}>
-            <span style={{ width: 6, height: 6, borderRadius: 999, background: "#2F7A52", boxShadow: "0 0 0 3px rgba(47,122,82,0.18)", display: "inline-block", flexShrink: 0 }} />
-            Lavable machine 40°&nbsp;
-          </div>
-        </div>
-
         {/* Reference */}
         <div style={{ position: "absolute", top: 20, right: 22, fontSize: 11, letterSpacing: "0.14em", color: "rgba(251,247,238,0.55)", textTransform: "uppercase" }}>
           COALA · ref. CL-B137
@@ -204,7 +196,7 @@ function Hero() {
 
 function LogosBar() {
   const partners = ["Eurasanté", "VYV³", "ADMR", "AG2R La Mondiale", "BPI France", "Métropole Européenne de Lille", "Groupe AHNAC", "Euramaterials"];
-  const awards = ["French Tech", "Silver Surfer", "Silver Eco Festival", "Innovation & Prévention", "Salon SAP", "SantExpo 2026"];
+  const awards = ["French Tech 2023", "Prix Santexpo FHF 2026", "Silver Eco Festival 2024", "Prix Janus de l'Institut Français du Design 2026", "Prix Salon SAP 2024", "SantExpo 2026"];
   return (
     <section aria-label="Partenaires et distinctions" style={{ padding: "24px 0 56px" }}>
       <div className="c-container c-reveal">
@@ -231,18 +223,19 @@ function LogosBar() {
 
 function ImageBanner() {
   return (
-    <section aria-label="Présentation visuelle de COALA" style={{ padding: "0 0 56px" }}>
-      <div className="c-container c-reveal">
-        <div style={{ width: "70%", margin: "0 auto", borderRadius: 0, overflow: "hidden", boxShadow: "0 24px 56px -28px rgba(15,39,71,0.28)" }}>
-          <img
-            src="https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F002999264da94becb7d6f75da0bb8cda?format=webp&width=800&height=1200"
-            alt="Présentation visuelle de COALA"
-            loading="lazy"
-            decoding="async"
-            style={{ display: "block", width: "100%", height: "auto", objectFit: "contain", borderRadius: 0 }}
-          />
-        </div>
-      </div>
+    <section style={{ padding: "0 0 56px" }}>
+      <div
+        role="img"
+        aria-label="Présentation visuelle de COALA"
+        className="c-reveal"
+        style={{
+          minHeight: 400,
+          backgroundImage: "url(https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F56b8e29e16e14b3090da4064727a18e8)",
+          backgroundRepeat: "no-repeat",
+          backgroundPosition: "center",
+          backgroundSize: "cover",
+        }}
+      />
     </section>
   );
 }
