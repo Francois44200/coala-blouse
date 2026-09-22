@@ -115,20 +115,36 @@ const productJsonLd = {
 function ProductBuy() {
   const views = [
     {
-      label: "Blouse COALA portée par une soignante, zones de prise visibles",
+      label: "Blouse COALA portée par une soignante, zones de prise déployées",
       src: `${SHOP_IMG}/EgerieCoalaHome.png?v=1767281893`,
     },
     {
-      label: "Blouse COALA vue de trois quarts, quatre zones de prise déployées",
-      src: `${SHOP_IMG}/Coala4poignees3_4.png?v=1770111585`,
+      label: "Blouse COALA portée poignées rentrées, aspect d'une blouse classique",
+      src: `${SHOP_IMG}/EgerieHomesanspoignee.png?v=1767281893`,
     },
     {
       label: "Détail des quatre zones de prise renforcées de la blouse COALA",
       src: `${SHOP_IMG}/Coala4poignees.png?v=1769697464`,
     },
     {
+      label: "Blouse COALA vue de trois quarts, quatre zones de prise déployées",
+      src: `${SHOP_IMG}/Coala4poignees3_4.png?v=1770111585`,
+    },
+    {
+      label: "Blouse COALA poignées rentrées, vue de face",
+      src: `${SHOP_IMG}/Coalasanspoignee.png?v=1769697464`,
+    },
+    {
       label: "Structure exosquelette interne de la blouse COALA",
       src: `${SHOP_IMG}/COALAouverteharnais.png?v=1770111585`,
+    },
+    {
+      label: "Macro d'une zone de prise à l'épaule",
+      src: `${SHOP_IMG}/ChatGPT_Image_26_dec._2025_19_00_17.png?v=1770111585`,
+    },
+    {
+      label: "Soignante accompagnant un patient avec la blouse COALA",
+      src: `${SHOP_IMG}/ChatGPT_Image_5_dec._2025_10_53_22_c6c4330d-01e7-4274-9293-d4bb24e11d1b.png?v=1770111585`,
     },
   ];
   const [active, setActive] = useState(0);
