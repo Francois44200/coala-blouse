@@ -66,7 +66,7 @@ const FAQ_DATA = [
       },
       {
         q: "Faut-il une formation pour l'utiliser ?",
-        a: "Non, pas obligatoirement. Le geste est intuitif et 95% des aidants se débrouillent dès la première utilisation. Toutefois, on inclut un appel d'onboarding de 20 minutes avec une ergothérapeute pour vous accompagner.",
+        a: "Le mode d'emploi est fourni avec chaque produit et des vidéos tuto en ligne vous permettent d'apprendre à bien l'utiliser.\n\nUne formation dédiée aux professionnels et à leurs encadrants est systématiquement proposée par Connect Link pour les commandes collectives.",
       },
       {
         q: "Combien de transferts par jour peut-on faire ?",
@@ -242,7 +242,9 @@ function AccordionItem({
         className={`fq-item-answer${isOpen ? " fq-item-answer--open" : ""}`}
         ref={answerRef}
       >
-        <p>{answer}</p>
+        {answer.split("\n\n").map((para, i) => (
+          <p key={i}>{para}</p>
+        ))}
       </div>
     </div>
   );
