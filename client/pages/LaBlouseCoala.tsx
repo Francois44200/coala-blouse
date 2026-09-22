@@ -103,10 +103,12 @@ const productJsonLd = {
     address: { "@type": "PostalAddress", streetAddress: "70 rue du Docteur Yersin", addressLocality: "Loos", postalCode: "59120", addressCountry: "FR" },
   },
   offers: {
-    "@type": "Offer",
+    "@type": "AggregateOffer",
     url: "https://shop.connectlink.fr",
     priceCurrency: "EUR",
-    price: "149",
+    lowPrice: "129",
+    highPrice: "199",
+    offerCount: 3,
     availability: "https://schema.org/InStock",
     eligibleRegion: "FR",
   },
@@ -170,7 +172,7 @@ function ProductBuy() {
             </p>
 
             <div className="fp-price">
-              <span className="fp-price-amount">149 €</span>
+              <span className="fp-price-amount">dès 129 €</span>
               <span className="fp-price-meta">TTC · livraison France offerte dès 200€ de commande</span>
             </div>
 
