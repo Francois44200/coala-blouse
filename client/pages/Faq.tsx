@@ -101,11 +101,11 @@ const FAQ_DATA = [
       },
       {
         q: "Puis-je retourner ma blouse ?",
-        a: "Oui, retour gratuit sous 14 jours sans condition. La blouse vous est livrée scellée pour l'hygiène ; tant que le sceau n'est pas ouvert, échange ou remboursement immédiat.",
+        a: "Oui, sous 14 jours, pour un produit non porté et en état neuf. Chaque retour fait l'objet d'un contrôle avant échange ou remboursement. La blouse vous est livrée scellée pour l'hygiène.",
       },
       {
         q: "Puis-je essayer avant d'acheter ?",
-        a: "Pour les particuliers : non, mais le retour gratuit fait office d'essai. Pour les pros : oui, un échantillon est envoyé gratuitement après devis.",
+        a: "Nous ne proposons pas de prêt gracieux, y compris aux professionnels. En revanche, le produit peut être retourné sous 14 jours s'il n'a pas été porté et reste en état neuf.",
       },
     ],
   },
@@ -147,7 +147,7 @@ const FAQ_DATA = [
       },
       {
         q: "La formation est-elle vraiment incluse ?",
-        a: "Oui, dès 5 blouses commandées. Format 90 minutes, en présentiel ou visio, animée par une ergothérapeute Connect Link. Inclut un livret terrain de 12 pages.",
+        a: "Elle devient utile à partir de 5 professionnels équipés. Elle est animée par un ergonome ou un ergothérapeute du réseau COALA, et le support de formation vous est transmis.",
       },
       {
         q: "Avez-vous des conditions multi-sites ?",

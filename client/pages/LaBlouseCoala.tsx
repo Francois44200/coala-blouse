@@ -579,7 +579,7 @@ function ProductFAQ() {
     },
     {
       q: "Puis-je essayer avant d'acheter ?",
-      a: "Pas d'essai mais retour gratuit sous 14 jours, sans condition. La blouse vous est livrée sous emballage scellé pour préserver l'hygiène.",
+      a: "Pas de prêt gracieux, y compris pour les professionnels. Le produit peut être retourné sous 14 jours s'il n'a pas été porté et reste en état neuf, après contrôle du retour.",
     },
     {
       q: "Comment laver la blouse ?",

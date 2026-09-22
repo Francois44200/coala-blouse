@@ -112,8 +112,7 @@ function Hero() {
               {/* TODO: validate with Connect Link */}
               <span>Devis sous 48h</span>
               <span className="je-sep">·</span>
-              {/* TODO: validate with Connect Link */}
-              <span>Formation incluse dès 5 blouses</span>
+              <span>Formation dès 5 professionnels équipés</span>
               <span className="je-sep">·</span>
               {/* TODO: validate with Connect Link */}
               <span>Livraison groupée sur site</span>
@@ -170,7 +169,7 @@ function HeroVisual() {
         {/* TODO: validate with Connect Link */}
         <div className="je-visual-card je-visual-card--mid">
           <div className="je-visual-dot" />
-          <span>Formation incluse · 90 min par équipe</span>
+          <span>Formation dès 5 professionnels équipés</span>
         </div>
 
         <div className="je-visual-card je-visual-card--bot">
@@ -437,7 +436,7 @@ const FAQ_PROS = [
   },
   {
     q: "Peut-on former une équipe ?",
-    a: /* TODO: validate with Connect Link */ "Oui, dès 5 blouses commandées, une formation de 90 minutes est incluse — en présentiel ou en visio, animée par une ergothérapeute Connect Link. Un livret terrain de 12 pages est remis à chaque participant.",
+    a: "Oui. La formation devient utile à partir de 5 professionnels équipés. Elle est animée par un ergonome ou un ergothérapeute du réseau COALA, et le support de formation est transmis à l'équipe.",
   },
   {
     q: "Existe-t-il des tarifs pour commandes groupées ?",

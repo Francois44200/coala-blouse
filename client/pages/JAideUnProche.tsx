@@ -17,7 +17,7 @@ export default function JAideUnProche() {
     },
     {
       q: "Puis-je essayer avant d'acheter ?",
-      a: "Retour gratuit sous 14 jours, sans condition. La blouse vous est livrée scellée pour l'hygiène ; si le sceau n'est pas ouvert, échange ou remboursement immédiat.",
+      a: "Nous ne proposons pas de prêt gracieux. Le produit peut être retourné sous 14 jours s'il n'a pas été porté et reste en état neuf, après contrôle du retour.",
     },
   ];
 
@@ -281,7 +281,7 @@ export default function JAideUnProche() {
                   </li>
                   <li className="flex gap-3">
                     <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-green-600" />
-                    <span>14 jours satisfait ou remboursé</span>
+                    <span>Retour sous 14 jours, produit non porté</span>
                   </li>
                   <li className="flex gap-3">
                     <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-green-600" />
@@ -326,7 +326,7 @@ export default function JAideUnProche() {
           <div className="mx-auto max-w-2xl px-4 text-center sm:px-6 lg:px-8">
             <h2 className="mb-4 text-3xl font-bold text-white md:text-4xl">Prêt à essayer COALA ?</h2>
             <p className="mb-8 text-lg text-blue-100">
-              14 jours pour tester à domicile. Livraison gratuite. Retours sans question.
+              Livraison gratuite. Retour possible sous 14 jours si le produit n'a pas été porté.
             </p>
             <a
               href="https://shop.connectlink.fr"

@@ -345,7 +345,7 @@ function FinalCta() {
             14 jours pour vous faire<br />votre propre <em>avis</em>.
           </h2>
           <p className="c-lede pr-final-cta-lede">
-            Retour gratuit sans condition si COALA ne vous convient pas.
+            Retour possible sous 14 jours si le produit n'a pas été porté.
             Livraison 48h, formation au déploiement.
           </p>
           <div className="pr-final-cta-btns">
