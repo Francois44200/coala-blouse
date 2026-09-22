@@ -94,7 +94,7 @@ const productJsonLd = {
   "@context": "https://schema.org",
   "@type": "Product",
   name: "Blouse COALA — aide au transfert",
-  description: "Blouse de transfert réutilisable avec quatre zones de prise renforcées. Tissu certifié EN ISO 13688, lavable 200 cycles. Tailles XS à XXL. Conçue et fabriquée en France par Connect Link.",
+  description: "Blouse de transfert réutilisable avec quatre zones de prise renforcées. Tissu certifié EN ISO 13688, lavable 200 cycles. Tailles XS à 4XL. Conçue et fabriquée en France par Connect Link.",
   brand: { "@type": "Brand", name: "Connect Link" },
   manufacturer: {
     "@type": "Organization",
@@ -125,7 +125,7 @@ function ProductBuy() {
     { label: "plan technique", tone: "blue" },
   ];
   const [active, setActive] = useState(0);
-  const sizes = ["XS", "S", "M", "L", "XL", "XXL"];
+  const sizes = ["XS", "S", "M", "L", "XL", "XXL", "3XL", "4XL"];
   const [size, setSize] = useState("M");
   const colors = [
     { id: "navy", label: "Marine", hex: "#0F2747" },
@@ -275,7 +275,7 @@ function FeatureGrid() {
     {
       tag: "04 · Assistance globale",
       title: "Assiste l'opérateur sans remplacer le soignant",
-      body: "COALA accompagne le geste de l'aidant sans modifier sa posture de soignant. Tissu polyester technique 215 g/m², certifié EN ISO 13688, lavable 40°C, 200+ cycles. Tailles XS à XXL.",
+      body: "COALA accompagne le geste de l'aidant sans modifier sa posture de soignant. Tissu polyester technique 215 g/m², certifié EN ISO 13688, lavable 40°C, 200+ cycles. Tailles XS à 4XL.",
       tone: "accent",
       label: "ajustement · cordons",
     },
@@ -471,7 +471,7 @@ function CompareTable() {
 function TechSpecs() {
   const specs = [
     { label: "Composition", value: "Polyester technique 215 g/m² · doublure renforcée" },
-    { label: "Tailles disponibles", value: "XS · S · M · L · XL · XXL" },
+    { label: "Tailles disponibles", value: "XS · S · M · L · XL · XXL · 3XL · 4XL (34 à 64)" },
     { label: "Coloris", value: "Marine · Sable · Terracotta" },
     { label: "Lavage", value: "Machine 40°C · séchage délicat" },
     { label: "Cycles de lavage", value: "200+ avant remplacement" },
@@ -486,6 +486,8 @@ function TechSpecs() {
     { size: "L",   poids: "75–90 kg",   taille: "1,75–1,85 m",   tour: "102–110 cm" },
     { size: "XL",  poids: "90–105 kg",  taille: "1,80–1,90 m",   tour: "110–120 cm" },
     { size: "XXL", poids: "105–125 kg", taille: "> 1,85 m",      tour: "120–132 cm" },
+    { size: "3XL", poids: "125–145 kg", taille: "> 1,85 m",      tour: "132–144 cm" },
+    { size: "4XL", poids: "145–165 kg", taille: "> 1,85 m",      tour: "144–156 cm" },
   ];
 
   return (
@@ -569,7 +571,7 @@ function ProductFAQ() {
   const items = [
     {
       q: "COALA convient-elle à mon proche ?",
-      a: "COALA est adaptée à toute personne nécessitant une aide au transfert, du XS au XXL, valide ou semi-valide. Pour les pathologies spécifiques (escarres avancées, post-opératoire récent), demandez l'avis de l'équipe soignante.",
+      a: "COALA est adaptée à toute personne nécessitant une aide au transfert, du XS au 4XL, valide ou semi-valide. Pour les pathologies spécifiques (escarres avancées, post-opératoire récent), demandez l'avis de l'équipe soignante.",
     },
     {
       q: "Combien de temps dure une blouse ?",
@@ -668,10 +670,10 @@ export default function LaBlouseCoala() {
     <div className="coala-page">
       <Helmet>
         <title>COALA — La blouse de transfert · Fiche produit</title>
-        <meta name="description" content="Découvrez la blouse COALA en détail : quatre zones de prise renforcées, tissu certifié, tailles XS à XXL. Conçue et fabriquée en France par Connect Link." />
+        <meta name="description" content="Découvrez la blouse COALA en détail : quatre zones de prise renforcées, tissu certifié, tailles XS à 4XL. Conçue et fabriquée en France par Connect Link." />
         <meta property="og:type" content="product" />
         <meta property="og:title" content="COALA — La blouse de transfert · Fiche produit" />
-        <meta property="og:description" content="Quatre zones de prise renforcées, tissu certifié, tailles XS à XXL. Conçue et fabriquée en France par Connect Link." />
+        <meta property="og:description" content="Quatre zones de prise renforcées, tissu certifié, tailles XS à 4XL. Conçue et fabriquée en France par Connect Link." />
         <meta property="og:url" content="https://blousecoala.fr/la-blouse-coala" />
         <meta property="og:site_name" content="COALA" />
         {/* À remplacer par une image produit 1200×630 (blouse face + zones de prise) */}
@@ -680,7 +682,7 @@ export default function LaBlouseCoala() {
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="COALA — La blouse de transfert · Fiche produit" />
-        <meta name="twitter:description" content="Quatre zones de prise renforcées, tissu certifié, tailles XS à XXL. Conçue et fabriquée en France." />
+        <meta name="twitter:description" content="Quatre zones de prise renforcées, tissu certifié, tailles XS à 4XL. Conçue et fabriquée en France." />
         <meta name="twitter:image" content="https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png?width=1200&height=630&crop=center" />
         <link rel="canonical" href="https://blousecoala.fr/la-blouse-coala" />
         <script type="application/ld+json">{JSON.stringify(productJsonLd)}</script>

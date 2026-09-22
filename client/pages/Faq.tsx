@@ -62,7 +62,7 @@ const FAQ_DATA = [
     items: [
       {
         q: "COALA convient-elle à mon proche ?",
-        a: "COALA est adaptée à toute personne nécessitant une aide au transfert, du XS au XXL, valide ou semi-valide. Pour les pathologies spécifiques (escarres avancées, post-opératoire récent), demandez l'avis de l'équipe soignante.",
+        a: "COALA est adaptée à toute personne nécessitant une aide au transfert, du XS au 4XL, valide ou semi-valide. Pour les pathologies spécifiques (escarres avancées, post-opératoire récent), demandez l'avis de l'équipe soignante.",
       },
       {
         q: "Faut-il une formation pour l'utiliser ?",

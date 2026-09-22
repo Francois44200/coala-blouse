@@ -5,7 +5,7 @@ export default function JAideUnProche() {
   const faqItems = [
     {
       q: "COALA convient-elle à mon proche ?",
-      a: "COALA est adaptée à toute personne nécessitant une aide au transfert, du XS au XXL, valide ou semi-valide. Pour les pathologies spécifiques (escarres avancées, post-opératoire récent), demandez l'avis de l'équipe soignante.",
+      a: "COALA est adaptée à toute personne nécessitant une aide au transfert, du XS au 4XL, valide ou semi-valide. Pour les pathologies spécifiques (escarres avancées, post-opératoire récent), demandez l'avis de l'équipe soignante.",
     },
     {
       q: "Combien de temps dure une blouse ?",
@@ -260,7 +260,7 @@ export default function JAideUnProche() {
                   </li>
                   <li className="flex gap-3">
                     <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-green-600" />
-                    <span>Tailles XS à XXL</span>
+                    <span>Tailles XS à 4XL</span>
                   </li>
                   <li className="flex gap-3">
                     <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-green-600" />
