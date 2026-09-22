@@ -42,36 +42,31 @@ const QuoteIcon = () => (
   </svg>
 );
 
-/* ── Placeholder image ── */
-function PlaceholderImg({ label, tone = "cream", ratio = "4 / 5" }: { label: string; tone?: string; ratio?: string }) {
-  const palettes: Record<string, { bg: string; stripe: string }> = {
-    cream:  { bg: "#FBF7EE", stripe: "rgba(15,39,71,0.06)" },
-    navy:   { bg: "#0F2747", stripe: "rgba(255,255,255,0.06)" },
-    blue:   { bg: "#DCEAFF", stripe: "rgba(15,39,71,0.06)" },
-    accent: { bg: "#F4DDCD", stripe: "rgba(15,39,71,0.06)" },
-  };
-  const p = palettes[tone] ?? palettes.cream;
+const SHOP_IMG = "https://cdn.shopify.com/s/files/1/0928/2342/1309/files";
+
+/* ── Product image ── */
+function ProductImg({
+  src,
+  alt,
+  ratio = "4 / 5",
+  width = 900,
+  fit = "cover",
+}: { src: string; alt: string; ratio?: string; width?: number; fit?: "cover" | "contain" }) {
   return (
     <div style={{
       aspectRatio: ratio,
       width: "100%",
       borderRadius: "var(--r-lg)",
       overflow: "hidden",
-      background: `repeating-linear-gradient(135deg, ${p.bg} 0 14px, ${p.stripe} 14px 15px)`,
-      display: "flex",
-      alignItems: "flex-end",
-      padding: "18px",
+      background: "#FBF7EE",
     }}>
-      <span style={{
-        display: "inline-flex", alignItems: "center", gap: "8px",
-        fontFamily: "ui-monospace, monospace", fontSize: "11px", letterSpacing: "0.04em",
-        background: "rgba(245,240,230,0.88)", backdropFilter: "blur(6px)",
-        padding: "6px 10px", borderRadius: "999px",
-        border: "1px solid rgba(15,39,71,0.12)", color: "#2A3B53",
-      }}>
-        <b style={{ padding: "2px 6px", borderRadius: "4px", background: "#2A3B53", color: "#FBF7EE", fontSize: "10px" }}>IMG</b>
-        {label}
-      </span>
+      <img
+        src={`${src}&width=${width}`}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        style={{ display: "block", width: "100%", height: "100%", objectFit: fit, objectPosition: "center" }}
+      />
     </div>
   );
 }
@@ -119,10 +114,22 @@ const productJsonLd = {
    ============================================================ */
 function ProductBuy() {
   const views = [
-    { label: "blouse · vue de face", tone: "navy" },
-    { label: "blouse · vue de dos", tone: "cream" },
-    { label: "zones de prise · détail", tone: "accent" },
-    { label: "plan technique", tone: "blue" },
+    {
+      label: "Blouse COALA portée par une soignante, zones de prise visibles",
+      src: `${SHOP_IMG}/EgerieCoalaHome.png?v=1767281893`,
+    },
+    {
+      label: "Blouse COALA vue de trois quarts, quatre zones de prise déployées",
+      src: `${SHOP_IMG}/Coala4poignees3_4.png?v=1770111585`,
+    },
+    {
+      label: "Détail des quatre zones de prise renforcées de la blouse COALA",
+      src: `${SHOP_IMG}/Coala4poignees.png?v=1769697464`,
+    },
+    {
+      label: "Structure exosquelette interne de la blouse COALA",
+      src: `${SHOP_IMG}/COALAouverteharnais.png?v=1770111585`,
+    },
   ];
   const [active, setActive] = useState(0);
   const sizes = ["XS", "S", "M", "L", "XL", "XXL", "3XL", "4XL"];
@@ -142,7 +149,7 @@ function ProductBuy() {
           {/* Gallery */}
           <div className="fp-gallery c-reveal">
             <div style={{ position: "relative" }}>
-              <PlaceholderImg label={views[active].label} tone={views[active].tone} ratio="4 / 5" />
+              <ProductImg src={views[active].src} alt={views[active].label} ratio="4 / 5" width={1100} />
               <div className="fp-gallery-id">
                 COALA · réf. CL-B137-{color.toUpperCase()}-{size}
               </div>
@@ -156,7 +163,7 @@ function ProductBuy() {
                   aria-label={v.label}
                   aria-pressed={i === active}
                 >
-                  <PlaceholderImg label={v.label} tone={v.tone} ratio="1 / 1" />
+                  <ProductImg src={v.src} alt="" ratio="1 / 1" width={260} />
                 </button>
               ))}
             </div>
@@ -255,29 +262,33 @@ function FeatureGrid() {
       tag: "01 · Action à 4 mains",
       title: "Un geste collaboratif — la personne s'accroche",
       body: "COALA est portée par la personne accompagnée, qui saisit elle-même les poignées. L'aidant guide sans porter seul : le geste devient collaboratif. Quatre zones de prise coutures triples, positionnées aux épaules, flancs et bassin.",
-      tone: "navy",
-      label: "zones de prise · macro",
+      src: `${SHOP_IMG}/Coala4poignees.png?v=1769697464`,
+      label: "Les quatre zones de prise renforcées de la blouse COALA",
+      fit: "contain" as const,
     },
     {
       tag: "02 · Vêtement de travail",
       title: "Poids total +200 g — zéro temps d'installation",
       body: "COALA s'enfile comme une blouse ordinaire, en moins d'une minute. Pas de bras de levier, pas de fixation mécanique, pas de formation longue. Disponible immédiatement, partout.",
-      tone: "cream",
-      label: "coupe · enfilage",
+      src: `${SHOP_IMG}/Coalasanspoignee.png?v=1769697464`,
+      label: "Blouse COALA poignées rentrées, identique à une blouse classique",
+      fit: "contain" as const,
     },
     {
       tag: "03 · Contention désactivable",
       title: "Relâchement en 5 secondes",
       body: "En cas d'urgence ou de changement de position, l'aidant relâche les zones de prise instantanément. Aucun verrouillage, aucune sangle — sécurité maximale pour la personne accompagnée.",
-      tone: "blue",
-      label: "tissu · trame",
+      src: `${SHOP_IMG}/COALAouverteharnais.png?v=1770111585`,
+      label: "Harnais interne de la blouse COALA, relâchable en cinq secondes",
+      fit: "contain" as const,
     },
     {
       tag: "04 · Assistance globale",
       title: "Assiste l'opérateur sans remplacer le soignant",
       body: "COALA accompagne le geste de l'aidant sans modifier sa posture de soignant. Tissu polyester technique 215 g/m², certifié EN ISO 13688, lavable 40°C, 200+ cycles. Tailles XS à 4XL.",
-      tone: "accent",
-      label: "ajustement · cordons",
+      src: `${SHOP_IMG}/Transfert_-_mise_au_dehambulateur_sans_prise.png?v=1770111585`,
+      label: "Soignante accompagnant une personne âgée vers son déambulateur avec COALA",
+      fit: "cover" as const,
     },
   ];
 
@@ -294,7 +305,7 @@ function FeatureGrid() {
         <div className="fp-features-grid">
           {features.map((f, i) => (
             <article key={i} className="fp-feat c-reveal" style={{ transitionDelay: `${i * 80}ms` }}>
-              <PlaceholderImg label={f.label} tone={f.tone} ratio="4 / 3" />
+              <ProductImg src={f.src} alt={f.label} ratio="4 / 5" width={800} fit={f.fit} />
               <div>
                 <p className="fp-feat-tag">{f.tag}</p>
                 <h3 className="c-h3 fp-feat-title">{f.title}</h3>
@@ -317,6 +328,7 @@ const RANGE = [
     audience: "Aidants familiaux",
     price: "129 €",
     href: "https://shop.connectlink.fr/products/coala-home",
+    img: `${SHOP_IMG}/EgerieCoalaHome.png?v=1767281893`,
     harness: "1 mm",
     fabric: "50 % coton · 50 % polyester",
     support: "Mode d'emploi inclus",
@@ -327,6 +339,7 @@ const RANGE = [
     audience: "Soignants et aidants réguliers",
     price: "149 €",
     href: "https://shop.connectlink.fr/products/coala-home-plus",
+    img: `${SHOP_IMG}/EgerieHomePlus.png?v=1767281100`,
     harness: "1 mm doublé coton",
     fabric: "50 % coton · 50 % polyester",
     support: "Mode d'emploi inclus",
@@ -337,6 +350,7 @@ const RANGE = [
     audience: "Professionnels du soin",
     price: "199 €",
     href: "https://shop.connectlink.fr/products/coala-pro",
+    img: `${SHOP_IMG}/EgerieCOALAPro.png?v=1769699275`,
     harness: "2 mm doublé CoolTex®",
     fabric: "Textile technique CoolTex®",
     support: "Formation et accompagnement",
@@ -367,6 +381,14 @@ function ProductRange() {
               style={{ transitionDelay: `${i * 80}ms` }}
             >
               {p.featured && <span className="fp-range-badge">Le plus choisi</span>}
+              <div className="fp-range-media">
+                <img
+                  src={`${p.img}&width=600`}
+                  alt={`Blouse ${p.name} portée`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
               <h3 className="fp-range-name">{p.name}</h3>
               <p className="fp-range-for">{p.audience}</p>
               <p className="fp-range-price">{p.price}<span>TTC</span></p>
