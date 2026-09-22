@@ -109,7 +109,6 @@ function SolutionVisual() {
         <div aria-hidden="true" style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(to right, rgba(13,31,54,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(13,31,54,0.04) 1px, transparent 1px)", backgroundSize: "32px 32px", maskImage: "radial-gradient(70% 70% at 50% 50%, #000 60%, transparent 100%)", WebkitMaskImage: "radial-gradient(70% 70% at 50% 50%, #000 60%, transparent 100%)" }} />
         <span style={{ position: "absolute", top: 16, left: 20, fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)" }}>01</span>
         <span style={{ position: "absolute", top: 16, right: 20, fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)" }}>HP COALA - M</span>
-        <span style={{ position: "absolute", bottom: 16, right: 20, fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 14, color: "var(--ink-2)" }}>vue technique</span>
 
       </div>
     </div>
