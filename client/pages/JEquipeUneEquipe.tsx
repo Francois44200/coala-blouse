@@ -429,7 +429,7 @@ const FAQ_PROS = [
   },
   {
     q: "COALA est-elle adaptée aux EHPAD ?",
-    a: /* TODO: validate with Connect Link */ "Oui. COALA est déjà déployée dans plusieurs EHPAD. Elle répond aux exigences de traçabilité et d'hygiène (lavage 90°C, 200+ cycles), et s'inscrit dans les démarches de prévention des TMS soignants portées par les médecins coordonnateurs.",
+    a: /* TODO: validate with Connect Link */ "Oui. COALA est déjà déployée dans plusieurs EHPAD. Elle répond aux exigences de traçabilité et d'hygiène (lavage à 40°C et séchage délicat, 200+ cycles), et s'inscrit dans les démarches de prévention des TMS soignants portées par les médecins coordonnateurs.",
   },
   {
     q: "COALA est-elle adaptée aux services à domicile ?",

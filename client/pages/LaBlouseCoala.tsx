@@ -233,7 +233,7 @@ function ProductBuy() {
 
             <ul className="fp-reassurance" aria-label="Engagements">
               <li><CheckIcon /> Livraison 48-72h · France métropolitaine</li>
-              <li><CheckIcon /> Retour gratuit sous 30 jours</li>
+              <li><CheckIcon /> Retour gratuit sous 14 jours</li>
               <li><CheckIcon /> Conçu &amp; fabriqué à Roubaix</li>
               <li><CheckIcon /> Tissu certifié <code className="fp-code">EN ISO 13688</code></li>
             </ul>
@@ -273,7 +273,7 @@ function FeatureGrid() {
     {
       tag: "04 · Assistance globale",
       title: "Assiste l'opérateur sans remplacer le soignant",
-      body: "COALA accompagne le geste de l'aidant sans modifier sa posture de soignant. Tissu polyester technique 215 g/m², certifié EN ISO 13688, lavable 90°C, 200+ cycles. Tailles XS à XXL.",
+      body: "COALA accompagne le geste de l'aidant sans modifier sa posture de soignant. Tissu polyester technique 215 g/m², certifié EN ISO 13688, lavable 40°C, 200+ cycles. Tailles XS à XXL.",
       tone: "accent",
       label: "ajustement · cordons",
     },
@@ -415,7 +415,7 @@ function CompareTable() {
     { label: "Geste de transfert", coala: "4 points de prise renforcés", drap: "Improvisation textile", blouse: "Aucun point dédié" },
     { label: "Préservation de la dignité", coala: "Coupe respectueuse, vêtements gardés", drap: "Variable", blouse: "Variable" },
     { label: "Effort lombaire mesuré", coala: "−42% (étude pilote)", drap: "Référence", blouse: "Comparable au drap" },
-    { label: "Réutilisation", coala: "200+ cycles · 90°C", drap: "Indéfini", blouse: "Usage unique fréquent" },
+    { label: "Réutilisation", coala: "200+ cycles · 40°C", drap: "Indéfini", blouse: "Usage unique fréquent" },
     { label: "Certification", coala: "EN ISO 13688 · Made in France", drap: "Aucune spécifique", blouse: "Variable" },
     { label: "Coût sur 3 ans (5 aidants)", coala: "~189 € · une fois", drap: "~0 €", blouse: "~640 € · consommables" },
   ];
@@ -471,7 +471,7 @@ function TechSpecs() {
     { label: "Composition", value: "Polyester technique 215 g/m² · doublure renforcée" },
     { label: "Tailles disponibles", value: "XS · S · M · L · XL · XXL" },
     { label: "Coloris", value: "Marine · Sable · Terracotta" },
-    { label: "Lavage", value: "Machine 90°C · séchage tambour autorisé" },
+    { label: "Lavage", value: "Machine 40°C · séchage délicat" },
     { label: "Cycles de lavage", value: "200+ avant remplacement" },
     { label: "Certifications", value: "EN ISO 13688 · OEKO-TEX Standard 100" },
     { label: "Fabrication", value: "Atelier de Roubaix · Connect Link · France" },
@@ -571,7 +571,7 @@ function ProductFAQ() {
     },
     {
       q: "Combien de temps dure une blouse ?",
-      a: "En usage domestique (1-2 transferts/jour) : 4-6 ans. En usage professionnel (10-15 transferts/jour) : 18-24 mois. Le tissu résiste à 200+ cycles de lavage à 90°C.",
+      a: "En usage domestique (1-2 transferts/jour) : 4-6 ans. En usage professionnel (10-15 transferts/jour) : 18-24 mois. Le tissu résiste à 200+ cycles de lavage à 40°C.",
     },
     {
       q: "Est-ce remboursé par la sécu ou la mutuelle ?",
@@ -579,11 +579,11 @@ function ProductFAQ() {
     },
     {
       q: "Puis-je essayer avant d'acheter ?",
-      a: "Pas d'essai mais retour gratuit sous 30 jours, sans condition. La blouse vous est livrée sous emballage scellé pour préserver l'hygiène.",
+      a: "Pas d'essai mais retour gratuit sous 14 jours, sans condition. La blouse vous est livrée sous emballage scellé pour préserver l'hygiène.",
     },
     {
       q: "Comment laver la blouse ?",
-      a: "Machine 90°C, lessive standard, séchage tambour autorisé. Pas d'adoucissant (réduit la résistance des coutures). Pas de blanchiment au chlore.",
+      a: "Machine 40°C, lessive standard, séchage délicat. Pas d'adoucissant (réduit la résistance des coutures). Pas de blanchiment au chlore.",
     },
   ];
   const [openIdx, setOpenIdx] = useState<number | null>(0);

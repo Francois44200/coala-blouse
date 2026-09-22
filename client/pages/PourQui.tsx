@@ -88,7 +88,7 @@ export default function PourQui() {
                   <ul className="pq-card-list">
                     <li>À domicile, sans formation préalable</li>
                     <li>Seul·e ou à deux aidants</li>
-                    <li>Retour gratuit 30 jours</li>
+                    <li>Retour gratuit 14 jours</li>
                   </ul>
                   <Link to="/j-aide-un-proche" className="c-btn c-btn--primary c-btn--lg pq-card-cta">
                     Découvrir le parcours aidant <ArrowIcon />

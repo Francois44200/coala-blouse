@@ -9,7 +9,7 @@ export default function JAideUnProche() {
     },
     {
       q: "Combien de temps dure une blouse ?",
-      a: "En usage domestique (1-2 transferts/jour) : 4-6 ans. En usage professionnel (10-15 transferts/jour) : 18-24 mois. Le tissu résiste à 200+ cycles de lavage à 90°C.",
+      a: "En usage domestique (1-2 transferts/jour) : 4-6 ans. En usage professionnel (10-15 transferts/jour) : 18-24 mois. Le tissu résiste à 200+ cycles de lavage à 40°C.",
     },
     {
       q: "Est-ce remboursé par la sécu ou la mutuelle ?",
@@ -17,7 +17,7 @@ export default function JAideUnProche() {
     },
     {
       q: "Puis-je essayer avant d'acheter ?",
-      a: "Retour gratuit sous 30 jours, sans condition. La blouse vous est livrée scellée pour l'hygiène ; si le sceau n'est pas ouvert, échange ou remboursement immédiat.",
+      a: "Retour gratuit sous 14 jours, sans condition. La blouse vous est livrée scellée pour l'hygiène ; si le sceau n'est pas ouvert, échange ou remboursement immédiat.",
     },
   ];
 
@@ -264,7 +264,7 @@ export default function JAideUnProche() {
                   </li>
                   <li className="flex gap-3">
                     <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-green-600" />
-                    <span>Lavable à 90°C · 200+ cycles</span>
+                    <span>Lavable à 40°C · séchage délicat</span>
                   </li>
                   <li className="flex gap-3">
                     <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-green-600" />
@@ -281,7 +281,7 @@ export default function JAideUnProche() {
                   </li>
                   <li className="flex gap-3">
                     <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-green-600" />
-                    <span>30 jours satisfait ou remboursé</span>
+                    <span>14 jours satisfait ou remboursé</span>
                   </li>
                   <li className="flex gap-3">
                     <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-green-600" />
@@ -326,7 +326,7 @@ export default function JAideUnProche() {
           <div className="mx-auto max-w-2xl px-4 text-center sm:px-6 lg:px-8">
             <h2 className="mb-4 text-3xl font-bold text-white md:text-4xl">Prêt à essayer COALA ?</h2>
             <p className="mb-8 text-lg text-blue-100">
-              30 jours pour tester à domicile. Livraison gratuite. Retours sans question.
+              14 jours pour tester à domicile. Livraison gratuite. Retours sans question.
             </p>
             <a
               href="https://shop.connectlink.fr"

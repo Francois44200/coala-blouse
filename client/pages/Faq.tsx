@@ -47,7 +47,7 @@ const FAQ_DATA = [
       },
       {
         q: "Combien de temps dure une blouse ?",
-        a: "En usage domestique (1-2 transferts/jour) : 4-6 ans. En usage professionnel intensif (10-15 transferts/jour) : 18-24 mois. Le tissu résiste à 200+ cycles de lavage à 90°C avant remplacement.",
+        a: "En usage domestique (1-2 transferts/jour) : 4-6 ans. En usage professionnel intensif (10-15 transferts/jour) : 18-24 mois. Le tissu résiste à 200+ cycles de lavage à 40°C avant remplacement.",
       },
       {
         q: "Quelles normes la blouse respecte-t-elle ?",
@@ -101,7 +101,7 @@ const FAQ_DATA = [
       },
       {
         q: "Puis-je retourner ma blouse ?",
-        a: "Oui, retour gratuit sous 30 jours sans condition. La blouse vous est livrée scellée pour l'hygiène ; tant que le sceau n'est pas ouvert, échange ou remboursement immédiat.",
+        a: "Oui, retour gratuit sous 14 jours sans condition. La blouse vous est livrée scellée pour l'hygiène ; tant que le sceau n'est pas ouvert, échange ou remboursement immédiat.",
       },
       {
         q: "Puis-je essayer avant d'acheter ?",
@@ -170,11 +170,11 @@ const FAQ_DATA = [
     items: [
       {
         q: "À quelle température laver COALA ?",
-        a: "Machine 90°C en cycle normal, lessive standard. Pas d'adoucissant (réduit la résistance des coutures). Pas de blanchiment au chlore.",
+        a: "Machine 40°C en cycle normal, lessive standard. Pas d'adoucissant (réduit la résistance des coutures). Pas de blanchiment au chlore.",
       },
       {
         q: "Peut-on sécher en tambour ?",
-        a: "Oui, séchage tambour autorisé température moyenne. Idéalement séchage à plat ou sur cintre pour préserver la coupe.",
+        a: "Oui, en séchage délicat uniquement. Idéalement séchage à plat ou sur cintre pour préserver la coupe.",
       },
       {
         q: "Et le repassage ?",
