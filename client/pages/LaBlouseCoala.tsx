@@ -479,16 +479,29 @@ function TechSpecs() {
     { label: "Fabrication", value: "Atelier de Roubaix · Connect Link · France" },
   ];
 
-  const sizeRows = [
-    { size: "XS",  poids: "40–50 kg",   taille: "< 1,55 m",      tour: "78–86 cm" },
-    { size: "S",   poids: "50–60 kg",   taille: "1,55–1,65 m",   tour: "86–94 cm" },
-    { size: "M",   poids: "60–75 kg",   taille: "1,65–1,75 m",   tour: "94–102 cm" },
-    { size: "L",   poids: "75–90 kg",   taille: "1,75–1,85 m",   tour: "102–110 cm" },
-    { size: "XL",  poids: "90–105 kg",  taille: "1,80–1,90 m",   tour: "110–120 cm" },
-    { size: "XXL", poids: "105–125 kg", taille: "> 1,85 m",      tour: "120–132 cm" },
-    { size: "3XL", poids: "125–145 kg", taille: "> 1,85 m",      tour: "132–144 cm" },
-    { size: "4XL", poids: "145–165 kg", taille: "> 1,85 m",      tour: "144–156 cm" },
-  ];
+  const sizeRows = {
+    femme: [
+      { size: "XS",  point: "0", confection: "34/36", poitrine: "80–84 cm",   tour: "60–64 cm" },
+      { size: "S",   point: "1", confection: "38/40", poitrine: "88–92 cm",   tour: "68–72 cm" },
+      { size: "M",   point: "2", confection: "42/44", poitrine: "96–100 cm",  tour: "76–80 cm" },
+      { size: "L",   point: "3", confection: "46/48", poitrine: "104–108 cm", tour: "84–88 cm" },
+      { size: "XL",  point: "4", confection: "50/52", poitrine: "112–116 cm", tour: "92–96 cm" },
+      { size: "XXL", point: "5", confection: "54/56", poitrine: "120–124 cm", tour: "100–104 cm" },
+      { size: "3XL", point: "6", confection: "58/60", poitrine: "128–132 cm", tour: "108–112 cm" },
+      { size: "4XL", point: "7", confection: "62/64", poitrine: "136–140 cm", tour: "116–120 cm" },
+    ],
+    homme: [
+      { size: "XS",  point: "0", confection: "34/36", poitrine: "70–80 cm",   tour: "68–72 cm" },
+      { size: "S",   point: "1", confection: "38/40", poitrine: "84–88 cm",   tour: "76–80 cm" },
+      { size: "M",   point: "2", confection: "42/44", poitrine: "92–96 cm",   tour: "84–88 cm" },
+      { size: "L",   point: "3", confection: "46/48", poitrine: "100–104 cm", tour: "92–96 cm" },
+      { size: "XL",  point: "4", confection: "50/52", poitrine: "108–112 cm", tour: "100–104 cm" },
+      { size: "XXL", point: "5", confection: "54/56", poitrine: "116–120 cm", tour: "108–112 cm" },
+      { size: "3XL", point: "6", confection: "58/60", poitrine: "124–128 cm", tour: "116–120 cm" },
+      { size: "4XL", point: "7", confection: "62/64", poitrine: "132–136 cm", tour: "124–128 cm" },
+    ],
+  };
+  const [morpho, setMorpho] = useState<"femme" | "homme">("femme");
 
   return (
     <section className="c-section-pad-lg fp-specs-section" id="specs">
@@ -514,25 +527,42 @@ function TechSpecs() {
             <p className="c-eyebrow"><span className="c-dot" />Guide des tailles</p>
             <h2 className="c-h2" style={{ marginTop: 14 }}>Choisir la bonne taille.</h2>
             <p className="fp-size-intro">
-              Mesurez la <em>personne accompagnée</em>, jamais l'aidant.
-              En cas de doute entre deux tailles, préférez la plus grande.
+              COALA est portée par <em>l'aidant ou le soignant</em> : mesurez la personne qui
+              portera la blouse. En cas de doute entre deux tailles, préférez la plus grande.
             </p>
-            <div className="fp-size-table" style={{ marginTop: 28 }} role="table" aria-label="Guide des tailles COALA">
+            <div className="fp-size-toggle" role="group" aria-label="Barème des tailles">
+              {(["femme", "homme"] as const).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  className={`fp-size-toggle-btn${morpho === m ? " is-active" : ""}`}
+                  aria-pressed={morpho === m}
+                  onClick={() => setMorpho(m)}
+                >
+                  {m === "femme" ? "Femme" : "Homme"}
+                </button>
+              ))}
+            </div>
+            <div className="fp-size-table" style={{ marginTop: 20 }} role="table" aria-label={`Barème des tailles COALA — ${morpho}`}>
               <div className="fp-size-thead" role="row">
                 <div role="columnheader">Taille</div>
-                <div role="columnheader">Poids</div>
-                <div role="columnheader">Stature</div>
-                <div className="fp-size-col-hide" role="columnheader">Tour de poitrine</div>
+                <div role="columnheader">Confection</div>
+                <div role="columnheader">Tour de poitrine</div>
+                <div className="fp-size-col-hide" role="columnheader">Tour de taille</div>
               </div>
-              {sizeRows.map((r, i) => (
-                <div key={i} className="fp-size-row" role="row">
-                  <div role="cell"><span className="fp-size-tag">{r.size}</span></div>
-                  <div role="cell">{r.poids}</div>
-                  <div role="cell">{r.taille}</div>
+              {sizeRows[morpho].map((r) => (
+                <div key={r.size} className="fp-size-row" role="row">
+                  <div role="cell">
+                    <span className="fp-size-tag">{r.size}</span>
+                    <span className="fp-size-point">Point {r.point}</span>
+                  </div>
+                  <div role="cell">{r.confection}</div>
+                  <div role="cell">{r.poitrine}</div>
                   <div className="fp-size-col-hide" role="cell">{r.tour}</div>
                 </div>
               ))}
             </div>
+            <p className="fp-size-note">Mesures au corps, en centimètres.</p>
           </div>
         </div>
       </div>
