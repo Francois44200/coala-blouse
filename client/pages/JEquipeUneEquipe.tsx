@@ -243,7 +243,7 @@ const BENEFITS = [
   {
     icon: <ActivityIcon />,
     title: "Facilité d'intégration",
-    desc: "Vêtement de travail léger (+280g), activable et désactivable en 5 secondes.",
+    desc: "Vêtement de travail léger (+200g), activable et désactivable en 5 secondes.",
   },
   {
     icon: <LightbulbIcon />,

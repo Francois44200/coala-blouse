@@ -260,7 +260,7 @@ function FeatureGrid() {
     },
     {
       tag: "02 · Vêtement de travail",
-      title: "Poids total +280 g — zéro temps d'installation",
+      title: "Poids total +200 g — zéro temps d'installation",
       body: "COALA s'enfile comme une blouse ordinaire, en moins d'une minute. Pas de bras de levier, pas de fixation mécanique, pas de formation longue. Disponible immédiatement, partout.",
       tone: "cream",
       label: "coupe · enfilage",
