@@ -252,7 +252,7 @@ export default function JAideUnProche() {
                 <ul className="space-y-3 text-slate-600">
                   <li className="flex gap-3">
                     <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-green-600" />
-                    <span>Polyester technique 240 g/m²</span>
+                    <span>Polyester technique 215 g/m²</span>
                   </li>
                   <li className="flex gap-3">
                     <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-green-600" />

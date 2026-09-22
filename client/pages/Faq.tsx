@@ -43,7 +43,7 @@ const FAQ_DATA = [
     items: [
       {
         q: "De quoi est faite la blouse COALA ?",
-        a: "Polyester technique 240 g/m² avec doublure renforcée aux points de tension. Coutures triples sur les quatre zones de prise. Cordons d'ajustement en sangle technique recyclée.",
+        a: "Polyester technique 215 g/m² avec doublure renforcée aux points de tension. Coutures triples sur les quatre zones de prise. Cordons d'ajustement en sangle technique recyclée.",
       },
       {
         q: "Combien de temps dure une blouse ?",

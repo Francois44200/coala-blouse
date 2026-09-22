@@ -273,7 +273,7 @@ function FeatureGrid() {
     {
       tag: "04 · Assistance globale",
       title: "Assiste l'opérateur sans remplacer le soignant",
-      body: "COALA accompagne le geste de l'aidant sans modifier sa posture de soignant. Tissu polyester technique 240 g/m², certifié EN ISO 13688, lavable 90°C, 200+ cycles. Tailles XS à XXL.",
+      body: "COALA accompagne le geste de l'aidant sans modifier sa posture de soignant. Tissu polyester technique 215 g/m², certifié EN ISO 13688, lavable 90°C, 200+ cycles. Tailles XS à XXL.",
       tone: "accent",
       label: "ajustement · cordons",
     },
@@ -367,7 +367,7 @@ function CompareTable() {
    ============================================================ */
 function TechSpecs() {
   const specs = [
-    { label: "Composition", value: "Polyester technique 240 g/m² · doublure renforcée" },
+    { label: "Composition", value: "Polyester technique 215 g/m² · doublure renforcée" },
     { label: "Tailles disponibles", value: "XS · S · M · L · XL · XXL" },
     { label: "Coloris", value: "Marine · Sable · Terracotta" },
     { label: "Lavage", value: "Machine 90°C · séchage tambour autorisé" },
