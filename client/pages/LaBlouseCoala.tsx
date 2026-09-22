@@ -231,7 +231,7 @@ function ProductBuy() {
               </Link>
             </div>
 
-            <ul className="fp-reassurance" aria-label="Garanties">
+            <ul className="fp-reassurance" aria-label="Engagements">
               <li><CheckIcon /> Livraison 48-72h · France métropolitaine</li>
               <li><CheckIcon /> Retour gratuit sous 30 jours</li>
               <li><CheckIcon /> Conçu &amp; fabriqué à Roubaix</li>
@@ -307,6 +307,107 @@ function FeatureGrid() {
 }
 
 /* ============================================================
+   ProductRange — les 3 modèles de la gamme
+   ============================================================ */
+const RANGE = [
+  {
+    name: "COALA Home",
+    audience: "Aidants familiaux",
+    price: "129 €",
+    href: "https://shop.connectlink.fr/products/coala-home",
+    harness: "1 mm",
+    fabric: "50 % coton · 50 % polyester",
+    support: "Mode d'emploi inclus",
+    featured: false,
+  },
+  {
+    name: "COALA Home+",
+    audience: "Soignants et aidants réguliers",
+    price: "149 €",
+    href: "https://shop.connectlink.fr/products/coala-home-plus",
+    harness: "1 mm doublé coton",
+    fabric: "50 % coton · 50 % polyester",
+    support: "Mode d'emploi inclus",
+    featured: true,
+  },
+  {
+    name: "COALA Pro",
+    audience: "Professionnels du soin",
+    price: "199 €",
+    href: "https://shop.connectlink.fr/products/coala-pro",
+    harness: "2 mm doublé CoolTex®",
+    fabric: "Textile technique CoolTex®",
+    support: "Formation et accompagnement",
+    featured: false,
+  },
+];
+
+function ProductRange() {
+  return (
+    <section className="c-section-pad-lg" id="gamme">
+      <div className="c-container">
+        <div className="c-reveal" style={{ maxWidth: "760px" }}>
+          <p className="c-eyebrow"><span className="c-dot" />La gamme</p>
+          <h2 className="c-h1" style={{ marginTop: 18 }}>
+            Trois modèles, un même <em>geste</em>.
+          </h2>
+          <p className="c-lede" style={{ marginTop: 24 }}>
+            Le harnais et le textile évoluent selon l'intensité d'usage. Toutes les tailles
+            vont de XS à 4XL (34 à 64), avec lavage machine à 40 °C et compatibilité R.47 HAS.
+          </p>
+        </div>
+
+        <div className="fp-range-grid">
+          {RANGE.map((p, i) => (
+            <article
+              key={p.name}
+              className={`fp-range-card c-reveal${p.featured ? " fp-range-card--featured" : ""}`}
+              style={{ transitionDelay: `${i * 80}ms` }}
+            >
+              {p.featured && <span className="fp-range-badge">Le plus choisi</span>}
+              <h3 className="fp-range-name">{p.name}</h3>
+              <p className="fp-range-for">{p.audience}</p>
+              <p className="fp-range-price">{p.price}<span>TTC</span></p>
+
+              <dl className="fp-range-specs">
+                <div>
+                  <dt>Harnais</dt>
+                  <dd>{p.harness}</dd>
+                </div>
+                <div>
+                  <dt>Textile</dt>
+                  <dd>{p.fabric}</dd>
+                </div>
+                <div>
+                  <dt>Accompagnement</dt>
+                  <dd>{p.support}</dd>
+                </div>
+              </dl>
+
+              <div className="fp-range-cta">
+                <a
+                  href={p.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`c-btn ${p.featured ? "c-btn--primary" : "c-btn--secondary"}`}
+                >
+                  <CartIcon /> Commander
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <p className="fp-range-note">
+          Le harnais pèse environ 200 g et se déploie en une dizaine de secondes. Pour une
+          structure, <Link to="/devis">demandez un devis</Link> plutôt qu'une commande unitaire.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
    CompareTable — COALA vs alternatives
    ============================================================ */
 function CompareTable() {
@@ -374,7 +475,6 @@ function TechSpecs() {
     { label: "Cycles de lavage", value: "200+ avant remplacement" },
     { label: "Certifications", value: "EN ISO 13688 · OEKO-TEX Standard 100" },
     { label: "Fabrication", value: "Atelier de Roubaix · Connect Link · France" },
-    { label: "Garantie", value: "24 mois · échange ou remboursement" },
   ];
 
   const sizeRows = [
@@ -587,6 +687,7 @@ export default function LaBlouseCoala() {
       <NavBar />
       <main>
         <ProductBuy />
+        <ProductRange />
         <FeatureGrid />
         <CompareTable />
         <TechSpecs />

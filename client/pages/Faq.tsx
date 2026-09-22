@@ -53,10 +53,6 @@ const FAQ_DATA = [
         q: "Quelles normes la blouse respecte-t-elle ?",
         a: "EN ISO 13688 (vêtements de protection · exigences générales), OEKO-TEX Standard 100 (innocuité textile). COALA n'est pas un dispositif médical au sens du règlement européen 2017/745 — c'est un textile technique.",
       },
-      {
-        q: "Y a-t-il une garantie ?",
-        a: "24 mois sur les défauts de fabrication. Échange ou remboursement sans condition. La garantie ne couvre pas l'usure normale du tissu après 200 cycles.",
-      },
     ],
   },
   {
