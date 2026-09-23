@@ -277,7 +277,7 @@ function FeatureGrid() {
     {
       tag: "01 · Action à 4 mains",
       title: "Un geste collaboratif — la personne s'accroche",
-      body: "COALA est portée par la personne accompagnée, qui saisit elle-même les poignées. L'aidant guide sans porter seul : le geste devient collaboratif. Quatre zones de prise coutures triples, positionnées aux épaules, flancs et bassin.",
+      body: "COALA est portée par l'aidant, la personne saisit les poignées. L'aidant guide la manœuvre grâce à son poids de corps sans porter : le geste devient collaboratif. Quatre zones de prise, des poignées positionnées aux épaules, flancs et bassin.",
       src: `${SHOP_IMG}/Coala4poignees.png?v=1769697464`,
       label: "Les quatre zones de prise renforcées de la blouse COALA",
       fit: "contain" as const,
@@ -285,7 +285,7 @@ function FeatureGrid() {
     {
       tag: "02 · Vêtement de travail",
       title: "Poids total +200 g — zéro temps d'installation",
-      body: "COALA s'enfile comme une blouse ordinaire, en moins d'une minute. Pas de bras de levier, pas de fixation mécanique, pas de formation longue. Disponible immédiatement, partout.",
+      body: "COALA s'enfile comme une blouse ordinaire, en quelques secondes. Lors des manutentions, plus de contrainte sur les épaules et les lombaires, pas de fixation mécanique, pas de formation longue. Disponible immédiatement, partout.",
       src: `${SHOP_IMG}/Coalasanspoignee.png?v=1769697464`,
       label: "Blouse COALA poignées rentrées, identique à une blouse classique",
       fit: "contain" as const,
@@ -293,7 +293,7 @@ function FeatureGrid() {
     {
       tag: "03 · Contention désactivable",
       title: "Relâchement en 5 secondes",
-      body: "En cas d'urgence ou de changement de position, l'aidant relâche les zones de prise instantanément. Aucun verrouillage, aucune sangle — sécurité maximale pour la personne accompagnée.",
+      body: "Une fois les transferts réalisés, l'aidant relâche les zones de contention et replace les prises instantanément. Aucune contention une fois relâchée, COALA est imperceptible pour l'utilisateur comme pour le regard des autres.",
       src: `${SHOP_IMG}/COALAouverteharnais.png?v=1770111585`,
       label: "Harnais interne de la blouse COALA, relâchable en cinq secondes",
       fit: "contain" as const,
@@ -301,7 +301,7 @@ function FeatureGrid() {
     {
       tag: "04 · Assistance globale",
       title: "Assiste l'opérateur sans remplacer le soignant",
-      body: "COALA accompagne le geste de l'aidant sans modifier sa posture de soignant. Tissu polyester technique 215 g/m², certifié EN ISO 13688, lavable 40°C, 200+ cycles. Tailles XS à 4XL.",
+      body: "COALA accompagne le geste de l'aidant sans modifier sa posture de soignant. Tissu polyester technique 215 g/m², lavable 40°C, tailles XS à 4XL.",
       src: `${SHOP_IMG}/Transfert_-_mise_au_dehambulateur_sans_prise.png?v=1770111585`,
       label: "Soignante accompagnant une personne âgée vers son déambulateur avec COALA",
       fit: "cover" as const,
