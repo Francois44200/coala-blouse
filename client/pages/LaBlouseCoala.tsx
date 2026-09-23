@@ -434,19 +434,54 @@ function ProductRange() {
    ============================================================ */
 function CompareTable() {
   const rows = [
-    { label: "Geste de transfert", coala: "4 points de prise renforcés", drap: "Improvisation textile", blouse: "Aucun point dédié" },
-    { label: "Préservation de la dignité", coala: "Coupe respectueuse, vêtements gardés", drap: "Variable", blouse: "Variable" },
-    { label: "Engagement du dos", coala: "Plus de flexion du dos pour porter", drap: "Flexion et traction du dos", blouse: "Flexion et traction du dos" },
-    { label: "Réutilisation", coala: "Lavable en machine à 40°C", drap: "Indéfini", blouse: "Usage unique fréquent" },
-    { label: "Conception", coala: "Innovation française brevetée", drap: "Aucune spécifique", blouse: "Variable" },
-    { label: "Coût sur 3 ans (5 aidants)", coala: "~189 € · une fois", drap: "~0 €", blouse: "~640 € · consommables" },
+    {
+      label: "Geste de transfert",
+      coala: "La personne aidée participe activement, l'aidant manœuvre le transfert à l'aide de son poids de corps, le dos droit gainé et sans efforts des épaules et des bras.",
+      machine: "Flexion du dos et des bras lors de la mise en place des sangles.\nAucun geste de manutention.",
+      blouse: "Transfert manuel sans assistance.\nPort de charge en flexion du dos et en traction des membres supérieurs.",
+    },
+    {
+      label: "Préservation de la dignité",
+      coala: "Participation active de la personne aidée au bénéfice de la santé de l'aidant.\nRééquilibrage de la relation aidant-aidé.\nContact visuel conservé.",
+      machine: "Assistance totale de la machine dans le transfert.\nAbsence de contact humain.\nPerception difficile de la dépendance à une machine.",
+      blouse: "Contact humain à risque pour le soignant.\nAbsence de contact visuel.",
+    },
+    {
+      label: "Engagement du dos, des épaules et des bras",
+      coala: "Plus de flexion du dos ni d'efforts actifs des membres supérieurs.\nDos droit en gainage et mains libres.",
+      machine: "Absence de mouvements en force.\nEngagement et dégagement des sangles, manœuvre de la machine.",
+      blouse: "Mouvements de manutention, efforts et contraintes responsables de lombalgies et de TMS des épaules et des bras.",
+    },
+    {
+      label: "Temps de transfert",
+      coala: "35 secondes pour un levé et mise au fauteuil",
+      machine: "3 minutes 40 secondes pour un levé et mise au fauteuil",
+      blouse: "25 secondes pour un levé et mise au fauteuil",
+    },
+    {
+      label: "Conception",
+      coala: "Innovation française brevetée",
+      machine: "Conception et production mondialisée",
+      blouse: "Production mondialisée",
+    },
+    {
+      label: "Coût sur 3 ans (5 aidants)",
+      coala: "~1650 € · une fois",
+      machine: "~10 000 €",
+      blouse: "~640 € · consommables",
+    },
   ];
+
+  const lines = (value: string) =>
+    value.split("\n").map((line, i) => (
+      <span key={i} className="fp-compare-line">{line}</span>
+    ));
 
   return (
     <section className="c-section-pad-lg" id="comparatif">
       <div className="c-container">
         <div className="c-reveal" style={{ maxWidth: "760px" }}>
-          <p className="c-eyebrow"><span className="c-dot" />Pourquoi pas un drap ou une blouse classique ?</p>
+          <p className="c-eyebrow"><span className="c-dot" />Pourquoi pas une machine ou une blouse classique ?</p>
           <h2 className="c-h1" style={{ marginTop: 18 }}>
             Le geste de transfert<br />mérite son <em>outil dédié</em>.
           </h2>
@@ -463,8 +498,8 @@ function CompareTable() {
               <div className="fp-compare-sub">Blouse de transfert</div>
             </div>
             <div className="fp-compare-cell" role="columnheader">
-              <div className="fp-compare-brand">Drap de transfert</div>
-              <div className="fp-compare-sub">Pratique courante</div>
+              <div className="fp-compare-brand">Machine de transfert</div>
+              <div className="fp-compare-sub">Assistance mécanique</div>
             </div>
             <div className="fp-compare-cell" role="columnheader">
               <div className="fp-compare-brand">Blouse classique</div>
@@ -474,9 +509,9 @@ function CompareTable() {
           {rows.map((row, i) => (
             <div key={i} className="fp-compare-row" role="row">
               <div className="fp-compare-cell fp-compare-cell--label" role="rowheader">{row.label}</div>
-              <div className="fp-compare-cell fp-compare-cell--coala" role="cell">{row.coala}</div>
-              <div className="fp-compare-cell" role="cell">{row.drap}</div>
-              <div className="fp-compare-cell" role="cell">{row.blouse}</div>
+              <div className="fp-compare-cell fp-compare-cell--coala" role="cell">{lines(row.coala)}</div>
+              <div className="fp-compare-cell" role="cell">{lines(row.machine)}</div>
+              <div className="fp-compare-cell" role="cell">{lines(row.blouse)}</div>
             </div>
           ))}
         </div>
