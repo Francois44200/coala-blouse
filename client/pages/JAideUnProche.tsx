@@ -9,7 +9,7 @@ export default function JAideUnProche() {
     },
     {
       q: "Combien de temps dure une blouse ?",
-      a: "En usage domestique (1-2 transferts/jour) : 4-6 ans. En usage professionnel (10-15 transferts/jour) : 18-24 mois. Le tissu résiste à 200+ cycles de lavage à 40°C.",
+      a: "En usage domestique (1-2 transferts/jour) : 4-6 ans. En usage professionnel (10-15 transferts/jour) : 18-24 mois. Le tissu supporte le lavage en machine à 40°C avec séchage délicat.",
     },
     {
       q: "Est-ce remboursé par la sécu ou la mutuelle ?",

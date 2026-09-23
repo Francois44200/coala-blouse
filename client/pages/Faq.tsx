@@ -47,11 +47,11 @@ const FAQ_DATA = [
       },
       {
         q: "Combien de temps dure une blouse ?",
-        a: "En usage domestique (1-2 transferts/jour) : 4-6 ans. En usage professionnel intensif (10-15 transferts/jour) : 18-24 mois. Le tissu résiste à 200+ cycles de lavage à 40°C avant remplacement.",
+        a: "En usage domestique (1-2 transferts/jour) : 4-6 ans. En usage professionnel intensif (10-15 transferts/jour) : 18-24 mois. Le tissu supporte le lavage en machine à 40°C avec séchage délicat.",
       },
       {
-        q: "Quelles normes la blouse respecte-t-elle ?",
-        a: "EN ISO 13688 (vêtements de protection · exigences générales), OEKO-TEX Standard 100 (innocuité textile). COALA n'est pas un dispositif médical au sens du règlement européen 2017/745 — c'est un textile technique.",
+        q: "COALA est-elle un dispositif médical ?",
+        a: "Non. COALA n'est pas un dispositif médical au sens du règlement européen 2017/745 — c'est un vêtement de travail technique, une innovation française brevetée.",
       },
     ],
   },

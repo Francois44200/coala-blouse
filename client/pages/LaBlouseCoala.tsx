@@ -89,7 +89,7 @@ const productJsonLd = {
   "@context": "https://schema.org",
   "@type": "Product",
   name: "Blouse COALA — aide au transfert",
-  description: "Blouse de transfert réutilisable avec quatre zones de prise renforcées. Tissu certifié EN ISO 13688, lavable 200 cycles. Tailles XS à 4XL. Innovation française brevetée, par Connect Link.",
+  description: "Blouse de transfert réutilisable avec quatre zones de prise renforcées. Tissu technique lavable en machine à 40°C. Tailles XS à 4XL. Innovation française brevetée, par Connect Link.",
   brand: { "@type": "Brand", name: "Connect Link" },
   manufacturer: {
     "@type": "Organization",
@@ -150,13 +150,6 @@ function ProductBuy() {
   const [active, setActive] = useState(0);
   const sizes = ["XS", "S", "M", "L", "XL", "XXL", "3XL", "4XL"];
   const [size, setSize] = useState("M");
-  const colors = [
-    { id: "navy", label: "Marine", hex: "#0F2747" },
-    { id: "sable", label: "Sable", hex: "#E8DEC9" },
-    { id: "terra", label: "Terracotta", hex: "#C97A52" },
-  ];
-  const [color, setColor] = useState("navy");
-  const activeColor = colors.find((c) => c.id === color)!;
 
   return (
     <section className="c-section-pad fp-buy" id="acheter">
@@ -167,7 +160,7 @@ function ProductBuy() {
             <div style={{ position: "relative" }}>
               <ProductImg src={views[active].src} alt={views[active].label} ratio="4 / 5" width={1100} />
               <div className="fp-gallery-id">
-                COALA · réf. CL-B137-{color.toUpperCase()}-{size}
+                COALA · réf. CL-B137-BLANC-{size}
               </div>
             </div>
             <div className="fp-thumbs" role="group" aria-label="Vues du produit">
@@ -223,22 +216,11 @@ function ProductBuy() {
               {/* Color */}
               <div className="fp-selector-row">
                 <div className="fp-selector-label">
-                  <span>Couleur · {activeColor.label}</span>
+                  <span>Coloris · Blanc</span>
                 </div>
-                <div className="fp-color-row" role="group" aria-label="Choisir une couleur">
-                  {colors.map((c) => (
-                    <button
-                      key={c.id}
-                      className={`fp-color-btn${c.id === color ? " fp-color-btn--active" : ""}`}
-                      onClick={() => setColor(c.id)}
-                      aria-pressed={c.id === color}
-                      aria-label={c.label}
-                    >
-                      <span className="fp-color-swatch" style={{ background: c.hex }} />
-                      <span>{c.label}</span>
-                    </button>
-                  ))}
-                </div>
+                <p className="fp-color-note">
+                  COALA est actuellement disponible en blanc uniquement.
+                </p>
               </div>
             </div>
 
@@ -260,7 +242,7 @@ function ProductBuy() {
               <li><CheckIcon /> Livraison 48-72h · France métropolitaine</li>
               <li><CheckIcon /> Retour gratuit sous 14 jours</li>
               <li><CheckIcon /> Innovation française brevetée</li>
-              <li><CheckIcon /> Tissu certifié <code className="fp-code">EN ISO 13688</code></li>
+              <li><CheckIcon /> Lavable en machine à 40°C</li>
             </ul>
           </div>
         </div>
@@ -455,8 +437,8 @@ function CompareTable() {
     { label: "Geste de transfert", coala: "4 points de prise renforcés", drap: "Improvisation textile", blouse: "Aucun point dédié" },
     { label: "Préservation de la dignité", coala: "Coupe respectueuse, vêtements gardés", drap: "Variable", blouse: "Variable" },
     { label: "Effort lombaire mesuré", coala: "−42% (étude pilote)", drap: "Référence", blouse: "Comparable au drap" },
-    { label: "Réutilisation", coala: "200+ cycles · 40°C", drap: "Indéfini", blouse: "Usage unique fréquent" },
-    { label: "Certification", coala: "EN ISO 13688 · innovation française brevetée", drap: "Aucune spécifique", blouse: "Variable" },
+    { label: "Réutilisation", coala: "Lavable en machine à 40°C", drap: "Indéfini", blouse: "Usage unique fréquent" },
+    { label: "Conception", coala: "Innovation française brevetée", drap: "Aucune spécifique", blouse: "Variable" },
     { label: "Coût sur 3 ans (5 aidants)", coala: "~189 € · une fois", drap: "~0 €", blouse: "~640 € · consommables" },
   ];
 
@@ -510,10 +492,8 @@ function TechSpecs() {
   const specs = [
     { label: "Composition", value: "Polyester technique 215 g/m² · doublure renforcée" },
     { label: "Tailles disponibles", value: "XS · S · M · L · XL · XXL · 3XL · 4XL (34 à 64)" },
-    { label: "Coloris", value: "Marine · Sable · Terracotta" },
+    { label: "Coloris", value: "Blanc" },
     { label: "Lavage", value: "Machine 40°C · séchage délicat" },
-    { label: "Cycles de lavage", value: "200+ avant remplacement" },
-    { label: "Certifications", value: "EN ISO 13688 · OEKO-TEX Standard 100" },
     { label: "Conception", value: "Innovation française brevetée · Connect Link" },
   ];
 
@@ -643,7 +623,7 @@ function ProductFAQ() {
     },
     {
       q: "Combien de temps dure une blouse ?",
-      a: "En usage domestique (1-2 transferts/jour) : 4-6 ans. En usage professionnel (10-15 transferts/jour) : 18-24 mois. Le tissu résiste à 200+ cycles de lavage à 40°C.",
+      a: "En usage domestique (1-2 transferts/jour) : 4-6 ans. En usage professionnel (10-15 transferts/jour) : 18-24 mois. Le tissu supporte le lavage en machine à 40°C avec séchage délicat.",
     },
     {
       q: "Est-ce remboursé par la sécu ou la mutuelle ?",
@@ -738,10 +718,10 @@ export default function LaBlouseCoala() {
     <div className="coala-page">
       <Helmet>
         <title>COALA — La blouse de transfert · Fiche produit</title>
-        <meta name="description" content="Découvrez la blouse COALA en détail : quatre zones de prise renforcées, tissu certifié, tailles XS à 4XL. Innovation française brevetée, par Connect Link." />
+        <meta name="description" content="Découvrez la blouse COALA en détail : quatre zones de prise renforcées, tissu technique, tailles XS à 4XL. Innovation française brevetée, par Connect Link." />
         <meta property="og:type" content="product" />
         <meta property="og:title" content="COALA — La blouse de transfert · Fiche produit" />
-        <meta property="og:description" content="Quatre zones de prise renforcées, tissu certifié, tailles XS à 4XL. Innovation française brevetée, par Connect Link." />
+        <meta property="og:description" content="Quatre zones de prise renforcées, tissu technique, tailles XS à 4XL. Innovation française brevetée, par Connect Link." />
         <meta property="og:url" content="https://blousecoala.fr/la-blouse-coala" />
         <meta property="og:site_name" content="COALA" />
         {/* À remplacer par une image produit 1200×630 (blouse face + zones de prise) */}
@@ -750,7 +730,7 @@ export default function LaBlouseCoala() {
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="COALA — La blouse de transfert · Fiche produit" />
-        <meta name="twitter:description" content="Quatre zones de prise renforcées, tissu certifié, tailles XS à 4XL. Innovation française brevetée." />
+        <meta name="twitter:description" content="Quatre zones de prise renforcées, tissu technique, tailles XS à 4XL. Innovation française brevetée." />
         <meta name="twitter:image" content="https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png?width=1200&height=630&crop=center" />
         <link rel="canonical" href="https://blousecoala.fr/la-blouse-coala" />
         <script type="application/ld+json">{JSON.stringify(productJsonLd)}</script>
