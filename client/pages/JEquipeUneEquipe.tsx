@@ -75,7 +75,7 @@ const serviceJsonLd = {
     "@type": "Organization",
     name: "Connect Link",
     url: "https://connectlink.fr",
-    address: { "@type": "PostalAddress", addressLocality: "Roubaix", addressCountry: "FR" },
+    address: { "@type": "PostalAddress", streetAddress: "70 rue du Docteur Yersin", addressLocality: "Loos", postalCode: "59120", addressCountry: "FR" },
   },
   areaServed: "FR",
 };
@@ -181,7 +181,7 @@ function HeroVisual() {
           </div>
         </div>
 
-        <div className="je-visual-ref">COALA · Connect Link · Roubaix</div>
+        <div className="je-visual-ref">COALA · Connect Link · France</div>
       </div>
     </div>
   );
@@ -384,7 +384,7 @@ function Partnerships() {
           <div className="je-partnerships-deco" aria-hidden="true">
             <div className="je-partnerships-badge">
               <span>Connect Link</span>
-              <span className="je-partnerships-badge-sub">Roubaix · France</span>
+              <span className="je-partnerships-badge-sub">Innovation française brevetée</span>
             </div>
           </div>
         </div>

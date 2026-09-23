@@ -110,7 +110,7 @@ export default function JAideUnProche() {
         <meta name="robots" content="index, follow" />
         <meta property="og:type" content="website" />
         <meta property="og:title" content="J'aide un proche — Blouse COALA pour aidants" />
-        <meta property="og:description" content="Blouse textile pour accompagner les transferts. Lavable, réutilisable, conçue en France." />
+        <meta property="og:description" content="Blouse textile pour accompagner les transferts. Lavable, réutilisable, innovation française brevetée." />
         <meta property="og:url" content="https://blousecoala.fr/j-aide-un-proche" />
         <meta property="og:site_name" content="COALA" />
         {/* À remplacer par une image 1200×630 dédiée (aidant + proche, ambiance domicile) */}
@@ -119,7 +119,7 @@ export default function JAideUnProche() {
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="J'aide un proche — COALA" />
-        <meta name="twitter:description" content="La blouse de transfert pour accompagner un proche au quotidien. Conçue en France." />
+        <meta name="twitter:description" content="La blouse de transfert pour accompagner un proche au quotidien. Innovation française brevetée." />
         <meta name="twitter:image" content="https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png?width=1200&height=630&crop=center" />
         <link rel="canonical" href="https://blousecoala.fr/j-aide-un-proche" />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
@@ -268,7 +268,7 @@ export default function JAideUnProche() {
                   </li>
                   <li className="flex gap-3">
                     <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-green-600" />
-                    <span>Conçu et fabriqué en France</span>
+                    <span>Innovation française brevetée</span>
                   </li>
                 </ul>
               </div>

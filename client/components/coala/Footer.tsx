@@ -23,7 +23,7 @@ export function Footer() {
               La blouse de transfert qui protège<br />celles et ceux qui aident tant.
             </p>
             <p className="c-footer__by">
-              Conçu &amp; fabriqué en France par{" "}
+              Innovation française brevetée, par{" "}
               <Link to="/a-propos">Connect Link</Link>.
             </p>
           </div>

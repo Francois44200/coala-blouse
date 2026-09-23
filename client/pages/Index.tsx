@@ -175,7 +175,7 @@ function Hero() {
             </div>
 
             <div style={{ marginTop: 36, fontSize: 13.5, color: "var(--muted)", display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
-              <span>Conçu et développé en France</span>
+              <span>Innovation française brevetée</span>
               <span style={{ opacity: 0.5 }}>·</span>
               <span>Lavable &amp; réutilisable</span>
               <span style={{ opacity: 0.5 }}>·</span>
@@ -701,10 +701,10 @@ export default function Index() {
     <div className="coala-page">
       <Helmet>
         <title>COALA — Blouse de transfert pour aidants et soignants</title>
-        <meta name="description" content="COALA accompagne les transferts du quotidien — soulage les aidants, sécurise la personne accompagnée. Conçue et fabriquée en France par Connect Link." />
+        <meta name="description" content="COALA accompagne les transferts du quotidien — soulage les aidants, sécurise la personne accompagnée. Innovation française brevetée, par Connect Link." />
         <meta property="og:type" content="website" />
         <meta property="og:title" content="COALA — Blouse de transfert pour aidants et soignants" />
-        <meta property="og:description" content="COALA accompagne les transferts du quotidien. Soulage les aidants, sécurise la personne accompagnée. Fabriquée en France." />
+        <meta property="og:description" content="COALA accompagne les transferts du quotidien. Soulage les aidants, sécurise la personne accompagnée. Innovation française brevetée." />
         <meta property="og:url" content="https://blousecoala.fr/" />
         <meta property="og:site_name" content="COALA" />
         {/* À remplacer par une image sociale 1200×630 dédiée (visuel blouse COALA sur fond marine) */}
@@ -713,7 +713,7 @@ export default function Index() {
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="COALA — Blouse de transfert" />
-        <meta name="twitter:description" content="Soulage les aidants, sécurise les transferts. Fabriquée en France par Connect Link." />
+        <meta name="twitter:description" content="Soulage les aidants, sécurise les transferts. Innovation française brevetée, par Connect Link." />
         <meta name="twitter:image" content="https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png?width=1200&height=630&crop=center" />
         <link rel="canonical" href="https://blousecoala.fr/" />
         <script type="application/ld+json">{JSON.stringify(organizationJsonLd)}</script>

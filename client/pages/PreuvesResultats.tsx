@@ -86,7 +86,7 @@ const TESTIMONIALS = [
     quote: "La formation incluse est ce qui fait la différence. En 60 minutes, mes équipes ont compris le geste. On a pas eu un seul incident de transfert depuis le déploiement.",
     name: "Dr. Arnaud V.",
     role: "Médecin coordonnateur, EHPAD",
-    location: "Roubaix",
+    location: "Hauts-de-France",
     type: "pro",
     rating: 5,
   },
@@ -232,7 +232,7 @@ function PullQuote() {
           </blockquote>
           <figcaption>
             <div className="pr-pull-name">Dr. Arnaud V.</div>
-            <div className="pr-pull-role">Médecin coordonnateur · EHPAD Associatif · Roubaix</div>
+            <div className="pr-pull-role">Médecin coordonnateur · EHPAD Associatif · Hauts-de-France</div>
           </figcaption>
         </figure>
       </div>

@@ -21,7 +21,7 @@ export default function VuSurInstagram() {
               Vu sur Instagram ?{" "}<br />Voici COALA en{" "}<br /><em>30 secondes</em>.
             </h1>
             <p className="c-lede" style={{ marginTop: 24, maxWidth: "52ch" }}>
-              COALA est la blouse de transfert qui soulage les aidants et sécurise les personnes accompagnées. Lavable, réutilisable, fabriquée en France. Cette page est en cours de préparation.
+              COALA est la blouse de transfert qui soulage les aidants et sécurise les personnes accompagnées. Lavable, réutilisable, innovation française brevetée. Cette page est en cours de préparation.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "40px", alignItems: "center" }}>
               <a href="https://shop.connectlink.fr" target="_blank" rel="noopener noreferrer" className="c-btn c-btn--primary c-btn--lg">
