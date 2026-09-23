@@ -10,9 +10,10 @@ COALA est portée par la personne à aider (patient, proche dépendant). Elle es
 - **Aidants familiaux** : toute personne aidant un proche dépendant à domicile
 - **Professionnels de santé** : auxiliaires de vie, aides-soignants, infirmiers, équipes ADMR, EHPAD, hôpitaux, services à domicile
 
-## Bénéfices mesurés
-- −42 % d'effort lombaire lors d'un transfert lit/fauteuil (étude pilote terrain, n=18)
-- Participation active de la personne accompagnée favorisée
+## Bénéfices
+- Plus d'engagement du dos en flexion pour porter lors d'un transfert lit/fauteuil
+- Plus de charge sur les épaules et les bras de l'aidant
+- Le patient participe : on ne le porte plus, on l'accompagne
 - Tissu technique lavable en machine à 40°C avec séchage délicat, disponible en blanc, tailles XS à 4XL
 
 ## Ce que COALA ne fait PAS

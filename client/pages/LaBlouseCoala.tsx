@@ -436,7 +436,7 @@ function CompareTable() {
   const rows = [
     { label: "Geste de transfert", coala: "4 points de prise renforcés", drap: "Improvisation textile", blouse: "Aucun point dédié" },
     { label: "Préservation de la dignité", coala: "Coupe respectueuse, vêtements gardés", drap: "Variable", blouse: "Variable" },
-    { label: "Effort lombaire mesuré", coala: "−42% (étude pilote)", drap: "Référence", blouse: "Comparable au drap" },
+    { label: "Engagement du dos", coala: "Plus de flexion du dos pour porter", drap: "Flexion et traction du dos", blouse: "Flexion et traction du dos" },
     { label: "Réutilisation", coala: "Lavable en machine à 40°C", drap: "Indéfini", blouse: "Usage unique fréquent" },
     { label: "Conception", coala: "Innovation française brevetée", drap: "Aucune spécifique", blouse: "Variable" },
     { label: "Coût sur 3 ans (5 aidants)", coala: "~189 € · une fois", drap: "~0 €", blouse: "~640 € · consommables" },

@@ -162,8 +162,8 @@ function HeroVisual() {
         {/* Floating stat card */}
         <div className="je-visual-card je-visual-card--top">
           <div className="je-visual-card-eyebrow">Prévention TMS</div>
-          <div className="je-visual-card-stat">−42<span>%</span></div>
-          <div className="je-visual-card-desc">d'effort lombaire lors des transferts aidés</div>
+          <div className="je-visual-card-claim">Plus de flexion du dos pour porter</div>
+          <div className="je-visual-card-desc">le patient participe, on l'accompagne</div>
         </div>
 
         {/* TODO: validate with Connect Link */}

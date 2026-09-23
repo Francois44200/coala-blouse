@@ -401,16 +401,16 @@ export default function PreuvesResultats() {
     <div className="coala-page">
       <Helmet>
         <title>COALA — Témoignages &amp; résultats terrain</title>
-        <meta name="description" content="Découvrez les témoignages d'aidants familiaux et de professionnels de santé sur la blouse COALA. −42% d'effort lombaire mesuré, 94% de satisfaction." />
+        <meta name="description" content="Découvrez les témoignages d'aidants familiaux et de professionnels de santé sur la blouse COALA. Plus de flexion du dos pour porter : le patient participe, on l'accompagne." />
         <meta property="og:type" content="website" />
         <meta property="og:title" content="COALA — Témoignages & résultats terrain" />
-        <meta property="og:description" content="Témoignages d'aidants et de professionnels de santé sur la blouse COALA. −42% d'effort lombaire mesuré, 94% de satisfaction." />
+        <meta property="og:description" content="Témoignages d'aidants et de professionnels de santé sur la blouse COALA. Plus de flexion du dos pour porter : le patient participe, on l'accompagne." />
         <meta property="og:url" content="https://blousecoala.fr/preuves-resultats" />
         <meta property="og:site_name" content="COALA" />
         <meta property="og:image" content="https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png?width=1200&height=630&crop=center" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="COALA — Témoignages & résultats" />
-        <meta name="twitter:description" content="Témoignages d'aidants et de professionnels de santé. −42% d'effort lombaire mesuré." />
+        <meta name="twitter:description" content="Témoignages d'aidants et de professionnels de santé. Plus de flexion du dos pour porter, le patient participe." />
         <meta name="twitter:image" content="https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png?width=1200&height=630&crop=center" />
         <link rel="canonical" href="https://blousecoala.fr/preuves-resultats" />
         <script type="application/ld+json">{JSON.stringify(preuvesJsonLd)}</script>

@@ -35,7 +35,7 @@ export default function JAideUnProche() {
     {
       icon: Heart,
       title: "Préserve votre dos",
-      description: "Posture corrigée, effort réparti, moins de tensions lombaires",
+      description: "Plus d'engagement du dos en flexion pour porter, plus de charge sur les épaules et les bras",
     },
     {
       icon: Users,
@@ -45,10 +45,9 @@ export default function JAideUnProche() {
   ];
 
   const stats = [
-    { value: "−42%", label: "de tension lombaire mesurée chez les aidants", src: "Étude pilote terrain · n=18" },
-    /* À VALIDER : ×1,6 et 98% — chiffres non confirmés par Connect Link */
-    { value: "×1,6", label: "de participation active de la personne accompagnée", src: "À valider" },
-    { value: "98%", label: "recommanderaient COALA à un proche", src: "À valider" },
+    { value: "Le dos", label: "Plus d'engagement du dos en flexion pour porter." },
+    { value: "Les bras", label: "Plus de charge sur les épaules et les bras." },
+    { value: "À deux", label: "Le patient participe : on ne le porte plus, on l'accompagne." },
   ];
 
   const jsonLd = {
@@ -229,13 +228,12 @@ export default function JAideUnProche() {
         {/* Stats */}
         <section className="py-16 md:py-24">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <h2 className="mb-12 text-center text-3xl font-bold text-slate-900">Résultats mesurés</h2>
+            <h2 className="mb-12 text-center text-3xl font-bold text-slate-900">Ce que COALA change</h2>
             <div className="grid gap-8 md:grid-cols-3">
               {stats.map((stat, idx) => (
                 <div key={idx} className="text-center">
-                  <div className="mb-2 text-4xl font-bold text-blue-600 md:text-5xl">{stat.value}</div>
+                  <div className="mb-2 text-2xl font-bold text-blue-600 md:text-3xl">{stat.value}</div>
                   <p className="text-slate-600">{stat.label}</p>
-                  {stat.src && <p className="mt-1 text-xs text-slate-400">{stat.src}</p>}
                 </div>
               ))}
             </div>
