@@ -86,7 +86,7 @@ function HeroVisual() {
           <div style={{ fontFamily: "var(--font-sans)", fontSize: 44, fontWeight: 500, letterSpacing: "-0.03em", color: "#0D1F36", lineHeight: 1 }}>
             95<span style={{ fontSize: 22, color: "#C97A52" }}>%</span>
           </div>
-          <div style={{ marginTop: 8, fontSize: 12.5, color: "#2A3B53", lineHeight: 1.35 }}>d'impact sur la Santé et les Conditions de Travail des Soignants&nbsp;</div>
+          <div style={{ marginTop: 8, fontSize: 12.5, color: "#2A3B53", lineHeight: 1.35 }}>d'impact sur la Santé et les Conditions de Travail des Aidants à Domicile&nbsp;</div>
           <div style={{ marginTop: 8, fontSize: 11, color: "#6B7891", fontStyle: "italic" }}>Étude ARACT 2026 · n=48 soignants / n=665 patients / Utilisation quotidienne sur 12 mois</div>
         </div>
 
