@@ -392,10 +392,10 @@ function Partnerships() {
 
 /* 7. Preuves & confiance — logo placeholders */
 const TRUST_LOGOS = [
-  "VYV3 PaysLoire", "ADMR", "Groupe AHNAC", "Eurasanté", "French Tech",
+  "VYV3 PaysLoire", "ADMR", "Groupe AHNAC", "French Tech",
   "Silver Surfer", "Innovation & Prévention", "Silver Eco Festival",
   "AG2R La Mondiale", "BPI France", "Métropole Européenne de Lille",
-  "Euramaterials", "Lambin Ravaud",
+  "Euramaterials",
 ];
 
 function TrustSection() {
