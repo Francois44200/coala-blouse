@@ -210,8 +210,8 @@ function Structures() {
           </div>
           <div className="je-struct-media c-reveal" style={{ transitionDelay: "120ms" }}>
             <img
-              src="https://cdn.shopify.com/s/files/1/0928/2342/1309/files/EgerieCOALAPro.png?v=1769699275&width=700"
-              alt="Professionnelle de santé portant la blouse COALA Pro"
+              src="https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F1bc224f743604b689637e6eeadd9b29c?format=webp&width=900"
+              alt="Équipe de soignantes équipées de la blouse COALA"
               loading="lazy"
               decoding="async"
             />
