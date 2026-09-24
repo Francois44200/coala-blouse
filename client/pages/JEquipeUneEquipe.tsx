@@ -144,6 +144,14 @@ function HeroVisual() {
             </radialGradient>
           </defs>
           <rect width="400" height="460" fill="url(#jvGrad)" />
+          <image
+            href="https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F01b497e6c5b14ea095fe4b1e4cc1eb3e?format=webp&width=800"
+            x="0"
+            y="0"
+            width="400"
+            height="460"
+            preserveAspectRatio="xMidYMid slice"
+          />
           <rect width="400" height="460" fill="url(#jvHalo)" />
           {/* Decorative grid lines */}
           <line x1="0" y1="115" x2="400" y2="115" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
@@ -152,11 +160,6 @@ function HeroVisual() {
           <line x1="100" y1="0" x2="100" y2="460" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
           <line x1="200" y1="0" x2="200" y2="460" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
           <line x1="300" y1="0" x2="300" y2="460" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
-          {/* People silhouettes */}
-          <ellipse cx="140" cy="100" rx="22" ry="22" fill="rgba(251,247,238,0.15)" />
-          <path d="M105 200 Q140 140 175 200 L180 310 Q140 330 100 310 Z" fill="rgba(251,247,238,0.12)" />
-          <ellipse cx="260" cy="110" rx="18" ry="18" fill="rgba(251,247,238,0.1)" />
-          <path d="M230 205 Q260 155 290 205 L294 300 Q260 318 226 300 Z" fill="rgba(251,247,238,0.09)" />
         </svg>
 
         {/* Floating stat card */}
@@ -166,16 +169,10 @@ function HeroVisual() {
           <div className="je-visual-card-desc">le patient participe, on l'accompagne</div>
         </div>
 
-        {/* TODO: validate with Connect Link */}
-        <div className="je-visual-card je-visual-card--mid">
-          <div className="je-visual-dot" />
-          <span>Formation dès 5 professionnels équipés</span>
-        </div>
-
         <div className="je-visual-card je-visual-card--bot">
           <div className="je-visual-card-eyebrow">Structures équipées</div>
           <div style={{ display: "flex", gap: "8px", marginTop: "10px", flexWrap: "wrap" }}>
-            {["ADMR", "EHPAD", "SSIAD", "HAD"].map((t) => (
+            {["MAD", "EHPAD", "SSIAD", "HAD"].map((t) => (
               <span key={t} className="je-visual-pill">{t}</span>
             ))}
           </div>
