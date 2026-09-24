@@ -432,7 +432,7 @@ function ProductRange() {
 /* ============================================================
    ProductGo — COALA Go, le gilet pour les métiers de l'urgence
    ============================================================ */
-const GO_LOGO = "https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2Fce324a35cc08493baa2052394d73787d?format=webp&width=480";
+const GO_LOGO = "/brand/coala-go-logo-light.png";
 const GO_PHOTO = "https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F1823418be48b425d9d9a58c3de412db6?format=webp&width=900";
 
 const GO_BENEFITS = [
