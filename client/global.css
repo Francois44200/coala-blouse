@@ -1200,6 +1200,28 @@
 .je-benefit-desc { font-size: 15px; color: var(--ink-2); line-height: 1.55; margin: 0; }
 
 /* Technique */
+/* Aides financières */
+.je-fundings-grid {
+  margin-top: 48px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+}
+.je-funding-card {
+  display: flex; flex-direction: column;
+  padding: 32px; border-radius: var(--r-lg);
+  background: var(--surface); border: 1px solid var(--hair);
+}
+.je-funding-rate {
+  align-self: flex-start;
+  font-family: var(--font-sans); font-size: 34px; font-weight: 500;
+  letter-spacing: -0.02em; color: var(--accent); line-height: 1;
+}
+.je-funding-title { margin: 18px 0 0; font-size: 18px; font-weight: 500; color: var(--ink); letter-spacing: -0.01em; line-height: 1.3; }
+.je-funding-body { margin: 12px 0 0; font-size: 14.5px; line-height: 1.6; color: var(--ink-2); }
+.je-funding-note { margin-top: 28px; font-size: 13.5px; color: var(--muted); }
+.je-funding-note a { color: var(--ink-2); }
+@media (max-width: 860px) {
+  .je-fundings-grid { grid-template-columns: 1fr; }
+}
+
 .je-technique { background: var(--bg-elev); }
 .je-technique-grid {
   display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;

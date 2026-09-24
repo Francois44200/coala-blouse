@@ -288,6 +288,54 @@ function Benefits() {
   );
 }
 
+/* 3bis. Aides financières */
+const FUNDINGS = [
+  {
+    rate: "80 à 100 %",
+    title: "ARS, Conseil Départemental et complémentaires",
+    body: "La blouse COALA est éligible à des financements entre 80 % et 100 % par CNR, CLACT et CPOM de l'ARS, également via des dotations complémentaires de votre Conseil Départemental et via votre mutuelle ou votre assureur en santé prévoyance collective.",
+  },
+  {
+    rate: "85 %",
+    title: "FIPU CARSAT · prévention de la désinsertion professionnelle",
+    body: "COALA est éligible au titre de la prévention de la désinsertion professionnelle (PDP) à des prises en charge de 85 % par le FIPU CARSAT, via une préconisation de la médecine du travail (aménagement de poste / annexe 4).",
+  },
+];
+
+function Fundings() {
+  return (
+    <section className="c-section-pad je-fundings" id="aides">
+      <div className="c-container">
+        <div className="c-reveal" style={{ maxWidth: "680px" }}>
+          <p className="c-eyebrow"><span className="c-dot" />Aides financières</p>
+          <h2 className="c-h1" style={{ marginTop: 16 }}>
+            Financez l'équipement<br />de vos <em>équipes</em>.
+          </h2>
+          <p className="c-lede" style={{ marginTop: 20, maxWidth: "54ch" }}>
+            Une synthèse des aides financières mobilisables pour équiper vos professionnels avec COALA.
+          </p>
+        </div>
+
+        <div className="je-fundings-grid">
+          {FUNDINGS.map((f, i) => (
+            <article key={f.title} className="je-funding-card c-reveal" style={{ transitionDelay: `${i * 80}ms` }}>
+              <span className="je-funding-rate">{f.rate}</span>
+              <h3 className="je-funding-title">{f.title}</h3>
+              <p className="je-funding-body">{f.body}</p>
+            </article>
+          ))}
+        </div>
+
+        <p className="je-funding-note c-reveal">
+          Nous vous accompagnons dans le montage de votre dossier.{" "}
+          <Link to="/devis">Demandez un devis</Link> ou consultez notre page{" "}
+          <Link to="/facture-aides-subventions">aides &amp; subventions</Link>.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 /* 4. Technique d'utilisation */
 const TECHNIQUE_STEPS = [
   "Conserver le dos bien droit en guidant le patient à se pencher vers vous.",
@@ -594,6 +642,7 @@ export default function JEquipeUneEquipe() {
         <Hero />
         <Structures />
         <Benefits />
+        <Fundings />
         <Technique />
         <DeployProcess />
         <Partnerships />
