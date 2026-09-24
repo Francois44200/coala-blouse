@@ -172,7 +172,7 @@ function HeroVisual() {
         <div className="je-visual-card je-visual-card--bot">
           <div className="je-visual-card-eyebrow">Structures équipées</div>
           <div style={{ display: "flex", gap: "8px", marginTop: "10px", flexWrap: "wrap" }}>
-            {["MAD", "EHPAD", "SSIAD", "HAD"].map((t) => (
+            {["SAD", "EHPAD", "SSIAD", "HAD"].map((t) => (
               <span key={t} className="je-visual-pill">{t}</span>
             ))}
           </div>
