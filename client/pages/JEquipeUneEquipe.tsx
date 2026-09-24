@@ -186,7 +186,7 @@ function HeroVisual() {
 
 /* 2. Pour quelles structures? */
 const STRUCTURES = [
-  { icon: <HomeIcon />, label: "ADMR & associations d'aide à domicile" },
+  { icon: <HomeIcon />, label: "SAD & associations d'aide à domicile" },
   { icon: <UsersIcon />, label: "Services d'aide et de soin à domicile (SAAD, SSIAD)" },
   { icon: <BuildingIcon />, label: "EHPAD & résidences autonomie" },
   { icon: <HospitalIcon />, label: "Hôpitaux & cliniques" },
