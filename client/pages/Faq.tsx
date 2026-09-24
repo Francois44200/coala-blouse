@@ -89,7 +89,7 @@ const FAQ_DATA = [
     items: [
       {
         q: "Comment commander ?",
-        a: "Sur notre boutique en ligne shop.connectlink.fr (paiement CB, Apple Pay, virement). Ou directement avec notre équipe pour les commandes pros (hello@connectlink.fr).",
+        a: "Sur notre boutique en ligne shop.connectlink.fr (paiement CB, Apple Pay, virement). Ou directement avec notre équipe pour les commandes pros (contact@connectlink.fr).",
       },
       {
         q: "Quels sont les délais de livraison ?",
@@ -97,7 +97,7 @@ const FAQ_DATA = [
       },
       {
         q: "La livraison est-elle gratuite ?",
-        a: "Oui, dès la première unité, partout en France métropolitaine. Frais de port à l'étranger calculés au moment du checkout.",
+        a: "Oui, à partir de 200€ de commande, partout en France métropolitaine. Frais de port à l'étranger calculés au moment du checkout.",
       },
       {
         q: "Puis-je retourner ma blouse ?",
@@ -151,15 +151,15 @@ const FAQ_DATA = [
       },
       {
         q: "Avez-vous des conditions multi-sites ?",
-        a: "Oui. Tarifs dégressifs, livraisons groupées, référent dédié pour les groupes, ESMS, fédérations à partir de 50 blouses. Voir le pack « Flotte » sur notre page Pros.",
+        a: "Oui. Tarifs dégressifs, livraisons groupées, référent dédié pour les groupes, ESMS, fédérations à partir de 100 blouses.",
       },
       {
         q: "Peut-on personnaliser la blouse (logo, nom du service) ?",
-        a: "Oui, sérigraphie ou broderie possible à partir de 25 unités. Délai de production : +10 jours ouvrés. Sans surcoût pour les commandes ≥ 50 unités.",
+        a: "Oui, sérigraphie ou broderie possible à partir de 25 unités. Délai de production : +10 jours ouvrés.",
       },
       {
         q: "Comment se passe la facturation pros ?",
-        a: "Facture sur 30 jours (Net 30) après validation du devis. Virement, mandat administratif ou Chorus Pro pour les structures publiques.",
+        a: "Facture après validation du devis. Virement, mandat administratif ou Chorus Pro pour les structures publiques.",
       },
     ],
   },
