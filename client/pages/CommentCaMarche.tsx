@@ -291,15 +291,25 @@ export default function CommentCaMarche() {
         {/* ── Situations d'usage ── */}
         <section className="c-section-pad-lg" style={{ background: "var(--bg-elev)" }} id="situations">
           <div className="c-container">
-            <div className="c-reveal" style={{ maxWidth: 720 }}>
-              <p className="c-eyebrow"><span className="c-dot" />Situations d'usage</p>
-              <h2 className="c-h1" style={{ marginTop: 14 }}>
-                Quand COALA<br />vous <em>aide</em>.
-              </h2>
-              <p className="c-lede" style={{ marginTop: 20, maxWidth: "52ch" }}>
-                Identifiez les cas d'assistance physique où COALA diminue la charge dans vos bras et
-                votre dos, et où la participation du patient est facilitée.
-              </p>
+            <div className="ccm-intro-grid">
+              <div className="c-reveal">
+                <p className="c-eyebrow"><span className="c-dot" />Situations d'usage</p>
+                <h2 className="c-h1" style={{ marginTop: 14 }}>
+                  Quand COALA<br />vous <em>aide</em>.
+                </h2>
+                <p className="c-lede" style={{ marginTop: 20, maxWidth: "52ch" }}>
+                  Identifiez les cas d'assistance physique où COALA diminue la charge dans vos bras et
+                  votre dos, et où la participation du patient est facilitée.
+                </p>
+              </div>
+              <div className="ccm-intro-media c-reveal" style={{ transitionDelay: "120ms" }}>
+                <img
+                  src="https://cdn.shopify.com/s/files/1/0928/2342/1309/files/Transfert_-_mise_au_dehambulateur_sans_prise.png?v=1770111585&width=700"
+                  alt="Soignante accompagnant une personne âgée vers son déambulateur avec la blouse COALA"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
             </div>
             <div className="c-reveal" style={{ marginTop: 48, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 12 }}>
               {SITUATIONS.map((s) => (
