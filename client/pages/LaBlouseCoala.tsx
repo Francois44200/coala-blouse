@@ -115,15 +115,7 @@ const productJsonLd = {
 function ProductBuy() {
   const views = [
     {
-      label: "Blouse COALA portée par une soignante, zones de prise déployées",
-      src: `${SHOP_IMG}/EgerieCoalaHome.png?v=1767281893`,
-    },
-    {
-      label: "Blouse COALA portée poignées rentrées, aspect d'une blouse classique",
-      src: `${SHOP_IMG}/EgerieHomesanspoignee.png?v=1767281893`,
-    },
-    {
-      label: "Détail des quatre zones de prise renforcées de la blouse COALA",
+      label: "Blouse COALA vue de face, quatre zones de prise déployées",
       src: `${SHOP_IMG}/Coala4poignees.png?v=1769697464`,
     },
     {
@@ -137,6 +129,14 @@ function ProductBuy() {
     {
       label: "Structure exosquelette interne de la blouse COALA",
       src: `${SHOP_IMG}/COALAouverteharnais.png?v=1770111585`,
+    },
+    {
+      label: "Blouse COALA portée par une soignante, zones de prise déployées",
+      src: `${SHOP_IMG}/EgerieCoalaHome.png?v=1767281893`,
+    },
+    {
+      label: "Blouse COALA portée poignées rentrées, aspect d'une blouse classique",
+      src: `${SHOP_IMG}/EgerieHomesanspoignee.png?v=1767281893`,
     },
     {
       label: "Macro d'une zone de prise à l'épaule",
