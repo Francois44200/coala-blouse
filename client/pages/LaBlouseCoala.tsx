@@ -432,6 +432,9 @@ function ProductRange() {
 /* ============================================================
    ProductGo — COALA Go, le gilet pour les métiers de l'urgence
    ============================================================ */
+const GO_LOGO = "";
+const GO_PHOTO = "";
+
 const GO_BENEFITS = [
   { titre: "Réduit les efforts sur le dos", detail: "Le système COALA transfère les forces des épaules vers le bassin et le bas du dos." },
   { titre: "Limite les risques de TMS", detail: "Poignées de préhension externes pour une meilleure prise en main et moins de tension." },
@@ -462,25 +465,41 @@ function ProductGo() {
     <section className="c-section-pad-lg fp-go" id="coala-go">
       <div className="c-container">
         <div className="fp-go-card c-reveal">
-          <div className="fp-go-head">
-            <div>
-              <span className="fp-go-badge">Bientôt disponible</span>
-              <h2 className="c-h1 fp-go-title">COALA <em>Go</em></h2>
-              <p className="fp-go-sub">Le gilet qui protège votre santé pour mieux protéger les autres.</p>
+          <div className="fp-go-top">
+            <div className="fp-go-intro">
+              <div className="fp-go-head">
+                <div>
+                  <span className="fp-go-badge">Bientôt disponible</span>
+                  {GO_LOGO ? (
+                    <img className="fp-go-logo" src={GO_LOGO} alt="COALA Go" />
+                  ) : (
+                    <h2 className="c-h1 fp-go-title">COALA <em>Go</em></h2>
+                  )}
+                  <p className="fp-go-sub">Le gilet qui protège votre santé pour mieux protéger les autres.</p>
+                </div>
+                <div className="fp-go-price">
+                  <span className="fp-go-price-value">Tarif sur demande</span>
+                  <Link to="/devis" className="c-btn c-btn--accent">
+                    Demander le tarif <ArrowIcon className="c-arr" />
+                  </Link>
+                </div>
+              </div>
+
+              <p className="fp-go-lede">
+                Développé avec et pour les ambulanciers, COALA Go intègre le système COALA dans un gilet
+                haute visibilité : un harnais interne et des poignées de préhension externes qui réduisent
+                la charge sur le dos et limitent les risques de blessures.
+              </p>
             </div>
-            <div className="fp-go-price">
-              <span className="fp-go-price-value">Tarif sur demande</span>
-              <Link to="/devis" className="c-btn c-btn--accent">
-                Demander le tarif <ArrowIcon className="c-arr" />
-              </Link>
+
+            <div className="fp-go-media">
+              {GO_PHOTO ? (
+                <img src={GO_PHOTO} alt="Ambulancier portant le gilet COALA Go" loading="lazy" decoding="async" />
+              ) : (
+                <span className="fp-go-media-empty">Visuel COALA Go à venir</span>
+              )}
             </div>
           </div>
-
-          <p className="fp-go-lede">
-            Développé avec et pour les ambulanciers, COALA Go intègre le système COALA dans un gilet
-            haute visibilité : un harnais interne et des poignées de préhension externes qui réduisent
-            la charge sur le dos et limitent les risques de blessures.
-          </p>
 
           <div className="fp-go-grid">
             {GO_BENEFITS.map((b) => (
