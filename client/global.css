@@ -473,7 +473,11 @@
 }
 .fp-go-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .fp-go-media-empty { font-size: 13px; color: rgba(245,240,230,0.45); text-align: center; padding: 0 20px; }
-.fp-go-logo { display: block; margin-top: 16px; height: 52px; width: auto; }
+.fp-go-logo {
+  display: block; margin-top: 18px; height: 44px; width: auto;
+  padding: 12px 18px; border-radius: var(--r-md);
+  background: #FFFFFF; box-sizing: content-box;
+}
 .fp-go-head { display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: flex-start; }
 .fp-go-badge {
   display: inline-block; padding: 5px 12px; border-radius: var(--r-pill);
