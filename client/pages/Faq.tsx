@@ -43,11 +43,11 @@ const FAQ_DATA = [
     items: [
       {
         q: "De quoi est faite la blouse COALA ?",
-        a: "Polyester technique 215 g/m² avec doublure renforcée aux points de tension. Coutures triples sur les quatre zones de prise. Cordons d'ajustement en sangle technique recyclée.",
+        a: "Polyester technique 215 g/m² avec doublure renforcée aux points de tension. Coutures triples sur les quatre zones de prise. Cordons d'ajustement en sangle technique.",
       },
       {
         q: "Combien de temps dure une blouse ?",
-        a: "En usage domestique (1-2 transferts/jour) : 4-6 ans. En usage professionnel intensif (10-15 transferts/jour) : 18-24 mois. Le tissu supporte le lavage en machine à 40°C avec séchage délicat.",
+        a: "En usage domestique : 4-6 ans. En usage professionnel intensif : 18-24 mois. Le tissu supporte le lavage en machine à 40°C avec séchage délicat.",
       },
       {
         q: "COALA est-elle un dispositif médical ?",
