@@ -35,6 +35,49 @@ const AlertIcon = () => (
   </svg>
 );
 
+/* ── Pictogrammes de section ── */
+const pictoProps = {
+  width: 22, height: 22, viewBox: "0 0 24 24", fill: "none",
+  stroke: "currentColor", strokeWidth: 1.5,
+  strokeLinecap: "round" as const, strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+};
+
+const SpineIcon = () => (
+  <svg {...pictoProps}><path d="M12 3v18" /><path d="M9 5h6M8.5 9h7M8.5 13h7M9 17h6" /></svg>
+);
+const KneeIcon = () => (
+  <svg {...pictoProps}><path d="M8 3v6a4 4 0 0 0 4 4 4 4 0 0 1 4 4v4" /><circle cx="12" cy="13" r="1.4" /></svg>
+);
+const FeetIcon = () => (
+  <svg {...pictoProps}><path d="M6 21v-4a3 3 0 0 1 3-3V7a2 2 0 1 0-4 0v3" /><path d="M18 21v-4a3 3 0 0 0-3-3V7a2 2 0 1 1 4 0v3" /></svg>
+);
+const LungeIcon = () => (
+  <svg {...pictoProps}><circle cx="12" cy="4.5" r="2" /><path d="M12 7v5M12 12l-5 9M12 12l5 9M7 10h10" /></svg>
+);
+const WashIcon = () => (
+  <svg {...pictoProps}><rect x="4" y="3" width="16" height="18" rx="2" /><circle cx="12" cy="13" r="4" /><path d="M8 7h.01M11 7h.01" /></svg>
+);
+const BeltIcon = () => (
+  <svg {...pictoProps}><path d="M3 9h18v6H3z" /><path d="M9 9v6M15 9v6" /></svg>
+);
+const DryIcon = () => (
+  <svg {...pictoProps}><path d="M12 3s5 5.2 5 9a5 5 0 0 1-10 0c0-3.8 5-9 5-9z" /></svg>
+);
+const StarIcon = () => (
+  <svg {...pictoProps} width={18} height={18}><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" /></svg>
+);
+
+const SHOP_IMG = "https://cdn.shopify.com/s/files/1/0928/2342/1309/files";
+
+function SectionMedia({ src, alt, ratio = "3 / 4" }: { src: string; alt: string; ratio?: string }) {
+  return (
+    <div className="ccm-media" style={{ aspectRatio: ratio }}>
+      <img src={src} alt={alt} loading="lazy" decoding="async" />
+    </div>
+  );
+}
+
 /* ── S'équiper / se déséquiper ── */
 const STEPS_EQUIPER = [
   { n: "01", title: "Enfiler la blouse", body: "COALA s'enfile comme une blouse ordinaire : la ceinture lombaire est ouverte et scratchée sur la blouse, les sangles de bretelle sont relâchées." },
@@ -97,17 +140,17 @@ const SCRIPT_SEQUENCE = [
 
 /* ── Posture de l'aidant ── */
 const POSTURE = [
-  { titre: "Dos droit", detail: "Conservez le dos bien droit en guidant le patient à reculer ses pieds et à se pencher vers vous." },
-  { titre: "Hanches et genoux fléchis", detail: "Fléchissez légèrement les hanches et les genoux pour accompagner efficacement l'action du patient." },
-  { titre: "Pieds écartés", detail: "Écartez les pieds pour augmenter votre stabilité." },
-  { titre: "Fentes avant / arrière", detail: "Engagez un pied entre les pieds du patient et activez des mouvements de fentes pour accompagner le déplacement." },
+  { icon: <SpineIcon />, titre: "Dos droit", detail: "Conservez le dos bien droit en guidant le patient à reculer ses pieds et à se pencher vers vous." },
+  { icon: <KneeIcon />, titre: "Hanches et genoux fléchis", detail: "Fléchissez légèrement les hanches et les genoux pour accompagner efficacement l'action du patient." },
+  { icon: <FeetIcon />, titre: "Pieds écartés", detail: "Écartez les pieds pour augmenter votre stabilité." },
+  { icon: <LungeIcon />, titre: "Fentes avant / arrière", detail: "Engagez un pied entre les pieds du patient et activez des mouvements de fentes pour accompagner le déplacement." },
 ];
 
 /* ── Entretien ── */
 const ENTRETIEN = [
-  "Lavage coton à 40 °C.",
-  "Scratchez la ceinture fermée, passant dans les poignées, avant la mise en machine.",
-  "Sélectionnez un cycle de séchage délicat ou basse température.",
+  { icon: <WashIcon />, text: "Lavage coton à 40 °C." },
+  { icon: <BeltIcon />, text: "Scratchez la ceinture fermée, passant dans les poignées, avant la mise en machine." },
+  { icon: <DryIcon />, text: "Sélectionnez un cycle de séchage délicat ou basse température." },
 ];
 
 /* ── Déploiement ── */
@@ -267,15 +310,33 @@ export default function CommentCaMarche() {
               </p>
             </div>
 
-            <div style={{ marginTop: 56 }}>
-              <p style={{ fontSize: 12, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 16, fontWeight: 500 }}>Phase 1 — S'équiper</p>
-              <StepList steps={STEPS_EQUIPER} accent="var(--accent)" />
+            <div className="ccm-steps-grid" style={{ marginTop: 56 }}>
+              <div>
+                <p style={{ fontSize: 12, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 16, fontWeight: 500 }}>Phase 1 — S'équiper</p>
+                <StepList steps={STEPS_EQUIPER} accent="var(--accent)" />
+              </div>
+              <div className="ccm-steps-media c-reveal">
+                <SectionMedia
+                  src={`${SHOP_IMG}/COALAouverteharnais.png?v=1770111585&width=700`}
+                  alt="Blouse COALA ouverte, ceinture lombaire et tenseurs de bretelle visibles"
+                />
+                <p className="ccm-media-caption">Ceinture lombaire et tenseurs de bretelle, contention active.</p>
+              </div>
             </div>
 
-            <div style={{ marginTop: 48 }}>
-              <p style={{ fontSize: 12, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 16, fontWeight: 500 }}>Phase 2 — Se déséquiper</p>
-              <StepList steps={STEPS_DESEQUIPER} accent="var(--navy)" />
-              <div style={{ borderBottom: "1px solid var(--hair)" }} />
+            <div className="ccm-steps-grid" style={{ marginTop: 48 }}>
+              <div>
+                <p style={{ fontSize: 12, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 16, fontWeight: 500 }}>Phase 2 — Se déséquiper</p>
+                <StepList steps={STEPS_DESEQUIPER} accent="var(--navy)" />
+                <div style={{ borderBottom: "1px solid var(--hair)" }} />
+              </div>
+              <div className="ccm-steps-media c-reveal">
+                <SectionMedia
+                  src={`${SHOP_IMG}/Coalasanspoignee.png?v=1769697464&width=700`}
+                  alt="Blouse COALA poignées rentrées, redevenue une blouse ordinaire"
+                />
+                <p className="ccm-media-caption">Contention relâchée : COALA redevient une blouse ordinaire.</p>
+              </div>
             </div>
 
             <div className="c-reveal" style={{ marginTop: 32, padding: "20px 24px", background: "var(--bg-elev)", border: "1px solid var(--hair)", borderRadius: "var(--r-lg)", display: "flex", gap: 14, alignItems: "flex-start" }}>
@@ -345,14 +406,23 @@ export default function CommentCaMarche() {
         {/* ── Repères de prise ── */}
         <section className="c-section-pad-lg" id="reperes">
           <div className="c-container">
-            <div className="c-reveal" style={{ maxWidth: 720 }}>
-              <p className="c-eyebrow"><span className="c-dot" />Repères d'utilisation</p>
-              <h2 className="c-h1" style={{ marginTop: 14 }}>
-                Quelles poignées<br /><em>proposer</em>.
-              </h2>
-              <p className="c-lede" style={{ marginTop: 20, maxWidth: "52ch" }}>
-                Le choix des prises détermine la charge qui reste sur vos épaules et votre dos.
-              </p>
+            <div className="ccm-intro-grid">
+              <div className="c-reveal">
+                <p className="c-eyebrow"><span className="c-dot" />Repères d'utilisation</p>
+                <h2 className="c-h1" style={{ marginTop: 14 }}>
+                  Quelles poignées<br /><em>proposer</em>.
+                </h2>
+                <p className="c-lede" style={{ marginTop: 20, maxWidth: "52ch" }}>
+                  Le choix des prises détermine la charge qui reste sur vos épaules et votre dos.
+                </p>
+              </div>
+              <div className="c-reveal" style={{ transitionDelay: "120ms" }}>
+                <SectionMedia
+                  src={`${SHOP_IMG}/ChatGPT_Image_26_dec._2025_19_00_17.png?v=1770111585&width=700`}
+                  alt="Gros plan sur une zone de prise à l'épaule de la blouse COALA"
+                />
+                <p className="ccm-media-caption">Zone de prise haute, à l'épaule.</p>
+              </div>
             </div>
             <div className="c-reveal" style={{ marginTop: 48, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 16 }}>
               {REPERES.map((r) => (
@@ -373,15 +443,25 @@ export default function CommentCaMarche() {
         {/* ── Guidance verbale ── */}
         <section className="c-section-pad-lg" style={{ background: "var(--bg-elev)" }} id="script-verbal">
           <div className="c-container">
-            <div style={{ maxWidth: 720 }}>
-              <p className="c-eyebrow c-reveal"><span className="c-dot" />Guidance verbale</p>
-              <h2 className="c-h1 c-reveal" style={{ marginTop: 14 }}>
-                Les mots qui<br /><em>mobilisent</em> le patient.
-              </h2>
-              <p className="c-lede c-reveal" style={{ marginTop: 20, maxWidth: "52ch" }}>
-                Guidez le patient le plus clairement possible pour coordonner votre action. N'hésitez pas à
-                répéter et à formuler différemment : chaque binôme trouve ses propres repères.
-              </p>
+            <div className="ccm-intro-grid">
+              <div>
+                <p className="c-eyebrow c-reveal"><span className="c-dot" />Guidance verbale</p>
+                <h2 className="c-h1 c-reveal" style={{ marginTop: 14 }}>
+                  Les mots qui<br /><em>mobilisent</em> le patient.
+                </h2>
+                <p className="c-lede c-reveal" style={{ marginTop: 20, maxWidth: "52ch" }}>
+                  Guidez le patient le plus clairement possible pour coordonner votre action. N'hésitez pas à
+                  répéter et à formuler différemment : chaque binôme trouve ses propres repères.
+                </p>
+              </div>
+              <div className="c-reveal" style={{ transitionDelay: "120ms" }}>
+                <SectionMedia
+                  src={`${SHOP_IMG}/ChatGPT_Image_5_dec._2025_10_53_22_c6c4330d-01e7-4274-9293-d4bb24e11d1b.png?v=1770111585&width=800`}
+                  alt="Soignante guidant un patient vers les zones de prise de la blouse COALA"
+                  ratio="4 / 3"
+                />
+                <p className="ccm-media-caption">Le contact visuel est conservé pendant toute la manœuvre.</p>
+              </div>
             </div>
 
             <div className="c-reveal" style={{ marginTop: 40, maxWidth: 720 }}>
@@ -423,7 +503,8 @@ export default function CommentCaMarche() {
             <div className="c-reveal" style={{ marginTop: 48, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 24 }}>
               {POSTURE.map((item) => (
                 <div key={item.titre} style={{ padding: "28px", background: "var(--bg-elev)", border: "1px solid var(--hair)", borderRadius: "var(--r-lg)" }}>
-                  <strong style={{ display: "block", fontSize: 17, fontWeight: 600, color: "var(--ink)", marginBottom: 10 }}>{item.titre}</strong>
+                  <span className="ccm-picto">{item.icon}</span>
+                  <strong style={{ display: "block", fontSize: 17, fontWeight: 600, color: "var(--ink)", margin: "16px 0 10px" }}>{item.titre}</strong>
                   <p style={{ margin: 0, fontSize: 15, color: "var(--ink-2)", lineHeight: 1.55 }}>{item.detail}</p>
                 </div>
               ))}
@@ -434,20 +515,29 @@ export default function CommentCaMarche() {
         {/* ── Entretien ── */}
         <section className="c-section-pad-lg" style={{ background: "var(--bg-elev)" }} id="entretien">
           <div className="c-container">
-            <div className="c-reveal" style={{ maxWidth: 720 }}>
-              <p className="c-eyebrow"><span className="c-dot" />Entretien</p>
-              <h2 className="c-h1" style={{ marginTop: 14 }}>
-                Précautions de <em>lavage</em>.
-              </h2>
+            <div className="ccm-intro-grid">
+              <div className="c-reveal">
+                <p className="c-eyebrow"><span className="c-dot" />Entretien</p>
+                <h2 className="c-h1" style={{ marginTop: 14 }}>
+                  Précautions de <em>lavage</em>.
+                </h2>
+                <ul style={{ marginTop: 40, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 12 }}>
+                  {ENTRETIEN.map((e) => (
+                    <li key={e.text} style={{ display: "flex", gap: 16, alignItems: "center", padding: "18px 22px", background: "var(--bg)", border: "1px solid var(--hair)", borderRadius: "var(--r-lg)" }}>
+                      <span className="ccm-picto ccm-picto--sm">{e.icon}</span>
+                      <span style={{ fontSize: 15, color: "var(--ink)", lineHeight: 1.5 }}>{e.text}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="c-reveal" style={{ transitionDelay: "120ms" }}>
+                <SectionMedia
+                  src={`${SHOP_IMG}/Packshotplie.png?v=1770111585&width=700`}
+                  alt="Blouse COALA pliée, prête pour le lavage"
+                />
+                <p className="ccm-media-caption">Ceinture scratchée et poignées rentrées avant la mise en machine.</p>
+              </div>
             </div>
-            <ul className="c-reveal" style={{ marginTop: 40, padding: 0, margin: "40px 0 0", listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px,1fr))", gap: 12 }}>
-              {ENTRETIEN.map((e) => (
-                <li key={e} style={{ display: "flex", gap: 14, alignItems: "flex-start", padding: "18px 22px", background: "var(--bg)", border: "1px solid var(--hair)", borderRadius: "var(--r-lg)" }}>
-                  <span style={{ color: "#2F7A52", flexShrink: 0, marginTop: 1 }}><CheckIcon /></span>
-                  <span style={{ fontSize: 15, color: "var(--ink)", lineHeight: 1.5 }}>{e}</span>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
@@ -463,6 +553,9 @@ export default function CommentCaMarche() {
             <ol className="c-reveal" style={{ marginTop: 48, padding: 0, listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
               {FACTEURS.map((f, i) => (
                 <li key={f} style={{ padding: "28px 24px", background: "var(--bg-elev)", border: "1px solid var(--hair)", borderRadius: "var(--r-lg)" }}>
+                  <span aria-hidden="true" style={{ display: "flex", gap: 2, color: "var(--accent)", marginBottom: 14 }}>
+                    {Array.from({ length: i + 1 }, (_, k) => <StarIcon key={k} />)}
+                  </span>
                   <span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 30, color: "var(--accent)", lineHeight: 1 }}>{`0${i + 1}`}</span>
                   <p style={{ margin: "14px 0 0", fontSize: 16, color: "var(--ink)", lineHeight: 1.45 }}>{f}</p>
                 </li>
