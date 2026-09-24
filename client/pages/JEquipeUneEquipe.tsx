@@ -200,12 +200,22 @@ function Structures() {
   return (
     <section className="c-section-pad je-structures">
       <div className="c-container">
-        <div className="c-reveal" style={{ maxWidth: "680px", marginBottom: "48px" }}>
-          <p className="c-eyebrow"><span className="c-dot" />Pour quelles structures ?</p>
-          <h2 className="c-h1" style={{ marginTop: 16 }}>
-            COALA s'adresse aux équipes qui accompagnent<br />
-            des personnes dépendantes <em>au quotidien</em>.
-          </h2>
+        <div className="je-struct-intro">
+          <div className="c-reveal">
+            <p className="c-eyebrow"><span className="c-dot" />Pour quelles structures ?</p>
+            <h2 className="c-h1" style={{ marginTop: 16 }}>
+              COALA s'adresse aux équipes qui accompagnent<br />
+              des personnes dépendantes <em>au quotidien</em>.
+            </h2>
+          </div>
+          <div className="je-struct-media c-reveal" style={{ transitionDelay: "120ms" }}>
+            <img
+              src="https://cdn.shopify.com/s/files/1/0928/2342/1309/files/EgerieCOALAPro.png?v=1769699275&width=700"
+              alt="Professionnelle de santé portant la blouse COALA Pro"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
         </div>
         <div className="je-struct-grid">
           {STRUCTURES.map((s, i) => (

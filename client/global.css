@@ -1161,6 +1161,15 @@
 
 /* Structures */
 .je-structures { background: var(--bg-elev); }
+.je-struct-intro {
+  display: grid; grid-template-columns: 1fr 0.42fr; gap: 56px;
+  align-items: center; margin-bottom: 48px;
+}
+.je-struct-media {
+  aspect-ratio: 3 / 4; overflow: hidden; border-radius: 18px;
+  box-shadow: 0 24px 56px -28px rgba(15,39,71,0.32);
+}
+.je-struct-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 .je-struct-grid {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
 }
@@ -1334,6 +1343,8 @@
   .je-deploy-connector { display: none; }
   .je-deploy-step { padding: 0; }
   .je-struct-grid { grid-template-columns: repeat(2, 1fr); }
+  .je-struct-intro { grid-template-columns: 1fr; gap: 40px; }
+  .je-struct-media { max-width: 380px; }
 }
 @media (max-width: 980px) {
   .je-benefits-grid { grid-template-columns: 1fr 1fr; }
