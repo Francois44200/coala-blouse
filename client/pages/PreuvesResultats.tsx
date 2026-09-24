@@ -134,13 +134,13 @@ const TESTIMONIALS = [
 
 const CASE_STUDIES = [
   {
-    tag: "Établissement · ADMR",
-    title: "12 auxiliaires formées, 50% de TMS en moins en 6 mois",
-    body: "Une association d'aide à domicile du Rhône a déployé COALA sur l'ensemble de sa flotte après un essai terrain de 6 semaines avec 4 professionnelles volontaires. Résultat : 0 arrêt lombaire sur la période post-déploiement, contre 3 sur la même période l'année précédente.",
+    tag: "Établissement · SOIN à DOMICILE",
+    title: "10 aides soignantes formées, aucun arrêt en 18 mois",
+    body: "Un groupe hospitalier du Nord a déployé COALA sur l'ensemble de son SSIAD et de son HAD après un essai terrain de 6 semaines avec 4 professionnelles volontaires. Résultat : 0 arrêt lombaire sur la période post-déploiement, contre 3 sur la même période l'année précédente.",
     metrics: [
-      { v: "−50%", l: "Arrêts lombaires" },
-      { v: "6 sem.", l: "Durée du pilote" },
-      { v: "12", l: "Auxiliaires formées" },
+      { v: "0", l: "Arrêts TMS et lombaires" },
+      { v: "18 mois", l: "de recul sur la cohorte" },
+      { v: "10", l: "Soignants équipés et formés" },
     ],
   },
   {
