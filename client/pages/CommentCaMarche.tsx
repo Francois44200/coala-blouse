@@ -16,6 +16,8 @@ function useReveal() {
   }, []);
 }
 
+const VIDEO_ID = "l8cmaHFffg0";
+
 const ArrowIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M5 12h14M13 6l6 6-6 6" />
@@ -33,17 +35,115 @@ const AlertIcon = () => (
   </svg>
 );
 
-/* ── JSON-LD VideoObject ── */
+/* ── S'équiper / se déséquiper ── */
+const STEPS_EQUIPER = [
+  { n: "01", title: "Enfiler la blouse", body: "COALA s'enfile comme une blouse ordinaire : la ceinture lombaire est ouverte et scratchée sur la blouse, les sangles de bretelle sont relâchées." },
+  { n: "02", title: "Ouvrir les deux boutons du bas", body: "Les deux boutons les plus bas donnent accès à la ceinture lombaire et aux tenseurs de bretelle." },
+  { n: "03", title: "Serrer la ceinture lombaire", body: "Serrez puis scratchez la ceinture au niveau de tension souhaité." },
+  { n: "04", title: "Tendre les bretelles", body: "Tirez sur la sangle basse des tenseurs de bretelle pour obtenir la tension voulue, en position fermée." },
+  { n: "05", title: "Refermer la blouse", body: "Refermez les deux derniers boutons. La contention est active : vous êtes prêt·e pour l'action." },
+];
+
+const STEPS_DESEQUIPER = [
+  { n: "01", title: "Ouvrir les deux boutons du bas", body: "L'action d'assistance physique est terminée : vous pouvez désactiver la contention." },
+  { n: "02", title: "Libérer la tension des épaules", body: "Relevez les tenseurs sous les aisselles pour relâcher les bretelles." },
+  { n: "03", title: "Déscratcher la ceinture lombaire", body: "Ouvrez la ceinture pour supprimer complètement la tension." },
+  { n: "04", title: "Ranger la ceinture", body: "Rescratchez les deux extrémités de la ceinture à l'intérieur des deux pans de la blouse." },
+  { n: "05", title: "Refermer les deux boutons du bas", body: "COALA redevient une blouse ordinaire, imperceptible pour l'utilisateur comme pour le regard des autres." },
+];
+
+/* ── Situations d'usage ── */
+const SITUATIONS = [
+  "Transfert assis-debout",
+  "Transfert fauteuil → toilettes",
+  "Rehausse au lit et levé",
+  "Aide à la marche",
+  "Rehausse au fauteuil",
+  "Retournement au lit",
+];
+
+const PROFILS = [
+  "Capacité à comprendre un guidage de coopération",
+  "Qualité de l'appui",
+  "Poids",
+  "Mobilité",
+  "Équilibre",
+  "Tonus des membres supérieurs",
+];
+
+/* ── Repères de prise ── */
+const REPERES = [
+  { ok: true, titre: "Prise croisée", detail: "Proposez une poignée basse et la poignée haute du côté opposé. La main haute peut être placée en direction du déplacement, pour aider à guider le regard du patient." },
+  { ok: true, titre: "Deux poignées basses", detail: "Proposer les deux poignées basses limite encore la charge sur les épaules et le dos." },
+  { ok: false, titre: "Jamais les deux poignées hautes", detail: "Ne proposez pas les deux poignées hautes simultanément : cela crée des contraintes sur les épaules et le dos." },
+  { ok: false, titre: "Ne pas laisser les poignées sorties", detail: "Entre deux utilisations, rangez les poignées : risque d'accrochage et de saisie non souhaitée." },
+  { ok: false, titre: "Désactiver la contention hors usage", detail: "Relâchez ceinture et bretelles pendant les phases sans assistance physique : aide au repas, pause…" },
+];
+
+/* ── Guidance verbale ── */
+const SCRIPT_EVALUATION = [
+  "« Pouvez-vous attraper cette poignée ? »",
+  "« Vous sentez-vous fort·e ? »",
+];
+
+const SCRIPT_SEQUENCE = [
+  "« Attrapez ces poignées »",
+  "« Fermez bien vos mains »",
+  "« Serrez bien fort, vous vous sentez fort·e ? »",
+  "« Reculez vos pieds au maximum »",
+  "« Penchez-vous en avant »",
+  "« Tirez les poignées vers vous et poussez sur les jambes »",
+];
+
+/* ── Posture de l'aidant ── */
+const POSTURE = [
+  { titre: "Dos droit", detail: "Conservez le dos bien droit en guidant le patient à reculer ses pieds et à se pencher vers vous." },
+  { titre: "Hanches et genoux fléchis", detail: "Fléchissez légèrement les hanches et les genoux pour accompagner efficacement l'action du patient." },
+  { titre: "Pieds écartés", detail: "Écartez les pieds pour augmenter votre stabilité." },
+  { titre: "Fentes avant / arrière", detail: "Engagez un pied entre les pieds du patient et activez des mouvements de fentes pour accompagner le déplacement." },
+];
+
+/* ── Entretien ── */
+const ENTRETIEN = [
+  "Lavage coton à 40 °C.",
+  "Scratchez la ceinture fermée, passant dans les poignées, avant la mise en machine.",
+  "Sélectionnez un cycle de séchage délicat ou basse température.",
+];
+
+/* ── Déploiement ── */
+const FACTEURS = [
+  "Proposer COALA à des soignants volontaires",
+  "Adopter le bon guidage gestuel",
+  "Guider les patients vers les poignées basses",
+  "Libérer la contention et ranger les poignées",
+  "Désapprendre à ne plus porter",
+];
+
+const VERBATIMS = {
+  soignant: [
+    "« Moins de fatigue en fin de journée »",
+    "« Plus de sécurité, je garde les mains libres »",
+    "« Facile à utiliser »",
+    "« On prend vite l'habitude »",
+  ],
+  patient: [
+    "« On est face à face, les yeux dans les yeux »",
+    "« Plus de participation active »",
+    "« Meilleure accroche »",
+    "« Sentiment de sécurité »",
+  ],
+};
+
+/* ── JSON-LD ── */
 const videoJsonLd = {
   "@context": "https://schema.org",
   "@type": "VideoObject",
-  name: "COALA — Transfert Assis-Debout : tutoriel complet",
-  description: "Démonstration complète du transfert assis-debout avec la blouse COALA. Mode d'emploi en situation réelle par l'équipe Connect Link.",
-  thumbnailUrl: "https://blousecoala.fr/favicon.png",
+  name: "COALA — démonstration d'un transfert assisté",
+  description: "Démonstration de la blouse COALA en situation réelle : activation de la contention, guidage du patient et accompagnement du transfert.",
+  thumbnailUrl: `https://img.youtube.com/vi/${VIDEO_ID}/maxresdefault.jpg`,
   uploadDate: "2024-01-01",
-  /* À VALIDER: remplacer VIDEO_ID par l'identifiant réel de la vidéo YouTube */
-  contentUrl: "https://www.youtube.com/watch?v=VIDEO_ID",
-  embedUrl: "https://www.youtube.com/embed/VIDEO_ID",
+  contentUrl: `https://www.youtube.com/watch?v=${VIDEO_ID}`,
+  embedUrl: `https://www.youtube.com/embed/${VIDEO_ID}`,
   publisher: {
     "@type": "Organization",
     name: "Connect Link",
@@ -51,29 +151,34 @@ const videoJsonLd = {
   },
 };
 
-const STEPS_ENFILER = [
-  { n: "01", title: "Préparer la blouse", body: "Dépliez COALA, ouverture vers le bas. Vérifiez que les quatre zones de prise (orange) sont bien visibles et accessibles." },
-  { n: "02", title: "Positionner", body: "La personne est assise, dos droit si possible. Glissez la blouse par le haut, comme un haut de sport — ou par le bas si la mobilité des bras est limitée." },
-  { n: "03", title: "Ajuster", body: "Remontez la blouse jusqu'aux épaules. Les poignées supérieures doivent reposer sur les trapèzes. Fermez dans le dos si présence d'ouverture dorsale." },
-  { n: "04", title: "Guider verbalement", body: "Demandez à la personne : « Attrapez ces poignées, ici. Serrez bien fort. » Vérifiez visuellement que les mains sont bien positionnées." },
-];
+const howToJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "Activer la contention de la blouse COALA",
+  description: "Les cinq gestes pour s'équiper avec la blouse COALA avant une action d'assistance physique.",
+  step: STEPS_EQUIPER.map((s, i) => ({
+    "@type": "HowToStep",
+    position: i + 1,
+    name: s.title,
+    text: s.body,
+  })),
+};
 
-const STEPS_TRANSFERT = [
-  { n: "05", title: "Se positionner (aidant)", body: "Face à la personne, pieds écartés à la largeur des épaules, genoux fléchis, dos droit. Saisissez les zones de prise latérales (flancs et hanches)." },
-  { n: "06", title: "Annoncer le mouvement", body: "« Quand je dis 3, vous poussez avec vos pieds et je vous aide à monter. 1… 2… 3 ! » Le décompte permet à la personne de participer activement." },
-  { n: "07", title: "Accompagner sans tirer", body: "Guidez le mouvement vers le haut-avant en accompagnant avec vos bras — ne tirez pas. La personne pousse, vous soutenez. Redressez-vous en même temps qu'elle." },
-];
-
-const SITUATIONS = [
-  { label: "Transfert lit → fauteuil", ok: true },
-  { label: "Transfert assis → debout (canapé, WC, chaise)", ok: true },
-  { label: "Déambulation assistée (courte distance)", ok: true },
-  { label: "Sortie de bain / douche assise", ok: true },
-  { label: "Repositionnement au lit (avec participation partielle)", ok: true },
-  { label: "Transfert sur personne totalement dépendante (0 participation)", ok: false },
-  { label: "Post-opératoire récent avec restriction médicale", ok: false },
-  { label: "Escarres ou lésions cutanées sur les zones de prise", ok: false },
-];
+function StepList({ steps, accent }: { steps: typeof STEPS_EQUIPER; accent: string }) {
+  return (
+    <ol style={{ listStyle: "none", padding: 0, margin: 0 }}>
+      {steps.map((s, i) => (
+        <li key={s.n} className="c-reveal" style={{ display: "grid", gridTemplateColumns: "64px 1fr", gap: "24px 32px", padding: "28px 0", borderTop: "1px solid var(--hair)", alignItems: "start", transitionDelay: `${i * 60}ms` }}>
+          <div style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "clamp(32px,3.5vw,46px)", lineHeight: 1, color: accent, letterSpacing: "-0.02em" }}>{s.n}</div>
+          <div>
+            <h3 style={{ fontSize: 20, fontWeight: 500, color: "var(--ink)", margin: 0, letterSpacing: "-0.01em" }}>{s.title}</h3>
+            <p style={{ marginTop: 10, fontSize: 16, color: "var(--ink-2)", lineHeight: 1.55, maxWidth: "60ch" }}>{s.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 export default function CommentCaMarche() {
   useReveal();
@@ -81,16 +186,17 @@ export default function CommentCaMarche() {
   return (
     <div className="coala-page">
       <Helmet>
-        <title>Comment utiliser la blouse COALA — Guide en 7 étapes</title>
-        <meta name="description" content="Mode d'emploi complet de la blouse COALA : 7 étapes pour enfiler et transférer, script verbal de guidage patient, posture soignant et situations d'usage." />
+        <title>Comment utiliser la blouse COALA — Guide d'utilisation</title>
+        <meta name="description" content="Guide d'utilisation COALA : activer et désactiver la contention, situations d'usage, repères de prise, guidance verbale du patient, posture de l'aidant et entretien." />
         <meta property="og:type" content="article" />
-        <meta property="og:title" content="Comment utiliser la blouse COALA — Guide en 7 étapes" />
-        <meta property="og:description" content="Mode d'emploi COALA : 7 étapes, script verbal patient, posture soignant, situations d'usage." />
+        <meta property="og:title" content="Comment utiliser la blouse COALA — Guide d'utilisation" />
+        <meta property="og:description" content="S'équiper, guider le patient, accompagner le transfert, se déséquiper : le protocole COALA issu du support de formation Connect Link." />
         <meta property="og:url" content="https://blousecoala.fr/comment-ca-marche" />
         <meta property="og:site_name" content="COALA" />
         <meta name="twitter:card" content="summary_large_image" />
         <link rel="canonical" href="https://blousecoala.fr/comment-ca-marche" />
         <script type="application/ld+json">{JSON.stringify(videoJsonLd)}</script>
+        <script type="application/ld+json">{JSON.stringify(howToJsonLd)}</script>
       </Helmet>
 
       <NavBar />
@@ -107,11 +213,12 @@ export default function CommentCaMarche() {
             </nav>
             <p className="c-eyebrow"><span className="c-dot" />Guide d'utilisation</p>
             <h1 className="c-h-display" style={{ marginTop: 16, maxWidth: "20ch" }}>
-              Comment utiliser<br /><em>COALA</em> en 7 étapes.
+              S'équiper, accompagner,<br />se <em>déséquiper</em>.
             </h1>
-            <p className="c-lede" style={{ marginTop: 24, maxWidth: "54ch" }}>
-              Enfiler la blouse, positionner les prises, guider verbalement, accompagner le mouvement.
-              Un protocole simple, appris en quelques minutes, applicable dès la première utilisation.
+            <p className="c-lede" style={{ marginTop: 24, maxWidth: "56ch" }}>
+              COALA s'active en quelques secondes, se désactive tout aussi vite. Entre les deux, le patient
+              participe : on ne le porte plus, on l'accompagne. Ce guide reprend le support de formation
+              utilisé lors des déploiements.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 36 }}>
               <a href="https://shop.connectlink.fr" target="_blank" rel="noopener noreferrer" className="c-btn c-btn--primary">
@@ -130,120 +237,53 @@ export default function CommentCaMarche() {
             <div className="c-reveal" style={{ maxWidth: 760 }}>
               <p className="c-eyebrow" style={{ color: "rgba(245,240,230,0.7)" }}><span className="c-dot" />Démonstration vidéo</p>
               <h2 className="c-h1" style={{ color: "#F5F0E6", marginTop: 14 }}>
-                Transfert <em>Assis-Debout</em><br />en situation réelle.
+                Le geste COALA<br />en <em>situation réelle</em>.
               </h2>
             </div>
-            {/* À VALIDER: remplacer VIDEO_ID par l'ID YouTube réel de la vidéo "Transfert Assis-Debout" */}
-            <div className="c-reveal" style={{ marginTop: 40, borderRadius: 18, overflow: "hidden", maxWidth: 840, aspectRatio: "16/9", background: "#0A1B2F", display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <p style={{ color: "rgba(245,240,230,0.5)", fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 18, textAlign: "center", padding: "0 24px" }}>
-                La vidéo YouTube "Transfert Assis-Debout"<br />sera intégrée ici.<br />
-                <a href="https://www.youtube.com/@ConnectLink-COALA" target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)", fontSize: 14, fontFamily: "var(--font-sans)", fontStyle: "normal", textDecoration: "underline", marginTop: 8, display: "inline-block" }}>
-                  Voir la chaîne YouTube →
-                </a>
-              </p>
+            <div className="c-reveal" style={{ marginTop: 40, borderRadius: 18, overflow: "hidden", maxWidth: 840, aspectRatio: "16/9", background: "#0A1B2F" }}>
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}`}
+                title="Démonstration de la blouse COALA"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                style={{ display: "block", width: "100%", height: "100%", border: 0 }}
+              />
             </div>
           </div>
         </section>
 
-        {/* ── 7 étapes ── */}
+        {/* ── S'équiper / se déséquiper ── */}
         <section className="c-section-pad-lg" id="etapes">
           <div className="c-container">
             <div className="c-reveal" style={{ maxWidth: 720 }}>
               <p className="c-eyebrow"><span className="c-dot" />Mode d'emploi</p>
               <h2 className="c-h1" style={{ marginTop: 14 }}>
-                7 étapes pour un transfert<br /><em>sécurisé</em>.
+                Activer, puis désactiver<br />la <em>contention</em>.
               </h2>
               <p className="c-lede" style={{ marginTop: 20, maxWidth: "52ch" }}>
-                Les 4 premières étapes concernent l'habillage. Les 3 suivantes, le transfert lui-même.
+                Cinq gestes pour s'équiper avant une action d'assistance physique. Cinq gestes pour revenir
+                à une blouse ordinaire une fois le transfert terminé.
               </p>
             </div>
 
             <div style={{ marginTop: 56 }}>
-              <p style={{ fontSize: 12, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 16, fontWeight: 500 }}>Phase 1 — Enfiler la blouse</p>
-              <ol style={{ listStyle: "none", padding: 0, margin: 0 }}>
-                {STEPS_ENFILER.map((s, i) => (
-                  <li key={s.n} className="c-reveal" style={{ display: "grid", gridTemplateColumns: "64px 1fr", gap: "24px 32px", padding: "32px 0", borderTop: "1px solid var(--hair)", alignItems: "start", transitionDelay: `${i * 60}ms` }}>
-                    <div style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "clamp(36px,4vw,52px)", lineHeight: 1, color: "var(--accent)", letterSpacing: "-0.02em" }}>{s.n}</div>
-                    <div>
-                      <h3 style={{ fontSize: 20, fontWeight: 500, color: "var(--ink)", margin: 0, letterSpacing: "-0.01em" }}>{s.title}</h3>
-                      <p style={{ marginTop: 10, fontSize: 16, color: "var(--ink-2)", lineHeight: 1.55, maxWidth: "60ch" }}>{s.body}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <div style={{ marginTop: 32 }}>
-                <p style={{ fontSize: 12, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 16, fontWeight: 500 }}>Phase 2 — Réaliser le transfert</p>
-                <ol style={{ listStyle: "none", padding: 0, margin: 0 }}>
-                  {STEPS_TRANSFERT.map((s, i) => (
-                    <li key={s.n} className="c-reveal" style={{ display: "grid", gridTemplateColumns: "64px 1fr", gap: "24px 32px", padding: "32px 0", borderTop: "1px solid var(--hair)", alignItems: "start", transitionDelay: `${i * 60}ms` }}>
-                      <div style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "clamp(36px,4vw,52px)", lineHeight: 1, color: "var(--navy)", letterSpacing: "-0.02em" }}>{s.n}</div>
-                      <div>
-                        <h3 style={{ fontSize: 20, fontWeight: 500, color: "var(--ink)", margin: 0, letterSpacing: "-0.01em" }}>{s.title}</h3>
-                        <p style={{ marginTop: 10, fontSize: 16, color: "var(--ink-2)", lineHeight: 1.55, maxWidth: "60ch" }}>{s.body}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-                <div style={{ borderBottom: "1px solid var(--hair)" }} />
-              </div>
+              <p style={{ fontSize: 12, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 16, fontWeight: 500 }}>Phase 1 — S'équiper</p>
+              <StepList steps={STEPS_EQUIPER} accent="var(--accent)" />
             </div>
-          </div>
-        </section>
 
-        {/* ── Script verbal ── */}
-        <section className="c-section-pad-lg" style={{ background: "var(--bg-elev)" }} id="script-verbal">
-          <div className="c-container">
-            <div style={{ maxWidth: 720 }}>
-              <p className="c-eyebrow c-reveal"><span className="c-dot" />Script verbal recommandé</p>
-              <h2 className="c-h1 c-reveal" style={{ marginTop: 14 }}>
-                Les mots qui<br /><em>rassurent</em> et mobilisent.
-              </h2>
-              <p className="c-lede c-reveal" style={{ marginTop: 20, maxWidth: "52ch" }}>
-                Ce script guide verbalement la personne accompagnée à chaque étape. Il renforce sa participation active et réduit l'appréhension.
+            <div style={{ marginTop: 48 }}>
+              <p style={{ fontSize: 12, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 16, fontWeight: 500 }}>Phase 2 — Se déséquiper</p>
+              <StepList steps={STEPS_DESEQUIPER} accent="var(--navy)" />
+              <div style={{ borderBottom: "1px solid var(--hair)" }} />
+            </div>
+
+            <div className="c-reveal" style={{ marginTop: 32, padding: "20px 24px", background: "var(--bg-elev)", border: "1px solid var(--hair)", borderRadius: "var(--r-lg)", display: "flex", gap: 14, alignItems: "flex-start" }}>
+              <span style={{ color: "#C97A52", flexShrink: 0, marginTop: 1 }}><AlertIcon /></span>
+              <p style={{ margin: 0, fontSize: 15, color: "var(--ink-2)", lineHeight: 1.55 }}>
+                Vigilance à l'équipement : vérifiez que les deux parties de la ceinture passent bien dans
+                les poignées, à l'intérieur de la blouse.
               </p>
-
-              <div className="c-reveal" style={{ marginTop: 40, display: "flex", flexDirection: "column", gap: 16 }}>
-                {[
-                  { moment: "En enfilant la blouse", phrase: "« Je vais vous mettre cette blouse, elle va vous aider à vous lever. C'est confortable, vous pouvez rester habillé(e) dessous. »" },
-                  { moment: "Pour positionner les mains", phrase: "« Attrapez ces poignées, ici et là. Serrez-les bien fort avec vos mains. »" },
-                  { moment: "Avant le mouvement", phrase: "« Maintenant je vais vous aider à vous lever. Quand je dis 3, vous poussez avec vos pieds. On y va ensemble. 1… 2… 3 ! »" },
-                  { moment: "Pendant le transfert", phrase: "« Continuez à pousser, c'est très bien. Je suis là, on monte ensemble. »" },
-                  { moment: "À l'arrivée", phrase: "« Parfait ! Vous pouvez relâcher les poignées maintenant. Vous êtes bien installé(e) ? »" },
-                ].map((item, i) => (
-                  <div key={i} style={{ padding: "20px 24px", background: "var(--bg)", border: "1px solid var(--hair)", borderRadius: "var(--r-lg)", display: "grid", gridTemplateColumns: "160px 1fr", gap: 20, alignItems: "start" }}>
-                    <span style={{ fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--muted)", fontWeight: 500, paddingTop: 2 }}>{item.moment}</span>
-                    <span style={{ fontSize: 16, color: "var(--ink)", lineHeight: 1.5, fontFamily: "var(--font-serif)", fontStyle: "italic" }}>{item.phrase}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── Posture soignant ── */}
-        <section className="c-section-pad-lg" id="posture">
-          <div className="c-container">
-            <div className="c-reveal" style={{ maxWidth: 720 }}>
-              <p className="c-eyebrow"><span className="c-dot" />Posture de l'aidant</p>
-              <h2 className="c-h1" style={{ marginTop: 14 }}>
-                Le bon geste protège<br />aussi <em>celui qui aide</em>.
-              </h2>
-              <p className="c-lede" style={{ marginTop: 20, maxWidth: "52ch" }}>
-                COALA réduit l'effort, mais la posture de l'aidant reste déterminante pour éviter les TMS. Voici les points-clés.
-              </p>
-            </div>
-            <div className="c-reveal" style={{ marginTop: 48, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 24 }}>
-              {[
-                { titre: "Dos droit", detail: "Ne jamais se pencher en avant avec le dos arrondi. Fléchissez les hanches et les genoux à la place." },
-                { titre: "Pieds écartés", detail: "À la largeur des épaules, l'un légèrement avancé. Cela donne une base stable et permet le transfert du poids." },
-                { titre: "Lente avant/arrière", detail: "Pour les transferts assis-debout, avancez le poids de votre corps vers l'avant en même temps que la personne monte." },
-                { titre: "Accompagner, pas tirer", detail: "Vos bras guident le mouvement, ils ne portent pas. La personne pousse sur ses pieds, vous l'orientez." },
-              ].map((item, i) => (
-                <div key={i} style={{ padding: "28px", background: "var(--bg-elev)", border: "1px solid var(--hair)", borderRadius: "var(--r-lg)" }}>
-                  <strong style={{ display: "block", fontSize: 17, fontWeight: 600, color: "var(--ink)", marginBottom: 10 }}>{item.titre}</strong>
-                  <p style={{ margin: 0, fontSize: 15, color: "var(--ink-2)", lineHeight: 1.55 }}>{item.detail}</p>
-                </div>
-              ))}
             </div>
           </div>
         </section>
@@ -254,22 +294,189 @@ export default function CommentCaMarche() {
             <div className="c-reveal" style={{ maxWidth: 720 }}>
               <p className="c-eyebrow"><span className="c-dot" />Situations d'usage</p>
               <h2 className="c-h1" style={{ marginTop: 14 }}>
-                Quand utiliser COALA —<br />et quand <em>ne pas</em> l'utiliser.
+                Quand COALA<br />vous <em>aide</em>.
               </h2>
+              <p className="c-lede" style={{ marginTop: 20, maxWidth: "52ch" }}>
+                Identifiez les cas d'assistance physique où COALA diminue la charge dans vos bras et
+                votre dos, et où la participation du patient est facilitée.
+              </p>
             </div>
-            <div className="c-reveal" style={{ marginTop: 48, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 12 }}>
-              {SITUATIONS.map((s, i) => (
-                <div key={i} style={{ display: "flex", gap: 14, alignItems: "flex-start", padding: "16px 20px", background: "var(--bg)", border: "1px solid var(--hair)", borderRadius: "var(--r-lg)" }}>
-                  <span style={{ color: s.ok ? "#2F7A52" : "#C97A52", flexShrink: 0, marginTop: 1 }}>
-                    {s.ok ? <CheckIcon /> : <AlertIcon />}
-                  </span>
-                  <span style={{ fontSize: 15, color: "var(--ink)", lineHeight: 1.45 }}>{s.label}</span>
+            <div className="c-reveal" style={{ marginTop: 48, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 12 }}>
+              {SITUATIONS.map((s) => (
+                <div key={s} style={{ display: "flex", gap: 14, alignItems: "flex-start", padding: "16px 20px", background: "var(--bg)", border: "1px solid var(--hair)", borderRadius: "var(--r-lg)" }}>
+                  <span style={{ color: "#2F7A52", flexShrink: 0, marginTop: 1 }}><CheckIcon /></span>
+                  <span style={{ fontSize: 15, color: "var(--ink)", lineHeight: 1.45 }}>{s}</span>
                 </div>
               ))}
             </div>
-            <p className="c-reveal" style={{ marginTop: 24, fontSize: 13, color: "var(--muted)", maxWidth: "72ch" }}>
-              En cas de doute sur l'adéquation de COALA à la situation spécifique d'un patient, consultez l'équipe soignante référente.
-            </p>
+
+            <div className="c-reveal" style={{ marginTop: 48, padding: "32px", background: "var(--bg)", border: "1px solid var(--hair)", borderRadius: "var(--r-lg)" }}>
+              <h3 style={{ fontSize: 19, fontWeight: 500, color: "var(--ink)", margin: 0 }}>Pour quels profils de patient ?</h3>
+              <p style={{ marginTop: 10, fontSize: 15, color: "var(--ink-2)", lineHeight: 1.55, maxWidth: "68ch" }}>
+                Le patient est-il en capacité de comprendre un guidage de coopération ? Sa condition
+                physique permet-elle d'envisager l'usage de COALA ? Évaluez au cas par cas :
+              </p>
+              <ul style={{ margin: "20px 0 0", padding: 0, listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px,1fr))", gap: 10 }}>
+                {PROFILS.map((p) => (
+                  <li key={p} style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: 14.5, color: "var(--ink-2)" }}>
+                    <span style={{ color: "var(--accent)", flexShrink: 0, marginTop: 2 }}><CheckIcon /></span>
+                    {p}
+                  </li>
+                ))}
+              </ul>
+              <p style={{ marginTop: 20, fontSize: 13, color: "var(--muted)", maxWidth: "72ch" }}>
+                En cas de doute sur l'adéquation de COALA à la situation d'un patient, consultez l'équipe
+                soignante référente.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ── Repères de prise ── */}
+        <section className="c-section-pad-lg" id="reperes">
+          <div className="c-container">
+            <div className="c-reveal" style={{ maxWidth: 720 }}>
+              <p className="c-eyebrow"><span className="c-dot" />Repères d'utilisation</p>
+              <h2 className="c-h1" style={{ marginTop: 14 }}>
+                Quelles poignées<br /><em>proposer</em>.
+              </h2>
+              <p className="c-lede" style={{ marginTop: 20, maxWidth: "52ch" }}>
+                Le choix des prises détermine la charge qui reste sur vos épaules et votre dos.
+              </p>
+            </div>
+            <div className="c-reveal" style={{ marginTop: 48, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 16 }}>
+              {REPERES.map((r) => (
+                <div key={r.titre} style={{ padding: "26px 28px", background: "var(--bg-elev)", border: "1px solid var(--hair)", borderRadius: "var(--r-lg)" }}>
+                  <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+                    <span style={{ color: r.ok ? "#2F7A52" : "#C97A52", flexShrink: 0, display: "inline-flex" }}>
+                      {r.ok ? <CheckIcon /> : <AlertIcon />}
+                    </span>
+                    <strong style={{ fontSize: 17, fontWeight: 600, color: "var(--ink)" }}>{r.titre}</strong>
+                  </div>
+                  <p style={{ margin: "10px 0 0", fontSize: 15, color: "var(--ink-2)", lineHeight: 1.55 }}>{r.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── Guidance verbale ── */}
+        <section className="c-section-pad-lg" style={{ background: "var(--bg-elev)" }} id="script-verbal">
+          <div className="c-container">
+            <div style={{ maxWidth: 720 }}>
+              <p className="c-eyebrow c-reveal"><span className="c-dot" />Guidance verbale</p>
+              <h2 className="c-h1 c-reveal" style={{ marginTop: 14 }}>
+                Les mots qui<br /><em>mobilisent</em> le patient.
+              </h2>
+              <p className="c-lede c-reveal" style={{ marginTop: 20, maxWidth: "52ch" }}>
+                Guidez le patient le plus clairement possible pour coordonner votre action. N'hésitez pas à
+                répéter et à formuler différemment : chaque binôme trouve ses propres repères.
+              </p>
+            </div>
+
+            <div className="c-reveal" style={{ marginTop: 40, maxWidth: 720 }}>
+              <p style={{ fontSize: 12, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 14, fontWeight: 500 }}>Évaluer la capacité à collaborer</p>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+                {SCRIPT_EVALUATION.map((p) => (
+                  <span key={p} style={{ padding: "12px 18px", background: "var(--bg)", border: "1px solid var(--hair)", borderRadius: 999, fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 15.5, color: "var(--ink)" }}>{p}</span>
+                ))}
+              </div>
+            </div>
+
+            <div className="c-reveal" style={{ marginTop: 40, maxWidth: 720 }}>
+              <p style={{ fontSize: 12, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 14, fontWeight: 500 }}>Séquence d'un transfert</p>
+              <ol style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 12 }}>
+                {SCRIPT_SEQUENCE.map((phrase, i) => (
+                  <li key={phrase} style={{ padding: "18px 24px", background: "var(--bg)", border: "1px solid var(--hair)", borderRadius: "var(--r-lg)", display: "grid", gridTemplateColumns: "40px 1fr", gap: 18, alignItems: "center" }}>
+                    <span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 24, color: "var(--accent)", lineHeight: 1 }}>{i + 1}</span>
+                    <span style={{ fontSize: 16.5, color: "var(--ink)", lineHeight: 1.5, fontFamily: "var(--font-serif)", fontStyle: "italic" }}>{phrase}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        {/* ── Posture de l'aidant ── */}
+        <section className="c-section-pad-lg" id="posture">
+          <div className="c-container">
+            <div className="c-reveal" style={{ maxWidth: 720 }}>
+              <p className="c-eyebrow"><span className="c-dot" />Posture de l'aidant</p>
+              <h2 className="c-h1" style={{ marginTop: 14 }}>
+                Se placer en <em>force</em>,<br />sans porter.
+              </h2>
+              <p className="c-lede" style={{ marginTop: 20, maxWidth: "52ch" }}>
+                COALA sollicite moins vos articulations des membres supérieurs et du dos — à condition de
+                vous placer correctement.
+              </p>
+            </div>
+            <div className="c-reveal" style={{ marginTop: 48, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 24 }}>
+              {POSTURE.map((item) => (
+                <div key={item.titre} style={{ padding: "28px", background: "var(--bg-elev)", border: "1px solid var(--hair)", borderRadius: "var(--r-lg)" }}>
+                  <strong style={{ display: "block", fontSize: 17, fontWeight: 600, color: "var(--ink)", marginBottom: 10 }}>{item.titre}</strong>
+                  <p style={{ margin: 0, fontSize: 15, color: "var(--ink-2)", lineHeight: 1.55 }}>{item.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── Entretien ── */}
+        <section className="c-section-pad-lg" style={{ background: "var(--bg-elev)" }} id="entretien">
+          <div className="c-container">
+            <div className="c-reveal" style={{ maxWidth: 720 }}>
+              <p className="c-eyebrow"><span className="c-dot" />Entretien</p>
+              <h2 className="c-h1" style={{ marginTop: 14 }}>
+                Précautions de <em>lavage</em>.
+              </h2>
+            </div>
+            <ul className="c-reveal" style={{ marginTop: 40, padding: 0, margin: "40px 0 0", listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px,1fr))", gap: 12 }}>
+              {ENTRETIEN.map((e) => (
+                <li key={e} style={{ display: "flex", gap: 14, alignItems: "flex-start", padding: "18px 22px", background: "var(--bg)", border: "1px solid var(--hair)", borderRadius: "var(--r-lg)" }}>
+                  <span style={{ color: "#2F7A52", flexShrink: 0, marginTop: 1 }}><CheckIcon /></span>
+                  <span style={{ fontSize: 15, color: "var(--ink)", lineHeight: 1.5 }}>{e}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* ── Déploiement ── */}
+        <section className="c-section-pad-lg" id="deploiement">
+          <div className="c-container">
+            <div className="c-reveal" style={{ maxWidth: 720 }}>
+              <p className="c-eyebrow"><span className="c-dot" />Déployer dans votre structure</p>
+              <h2 className="c-h1" style={{ marginTop: 14 }}>
+                Les cinq facteurs<br />de <em>succès</em>.
+              </h2>
+            </div>
+            <ol className="c-reveal" style={{ marginTop: 48, padding: 0, listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
+              {FACTEURS.map((f, i) => (
+                <li key={f} style={{ padding: "28px 24px", background: "var(--bg-elev)", border: "1px solid var(--hair)", borderRadius: "var(--r-lg)" }}>
+                  <span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 30, color: "var(--accent)", lineHeight: 1 }}>{`0${i + 1}`}</span>
+                  <p style={{ margin: "14px 0 0", fontSize: 16, color: "var(--ink)", lineHeight: 1.45 }}>{f}</p>
+                </li>
+              ))}
+            </ol>
+
+            <div className="c-reveal" style={{ marginTop: 56, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px,1fr))", gap: 16 }}>
+              <div style={{ padding: "32px", background: "var(--navy)", borderRadius: "var(--r-lg)" }}>
+                <p style={{ margin: 0, fontSize: 12, letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,240,230,0.6)" }}>Côté soignant</p>
+                <ul style={{ margin: "18px 0 0", padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 12 }}>
+                  {VERBATIMS.soignant.map((v) => (
+                    <li key={v} style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 16.5, color: "#F5F0E6", lineHeight: 1.45 }}>{v}</li>
+                  ))}
+                </ul>
+              </div>
+              <div style={{ padding: "32px", background: "var(--bg-elev)", border: "1px solid var(--hair)", borderRadius: "var(--r-lg)" }}>
+                <p style={{ margin: 0, fontSize: 12, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--muted)" }}>Côté patient</p>
+                <ul style={{ margin: "18px 0 0", padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 12 }}>
+                  {VERBATIMS.patient.map((v) => (
+                    <li key={v} style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 16.5, color: "var(--ink)", lineHeight: 1.45 }}>{v}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -300,8 +507,8 @@ export default function CommentCaMarche() {
                 { eyebrow: "La blouse en détail", title: "Fiche produit complète", to: "/la-blouse-coala" },
                 { eyebrow: "Ils l'utilisent", title: "Témoignages & résultats", to: "/preuves-resultats" },
                 { eyebrow: "Questions", title: "FAQ complète", to: "/faq" },
-              ].map((c, i) => (
-                <Link key={i} to={c.to} style={{ display: "flex", flexDirection: "column", gap: 6, padding: "28px 32px", background: "var(--bg)", textDecoration: "none" }}>
+              ].map((c) => (
+                <Link key={c.to} to={c.to} style={{ display: "flex", flexDirection: "column", gap: 6, padding: "28px 32px", background: "var(--bg)", textDecoration: "none" }}>
                   <span style={{ fontSize: 12, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--muted)" }}>{c.eyebrow}</span>
                   <span style={{ fontSize: 18, fontWeight: 500, color: "var(--ink)" }}>{c.title} →</span>
                 </Link>
