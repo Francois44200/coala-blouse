@@ -430,6 +430,96 @@ function ProductRange() {
 }
 
 /* ============================================================
+   ProductGo — COALA Go, le gilet pour les métiers de l'urgence
+   ============================================================ */
+const GO_BENEFITS = [
+  { titre: "Réduit les efforts sur le dos", detail: "Le système COALA transfère les forces des épaules vers le bassin et le bas du dos." },
+  { titre: "Limite les risques de TMS", detail: "Poignées de préhension externes pour une meilleure prise en main et moins de tension." },
+  { titre: "Soutien et sécurité", detail: "Système intégré, discret et toujours disponible sous le gilet." },
+  { titre: "Confort au quotidien", detail: "Coupe ergonomique, zones respirantes et doublure mesh pour accompagner tous vos mouvements." },
+];
+
+const GO_SPECS = [
+  { label: "Système COALA", value: "Harnais interne dissimulé · poignées de préhension réintégrables" },
+  { label: "Visibilité", value: "Bandes rétro-réfléchissantes · 360°" },
+  { label: "Poches", value: "Poitrine zippées · grandes poches basses zippées" },
+  { label: "Matières", value: "100 % polyester résistant et déperlant · doublure mesh respirante" },
+  { label: "Coloris", value: "Bleu marine" },
+  { label: "Tailles", value: "XS à 4XL · coupe droite unisexe" },
+  { label: "Entretien", value: "Lavable en machine à 60 °C" },
+];
+
+const GO_USAGES = [
+  "Manutention de patients",
+  "Brancardages",
+  "Relevages et transferts",
+  "Secours à domicile",
+  "Situations d'urgence",
+];
+
+function ProductGo() {
+  return (
+    <section className="c-section-pad-lg fp-go" id="coala-go">
+      <div className="c-container">
+        <div className="fp-go-card c-reveal">
+          <div className="fp-go-head">
+            <div>
+              <span className="fp-go-badge">Bientôt disponible</span>
+              <h2 className="c-h1 fp-go-title">COALA <em>Go</em></h2>
+              <p className="fp-go-sub">Le gilet qui protège votre santé pour mieux protéger les autres.</p>
+            </div>
+            <div className="fp-go-price">
+              <span className="fp-go-price-value">Tarif sur demande</span>
+              <Link to="/devis" className="c-btn c-btn--accent">
+                Demander le tarif <ArrowIcon className="c-arr" />
+              </Link>
+            </div>
+          </div>
+
+          <p className="fp-go-lede">
+            Développé avec et pour les ambulanciers, COALA Go intègre le système COALA dans un gilet
+            haute visibilité : un harnais interne et des poignées de préhension externes qui réduisent
+            la charge sur le dos et limitent les risques de blessures.
+          </p>
+
+          <div className="fp-go-grid">
+            {GO_BENEFITS.map((b) => (
+              <div key={b.titre} className="fp-go-benefit">
+                <strong>{b.titre}</strong>
+                <p>{b.detail}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="fp-go-bottom">
+            <dl className="fp-go-specs">
+              {GO_SPECS.map((s) => (
+                <div key={s.label}>
+                  <dt>{s.label}</dt>
+                  <dd>{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="fp-go-usages">
+              <p className="fp-go-usages-title">Pour toutes vos interventions</p>
+              <ul>
+                {GO_USAGES.map((u) => (
+                  <li key={u}><CheckIcon /> {u}</li>
+                ))}
+              </ul>
+              <p className="fp-go-note">
+                COALA Go n'est pas encore en vente en ligne. Contactez-nous pour être informé de sa
+                disponibilité et recevoir une proposition adaptée à votre service.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
    CompareTable — COALA vs alternatives
    ============================================================ */
 function CompareTable() {
@@ -775,6 +865,7 @@ export default function LaBlouseCoala() {
       <main>
         <ProductBuy />
         <ProductRange />
+        <ProductGo />
         <FeatureGrid />
         <CompareTable />
         <TechSpecs />
