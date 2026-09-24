@@ -180,7 +180,7 @@ function ProductBuy() {
 
           {/* Info panel */}
           <div className="fp-info c-reveal" style={{ transitionDelay: "120ms" }}>
-            <p className="c-eyebrow"><span className="c-dot" />Blouse de transfert · réutilisable</p>
+            <p className="c-eyebrow"><span className="c-dot" />Blouse de transfert</p>
             <h1 className="c-h1" style={{ marginTop: 14 }}>La blouse <em>COALA</em></h1>
             <p className="c-lede" style={{ marginTop: 20 }}>
               Une blouse textile pensée pour le transfert. Quatre zones de prise renforcées et une structure exosquelette qui protège l'aidant.{" "}
