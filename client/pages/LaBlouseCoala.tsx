@@ -432,7 +432,7 @@ function ProductRange() {
 /* ============================================================
    ProductGo — COALA Go, le gilet pour les métiers de l'urgence
    ============================================================ */
-const GO_LOGO = "/brand/coala-go-logo-light.png";
+const GO_LOGO = "/brand/coala-go-logo.png";
 const GO_PHOTO = "https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F1823418be48b425d9d9a58c3de412db6?format=webp&width=900";
 
 const GO_BENEFITS = [
@@ -465,71 +465,68 @@ function ProductGo() {
     <section className="c-section-pad-lg fp-go" id="coala-go">
       <div className="c-container">
         <div className="fp-go-card c-reveal">
-          <div className="fp-go-top">
-            <div className="fp-go-intro">
-              <div className="fp-go-head">
-                <div>
-                  <span className="fp-go-badge">Bientôt disponible</span>
-                  {GO_LOGO ? (
-                    <img className="fp-go-logo" src={GO_LOGO} alt="COALA Go" />
-                  ) : (
-                    <h2 className="c-h1 fp-go-title">COALA <em>Go</em></h2>
-                  )}
+          <div className="fp-go-band">
+            <h2 className="fp-go-heading">
+              <img className="fp-go-logo" src={GO_LOGO} alt="COALA Go" />
+            </h2>
+            <span className="fp-go-badge">Bientôt disponible</span>
+          </div>
+
+          <div className="fp-go-body">
+            <div className="fp-go-top">
+              <div className="fp-go-intro">
+                <div className="fp-go-head">
                   <p className="fp-go-sub">Le gilet qui protège votre santé pour mieux protéger les autres.</p>
+                  <div className="fp-go-price">
+                    <span className="fp-go-price-value">Tarif sur demande</span>
+                    <Link to="/devis" className="c-btn c-btn--accent">
+                      Demander le tarif <ArrowIcon className="c-arr" />
+                    </Link>
+                  </div>
                 </div>
-                <div className="fp-go-price">
-                  <span className="fp-go-price-value">Tarif sur demande</span>
-                  <Link to="/devis" className="c-btn c-btn--accent">
-                    Demander le tarif <ArrowIcon className="c-arr" />
-                  </Link>
-                </div>
+
+                <p className="fp-go-lede">
+                  Développé avec et pour les ambulanciers, COALA Go intègre le système COALA dans un gilet
+                  haute visibilité : un harnais interne et des poignées de préhension externes qui réduisent
+                  la charge sur le dos et limitent les risques de blessures.
+                </p>
               </div>
 
-              <p className="fp-go-lede">
-                Développé avec et pour les ambulanciers, COALA Go intègre le système COALA dans un gilet
-                haute visibilité : un harnais interne et des poignées de préhension externes qui réduisent
-                la charge sur le dos et limitent les risques de blessures.
-              </p>
-            </div>
-
-            <div className="fp-go-media">
-              {GO_PHOTO ? (
+              <div className="fp-go-media">
                 <img src={GO_PHOTO} alt="Ambulancier portant le gilet COALA Go" loading="lazy" decoding="async" />
-              ) : (
-                <span className="fp-go-media-empty">Visuel COALA Go à venir</span>
-              )}
-            </div>
-          </div>
-
-          <div className="fp-go-grid">
-            {GO_BENEFITS.map((b) => (
-              <div key={b.titre} className="fp-go-benefit">
-                <strong>{b.titre}</strong>
-                <p>{b.detail}</p>
               </div>
-            ))}
-          </div>
+            </div>
 
-          <div className="fp-go-bottom">
-            <dl className="fp-go-specs">
-              {GO_SPECS.map((s) => (
-                <div key={s.label}>
-                  <dt>{s.label}</dt>
-                  <dd>{s.value}</dd>
+            <div className="fp-go-grid">
+              {GO_BENEFITS.map((b) => (
+                <div key={b.titre} className="fp-go-benefit">
+                  <strong>{b.titre}</strong>
+                  <p>{b.detail}</p>
                 </div>
               ))}
-            </dl>
-            <div className="fp-go-usages">
-              <p className="fp-go-usages-title">Pour toutes vos interventions</p>
-              <ul>
-                {GO_USAGES.map((u) => (
-                  <li key={u}><CheckIcon /> {u}</li>
+            </div>
+
+            <div className="fp-go-bottom">
+              <dl className="fp-go-specs">
+                {GO_SPECS.map((s) => (
+                  <div key={s.label}>
+                    <dt>{s.label}</dt>
+                    <dd>{s.value}</dd>
+                  </div>
                 ))}
-              </ul>
-              <p className="fp-go-note">
-                COALA Go n'est pas encore en vente en ligne. Contactez-nous pour être informé de sa
-                disponibilité et recevoir une proposition adaptée à votre service.
-              </p>
+              </dl>
+              <div className="fp-go-usages">
+                <p className="fp-go-usages-title">Pour toutes vos interventions</p>
+                <ul>
+                  {GO_USAGES.map((u) => (
+                    <li key={u}><CheckIcon /> {u}</li>
+                  ))}
+                </ul>
+                <p className="fp-go-note">
+                  COALA Go n'est pas encore en vente en ligne. Contactez-nous pour être informé de sa
+                  disponibilité et recevoir une proposition adaptée à votre service.
+                </p>
+              </div>
             </div>
           </div>
         </div>
