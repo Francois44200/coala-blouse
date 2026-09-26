@@ -61,8 +61,8 @@ export function Footer() {
           <div className="c-footer__legal">
             <span>© 2025 Connect Link · COALA®&nbsp;</span>
             <Link to="/mentions-legales">Mentions légales</Link>
-            <Link to="/politique-confidentialite">Politique de confidentialité</Link>
-            <Link to="/cgv">CGV</Link>
+            <a href="https://shop.connectlink.fr/policies/privacy-policy" target="_blank" rel="noopener noreferrer">Politique de confidentialité</a>
+            <a href="https://shop.connectlink.fr/policies/terms-of-sale" target="_blank" rel="noopener noreferrer">CGV</a>
           </div>
           <div className="c-footer__flag">
             <FlagIcon /> Innovation Française Brevetée

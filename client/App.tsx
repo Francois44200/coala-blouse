@@ -22,8 +22,7 @@ import FactureAidesSubventions from "./pages/FactureAidesSubventions";
 import QuestionsSurCoala from "./pages/QuestionsSurCoala";
 import VuSurInstagram from "./pages/VuSurInstagram";
 import MentionsLegales from "./pages/MentionsLegales";
-import PolitiqueConfidentialite from "./pages/PolitiqueConfidentialite";
-import Cgv from "./pages/Cgv";
+import ExternalRedirect from "./components/ExternalRedirect";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -51,8 +50,8 @@ const App = () => (
             <Route path="/questions-sur-coala" element={<QuestionsSurCoala />} />
             <Route path="/vu-sur-instagram" element={<VuSurInstagram />} />
             <Route path="/mentions-legales" element={<MentionsLegales />} />
-            <Route path="/politique-confidentialite" element={<PolitiqueConfidentialite />} />
-            <Route path="/cgv" element={<Cgv />} />
+            <Route path="/politique-confidentialite" element={<ExternalRedirect to="https://shop.connectlink.fr/policies/privacy-policy" />} />
+            <Route path="/cgv" element={<ExternalRedirect to="https://shop.connectlink.fr/policies/terms-of-sale" />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
