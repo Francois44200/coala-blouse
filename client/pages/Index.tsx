@@ -229,7 +229,7 @@ function ImageBanner() {
         className="c-reveal"
         style={{
           minHeight: 400,
-          backgroundImage: "url(https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F56b8e29e16e14b3090da4064727a18e8)",
+          backgroundImage: "url(https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2Fe02adac6e7ff4327994fcd0a0243efaa)",
           backgroundRepeat: "no-repeat",
           backgroundPosition: "center",
           backgroundSize: "cover",
