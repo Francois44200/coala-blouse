@@ -1,9 +1,41 @@
+import { useState, type FormEvent } from "react";
 import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
 import { NavBar } from "@/components/coala/NavBar";
 import { Footer } from "@/components/coala/Footer";
 
+const ENDPOINT = "https://formsubmit.co/ajax/contact@connectlink.fr";
+
+type Status = "idle" | "sending" | "sent" | "error";
+
 export default function Devis() {
+  const [status, setStatus] = useState<Status>("idle");
+  const today = new Date().toISOString().slice(0, 10);
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form).entries());
+    setStatus("sending");
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          ...data,
+          _subject: `Demande de devis COALA — ${data["Nom de la société"]}`,
+          _replyto: data["E-mail"],
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+      if (!res.ok) throw new Error();
+      form.reset();
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
+  }
+
   return (
     <div className="coala-page">
       <Helmet>
@@ -13,24 +45,76 @@ export default function Devis() {
       </Helmet>
       <NavBar />
       <main>
-        {/* TODO: real content for /devis — contact form, devis request */}
         <section className="c-section-pad-lg">
-          <div className="c-container">
-            <p className="c-eyebrow"><span className="c-dot" />Professionnels &amp; structures</p>
-            <h1 className="c-h-display" style={{ marginTop: 16, maxWidth: "20ch" }}>
-              Demander un devis<br />pour vos <em>équipes</em>.
-            </h1>
-            <p className="c-lede" style={{ marginTop: 24, maxWidth: "52ch" }}>
-              Formulaire de demande de devis en cours de préparation. En attendant, contactez-nous directement par email ou via la page contact.
-            </p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "40px", alignItems: "center" }}>
-              <Link to="/contact" className="c-btn c-btn--primary c-btn--lg">
-                Nous contacter
-              </Link>
-              <Link to="/j-equipe-une-equipe" className="c-btn c-btn--ghost">
-                Voir le parcours pro →
-              </Link>
+          <div className="c-container dv-grid">
+            <div>
+              <p className="c-eyebrow"><span className="c-dot" />Professionnels &amp; structures</p>
+              <h1 className="c-h-display" style={{ marginTop: 16, maxWidth: "20ch" }}>
+                Demander un devis<br />pour vos <em>équipes</em>.
+              </h1>
+              <p className="c-lede" style={{ marginTop: 24, maxWidth: "46ch" }}>
+                Complétez le formulaire : notre équipe vous répond avec un devis personnalisé sous 48h ouvrées.
+              </p>
             </div>
+
+            {status === "sent" ? (
+              <div className="dv-form dv-success" role="status">
+                <h2 className="c-h3">Merci, votre demande a bien été envoyée.</h2>
+                <p>Nous revenons vers vous sous 48h ouvrées avec un devis personnalisé.</p>
+                <button type="button" className="c-btn c-btn--ghost" onClick={() => setStatus("idle")}>
+                  Envoyer une autre demande
+                </button>
+              </div>
+            ) : (
+              <form className="dv-form" onSubmit={handleSubmit}>
+                <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="dv-honey" aria-hidden="true" />
+
+                <label className="dv-field">
+                  <span>Nom de la société <em>*</em></span>
+                  <input type="text" name="Nom de la société" required autoComplete="organization" />
+                </label>
+                <label className="dv-field">
+                  <span>Nom du contact <em>*</em></span>
+                  <input type="text" name="Nom du contact" required autoComplete="name" />
+                </label>
+                <label className="dv-field">
+                  <span>E-mail <em>*</em></span>
+                  <input type="email" name="E-mail" required autoComplete="email" />
+                </label>
+                <label className="dv-field">
+                  <span>Adresse de la société <em>*</em></span>
+                  <input type="text" name="Adresse de la société" required autoComplete="street-address" />
+                </label>
+                <div className="dv-row">
+                  <label className="dv-field">
+                    <span>Quantité souhaitée <em>*</em></span>
+                    <input type="number" name="Quantité souhaitée" required min={1} inputMode="numeric" />
+                  </label>
+                  <label className="dv-field">
+                    <span>Date souhaitée de livraison <em>*</em></span>
+                    <input type="date" name="Date souhaitée de livraison" required min={today} />
+                  </label>
+                </div>
+                <label className="dv-field">
+                  <span>Informations complémentaires</span>
+                  <textarea name="Informations complémentaires" rows={6} />
+                </label>
+
+                {status === "error" && (
+                  <p className="dv-error" role="alert">
+                    L'envoi a échoué. Réessayez ou écrivez-nous à{" "}
+                    <a href="mailto:contact@connectlink.fr">contact@connectlink.fr</a>.
+                  </p>
+                )}
+
+                <div className="dv-actions">
+                  <button type="submit" className="c-btn c-btn--primary c-btn--lg" disabled={status === "sending"}>
+                    {status === "sending" ? "Envoi…" : "Envoyer"}
+                  </button>
+                  <span className="dv-required">* Champs obligatoires</span>
+                </div>
+              </form>
+            )}
           </div>
         </section>
       </main>

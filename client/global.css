@@ -1445,3 +1445,39 @@
 .pq-bottom-inner { max-width: 640px; }
 
 @media (max-width: 860px) { .pq-cards-grid { grid-template-columns: 1fr; } }
+
+/* ── Devis form ── */
+.dv-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 64px; align-items: start; }
+.dv-form {
+  display: flex; flex-direction: column; gap: 20px;
+  padding: 36px; border-radius: var(--r-lg);
+  background: var(--surface); border: 1px solid var(--hair);
+}
+.dv-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.dv-field { display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--ink-2); font-weight: 500; }
+.dv-field em { color: var(--accent); font-style: normal; }
+.dv-field input, .dv-field textarea {
+  width: 100%; padding: 12px 14px; font: inherit; font-weight: 400; font-size: 15px;
+  color: var(--ink); background: #FFFFFF;
+  border: 1px solid var(--hair); border-radius: 10px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.dv-field textarea { resize: vertical; min-height: 140px; }
+.dv-field input:focus, .dv-field textarea:focus {
+  outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(15,39,71,0.12);
+}
+.dv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 4px; }
+.dv-actions button:disabled { opacity: .6; cursor: progress; }
+.dv-required { font-size: 13px; color: var(--muted); }
+.dv-error { margin: 0; font-size: 14px; color: #B42318; }
+.dv-error a { color: inherit; }
+.dv-success p { margin: 0; color: var(--ink-2); }
+.dv-success .c-btn { align-self: flex-start; }
+.dv-honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+@media (max-width: 980px) {
+  .dv-grid { grid-template-columns: 1fr; gap: 40px; }
+}
+@media (max-width: 560px) {
+  .dv-form { padding: 24px; }
+  .dv-row { grid-template-columns: 1fr; }
+}
