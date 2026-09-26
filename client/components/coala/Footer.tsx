@@ -20,7 +20,7 @@ export function Footer() {
               />
             </Link>
             <p className="c-footer__tag">
-              La blouse de transfert qui protège<br />celles et ceux qui aident tant.
+              Les vêtements techniques qui protègent<br />celles et ceux qui aident tant.
             </p>
             <p className="c-footer__by">
               Innovation française brevetée, par{" "}
