@@ -489,7 +489,7 @@
   background: var(--navy); color: #F5F0E6;
 }
 .fp-go-title { margin-top: 16px; color: #F5F0E6; }
-.fp-go-sub { margin: 0; font-size: 19px; color: #F5F0E6; max-width: 34ch; line-height: 1.35; }
+.fp-go-sub { margin: 0; color: #F5F0E6; max-width: 22ch; }
 .fp-go-price { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .fp-go-price-value { font-size: 22px; font-weight: 500; color: #F5F0E6; letter-spacing: -0.01em; }
 .fp-go-lede { margin: 32px 0 0; font-size: 16.5px; line-height: 1.6; max-width: 72ch; }

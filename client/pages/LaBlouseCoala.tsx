@@ -476,7 +476,7 @@ function ProductGo() {
             <div className="fp-go-top">
               <div className="fp-go-intro">
                 <div className="fp-go-head">
-                  <p className="fp-go-sub">Le gilet qui protège votre santé pour mieux protéger les autres.</p>
+                  <h3 className="c-h2 fp-go-sub">Le gilet qui protège votre santé pour mieux protéger les <em>autres</em>.</h3>
                   <div className="fp-go-price">
                     <span className="fp-go-price-value">Tarif sur demande</span>
                     <Link to="/devis" className="c-btn c-btn--accent">
