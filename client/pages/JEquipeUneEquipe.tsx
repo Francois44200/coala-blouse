@@ -436,12 +436,18 @@ function Partnerships() {
               Discuter d'un partenariat <ArrowIcon className="c-arr" />
             </Link>
           </div>
-          <div className="je-partnerships-deco" aria-hidden="true">
-            <div className="je-partnerships-badge">
-              <span>Connect Link</span>
-              <span className="je-partnerships-badge-sub">Innovation française brevetée</span>
-            </div>
-          </div>
+          <figure className="je-partnerships-photo">
+            <img
+              src="https://cdn.shopify.com/s/files/1/0928/2342/1309/files/EgerieCoalaHome.png?v=1767281893&width=800"
+              alt="Soignante portant la blouse COALA"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption className="je-partnerships-caption">
+              <span className="je-partnerships-caption-title">COALA</span>
+              <span className="je-partnerships-caption-sub">Innovation française brevetée</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
