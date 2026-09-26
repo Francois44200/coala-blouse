@@ -195,7 +195,7 @@ function Hero() {
 
 function LogosBar() {
   const partners = ["Eurasanté", "VYV³", "ADMR", "AG2R La Mondiale", "BPI France", "Métropole Européenne de Lille", "Groupe AHNAC", "Euramaterials"];
-  const awards = ["French Tech 2023", "Prix Santexpo FHF 2026", "Silver Eco Festival 2024", "Prix Janus de l'Institut Français du Design 2026", "Prix Salon SAP 2024", "SantExpo 2026"];
+  const awards = ["French Tech 2023", "Prix Santexpo FHF 2026", "Lauréat Silver Eco Festival 2024", "Prix Janus de l'Institut Français du Design 2026", "Prix Salon SAP 2024"];
   return (
     <section aria-label="Partenaires et distinctions" style={{ padding: "24px 0 56px" }}>
       <div className="c-container c-reveal">
@@ -209,8 +209,8 @@ function LogosBar() {
           <p style={{ fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)", textAlign: "center", marginBottom: 16 }}>Primé &amp; reconnu</p>
           <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0", alignItems: "center" }} role="list">
             {awards.map((name) => (
-              <li key={name} style={{ padding: "8px 20px", borderRight: "1px solid var(--hair)", color: "var(--ink-2)", fontSize: 14, fontFamily: name === "SantExpo 2026" ? "__Inter_d65c78, sans-serif" : "var(--font-serif)", fontStyle: name === "SantExpo 2026" ? "normal" : "italic" }}>
-                {name === "SantExpo 2026" ? name : <span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 16 }}>{name}</span>}
+              <li key={name} style={{ padding: "8px 20px", borderRight: "1px solid var(--hair)", color: "var(--ink-2)", fontSize: 14, fontFamily: "var(--font-serif)", fontStyle: "italic" }}>
+                <span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 16 }}>{name}</span>
               </li>
             ))}
           </ul>
