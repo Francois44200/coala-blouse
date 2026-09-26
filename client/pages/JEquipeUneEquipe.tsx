@@ -438,7 +438,7 @@ function Partnerships() {
           </div>
           <figure className="je-partnerships-photo">
             <img
-              src="https://cdn.shopify.com/s/files/1/0928/2342/1309/files/EgerieCoalaHome.png?v=1767281893&width=800"
+              src="https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2Fd1dd2c2d8a03430bab49fb03cf043215?format=webp&width=800"
               alt="Soignante portant la blouse COALA"
               loading="lazy"
               decoding="async"

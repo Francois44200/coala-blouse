@@ -1298,7 +1298,8 @@
   box-shadow: 0 24px 56px -28px rgba(15,39,71,0.32);
 }
 .je-partnerships-photo img {
-  display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 20%;
+  display: block; width: 100%; height: 100%; margin-left: auto; margin-right: auto;
+  object-fit: cover; object-position: center 20%;
 }
 .je-partnerships-caption {
   position: absolute; left: 16px; bottom: 16px;
