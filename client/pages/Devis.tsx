@@ -3,7 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { NavBar } from "@/components/coala/NavBar";
 import { Footer } from "@/components/coala/Footer";
 
-const ENDPOINT = "https://formsubmit.co/ajax/contact@connectlink.fr";
+const ENDPOINT = "https://formsubmit.co/ajax/c595c7400fb0ccf7c2a48872410c6dd7";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
