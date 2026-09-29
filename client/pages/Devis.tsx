@@ -14,17 +14,37 @@ export default function Devis() {
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form).entries());
+    const fd = new FormData(form);
+    if (fd.get("_honey")) return;
+    const get = (k: string) => String(fd.get(k) ?? "").trim();
+    const company = get("Nom de la société");
+    const email = get("E-mail");
+    const subject = "Demande de devis COALA — " + company;
+    const message = [
+      "From: " + company + " — " + get("Nom du contact") + " <" + email + ">",
+      "Subject: " + subject,
+      "",
+      "Message Body:",
+      get("Quantité souhaitée"),
+      get("Adresse de la société"),
+      get("Date souhaitée de livraison"),
+      get("Informations complémentaires"),
+      "",
+      "--",
+      "This is a notification that a quote form was submitted on your website (COALA https://blousecoala.fr/devis).",
+    ].join("\n");
     setStatus("sending");
     try {
       const res = await fetch(ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          ...data,
-          _subject: `Demande de devis COALA — ${data["Nom de la société"]}`,
-          _replyto: data["E-mail"],
-          _template: "table",
+          name: company,
+          email,
+          message,
+          _subject: subject,
+          _replyto: email,
+          _template: "basic",
           _captcha: "false",
         }),
       });
