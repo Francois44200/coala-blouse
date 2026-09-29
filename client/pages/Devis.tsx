@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Helmet } from "react-helmet-async";
+import { Seo } from "@/components/coala/Seo";
 import { NavBar } from "@/components/coala/NavBar";
 import { Footer } from "@/components/coala/Footer";
 
@@ -66,11 +66,7 @@ export default function Devis() {
 
   return (
     <div className="coala-page">
-      <Helmet>
-        <title>COALA — Demander un devis (structures de soin)</title>
-        <meta name="description" content="Demandez un devis COALA pour équiper vos équipes. Structures d'aide à domicile, EHPAD, hôpitaux : devis personnalisé sous 48h." />
-        <link rel="canonical" href="https://blousecoala.fr/devis" />
-      </Helmet>
+      <Seo path="/devis" />
       <NavBar />
       <main>
         <section className="c-section-pad-lg">

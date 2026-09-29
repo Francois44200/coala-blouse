@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { Seo } from "@/components/coala/Seo";
 import { Link } from "react-router-dom";
 import { NavBar } from "@/components/coala/NavBar";
 import { Footer } from "@/components/coala/Footer";
@@ -6,11 +6,7 @@ import { Footer } from "@/components/coala/Footer";
 export default function QuestionsSurCoala() {
   return (
     <div className="coala-page">
-      <Helmet>
-        <title>COALA — Questions, objections, ce que la blouse fait et ne fait pas</title>
-        <meta name="description" content="Toutes vos questions sur COALA : ce que la blouse fait, ne fait pas, les objections courantes et les réponses honnêtes de l'équipe Connect Link." />
-        <link rel="canonical" href="https://blousecoala.fr/questions-sur-coala" />
-      </Helmet>
+      <Seo path="/questions-sur-coala" />
       <NavBar />
       <main>
         {/* TODO: real content for /questions-sur-coala — objections, limites, comparaisons, honnêteté */}

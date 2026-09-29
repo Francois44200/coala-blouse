@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Helmet } from "react-helmet-async";
+import { Seo } from "@/components/coala/Seo";
 import { Link } from "react-router-dom";
 import { NavBar } from "@/components/coala/NavBar";
 import { Footer } from "@/components/coala/Footer";
@@ -83,31 +83,6 @@ function useReveal() {
     return () => io.disconnect();
   }, []);
 }
-
-/* ── JSON-LD ── */
-const productJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Product",
-  name: "Blouse COALA — aide au transfert",
-  description: "Blouse de transfert réutilisable avec quatre zones de prise renforcées. Tissu technique lavable en machine à 40°C. Tailles XS à 4XL. Innovation française brevetée, par Connect Link.",
-  brand: { "@type": "Brand", name: "Connect Link" },
-  manufacturer: {
-    "@type": "Organization",
-    name: "Connect Link",
-    url: "https://blousecoala.fr",
-    address: { "@type": "PostalAddress", streetAddress: "70 rue du Docteur Yersin", addressLocality: "Loos", postalCode: "59120", addressCountry: "FR" },
-  },
-  offers: {
-    "@type": "AggregateOffer",
-    url: "https://shop.connectlink.fr",
-    priceCurrency: "EUR",
-    lowPrice: "129",
-    highPrice: "199",
-    offerCount: 3,
-    availability: "https://schema.org/InStock",
-    eligibleRegion: "FR",
-  },
-};
 
 /* ============================================================
    ProductBuy — gallery + purchase panel
@@ -857,25 +832,7 @@ export default function LaBlouseCoala() {
 
   return (
     <div className="coala-page">
-      <Helmet>
-        <title>COALA — La blouse de transfert · Fiche produit</title>
-        <meta name="description" content="Découvrez la blouse COALA en détail : quatre zones de prise renforcées, tissu technique, tailles XS à 4XL. Innovation française brevetée, par Connect Link." />
-        <meta property="og:type" content="product" />
-        <meta property="og:title" content="COALA — La blouse de transfert · Fiche produit" />
-        <meta property="og:description" content="Quatre zones de prise renforcées, tissu technique, tailles XS à 4XL. Innovation française brevetée, par Connect Link." />
-        <meta property="og:url" content="https://blousecoala.fr/la-blouse-coala" />
-        <meta property="og:site_name" content="COALA" />
-        {/* À remplacer par une image produit 1200×630 (blouse face + zones de prise) */}
-        <meta property="og:image" content="https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png?width=1200&height=630&crop=center" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="COALA — La blouse de transfert · Fiche produit" />
-        <meta name="twitter:description" content="Quatre zones de prise renforcées, tissu technique, tailles XS à 4XL. Innovation française brevetée." />
-        <meta name="twitter:image" content="https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png?width=1200&height=630&crop=center" />
-        <link rel="canonical" href="https://blousecoala.fr/la-blouse-coala" />
-        <script type="application/ld+json">{JSON.stringify(productJsonLd)}</script>
-      </Helmet>
+      <Seo path="/la-blouse-coala" />
 
       <NavBar />
       <main>

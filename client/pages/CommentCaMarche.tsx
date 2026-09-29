@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Helmet } from "react-helmet-async";
+import { Seo } from "@/components/coala/Seo";
 import { Link } from "react-router-dom";
 import { NavBar } from "@/components/coala/NavBar";
 import { Footer } from "@/components/coala/Footer";
@@ -177,36 +177,6 @@ const VERBATIMS = {
   ],
 };
 
-/* ── JSON-LD ── */
-const videoJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "VideoObject",
-  name: "COALA — démonstration d'un transfert assisté",
-  description: "Démonstration de la blouse COALA en situation réelle : activation de la contention, guidage du patient et accompagnement du transfert.",
-  thumbnailUrl: `https://img.youtube.com/vi/${VIDEO_ID}/maxresdefault.jpg`,
-  uploadDate: "2024-01-01",
-  contentUrl: `https://www.youtube.com/watch?v=${VIDEO_ID}`,
-  embedUrl: `https://www.youtube.com/embed/${VIDEO_ID}`,
-  publisher: {
-    "@type": "Organization",
-    name: "Connect Link",
-    url: "https://blousecoala.fr",
-  },
-};
-
-const howToJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "HowTo",
-  name: "Activer la contention de la blouse COALA",
-  description: "Les cinq gestes pour s'équiper avec la blouse COALA avant une action d'assistance physique.",
-  step: STEPS_EQUIPER.map((s, i) => ({
-    "@type": "HowToStep",
-    position: i + 1,
-    name: s.title,
-    text: s.body,
-  })),
-};
-
 function StepList({ steps, accent }: { steps: typeof STEPS_EQUIPER; accent: string }) {
   return (
     <ol style={{ listStyle: "none", padding: 0, margin: 0 }}>
@@ -228,19 +198,7 @@ export default function CommentCaMarche() {
 
   return (
     <div className="coala-page">
-      <Helmet>
-        <title>Comment utiliser la blouse COALA — Guide d'utilisation</title>
-        <meta name="description" content="Guide d'utilisation COALA : activer et désactiver la contention, situations d'usage, repères de prise, guidance verbale du patient, posture de l'aidant et entretien." />
-        <meta property="og:type" content="article" />
-        <meta property="og:title" content="Comment utiliser la blouse COALA — Guide d'utilisation" />
-        <meta property="og:description" content="S'équiper, guider le patient, accompagner le transfert, se déséquiper : le protocole COALA issu du support de formation Connect Link." />
-        <meta property="og:url" content="https://blousecoala.fr/comment-ca-marche" />
-        <meta property="og:site_name" content="COALA" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <link rel="canonical" href="https://blousecoala.fr/comment-ca-marche" />
-        <script type="application/ld+json">{JSON.stringify(videoJsonLd)}</script>
-        <script type="application/ld+json">{JSON.stringify(howToJsonLd)}</script>
-      </Helmet>
+      <Seo path="/comment-ca-marche" />
 
       <NavBar />
       <main>

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Helmet } from "react-helmet-async";
+import { Seo } from "@/components/coala/Seo";
 import { Link } from "react-router-dom";
 import { NavBar } from "@/components/coala/NavBar";
 import { Footer } from "@/components/coala/Footer";
@@ -63,22 +63,6 @@ function useReveal() {
     return () => io.disconnect();
   }, []);
 }
-
-/* ── JSON-LD ── */
-const serviceJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  name: "COALA — Aide au transfert pour structures de soin",
-  serviceType: "Aide au transfert pour structures de soin",
-  description: "La blouse COALA équipe les professionnels de l'aide à domicile, EHPAD, hôpitaux et structures médico-sociales pour prévenir les TMS et sécuriser les transferts.",
-  provider: {
-    "@type": "Organization",
-    name: "Connect Link",
-    url: "https://connectlink.fr",
-    address: { "@type": "PostalAddress", streetAddress: "70 rue du Docteur Yersin", addressLocality: "Loos", postalCode: "59120", addressCountry: "FR" },
-  },
-  areaServed: "FR",
-};
 
 /* ── Sections ── */
 
@@ -623,25 +607,7 @@ export default function JEquipeUneEquipe() {
 
   return (
     <div className="coala-page">
-      <Helmet>
-        <title>COALA pour les pros — Équipez vos équipes soignantes</title>
-        <meta name="description" content="COALA, l'aide textile au transfert pour vos équipes : prévention TMS, sécurisation des transferts, démonstration, devis. Adaptée aux ADMR, EHPAD, hôpitaux et services à domicile." />
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content="COALA pour les professionnels — Équipez vos équipes" />
-        <meta property="og:description" content="Prévention TMS, sécurisation des transferts : la blouse COALA pour ADMR, EHPAD, hôpitaux et services à domicile. Devis sous 48h." />
-        <meta property="og:url" content="https://blousecoala.fr/j-equipe-une-equipe" />
-        <meta property="og:site_name" content="COALA" />
-        {/* À remplacer par une image 1200×630 dédiée (soignant EHPAD, ambiance pro) */}
-        <meta property="og:image" content="https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png?width=1200&height=630&crop=center" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="COALA pour les professionnels" />
-        <meta name="twitter:description" content="La blouse de transfert pour ADMR, EHPAD, hôpitaux. Devis sous 48h." />
-        <meta name="twitter:image" content="https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png?width=1200&height=630&crop=center" />
-        <link rel="canonical" href="https://blousecoala.fr/j-equipe-une-equipe" />
-        <script type="application/ld+json">{JSON.stringify(serviceJsonLd)}</script>
-      </Helmet>
+      <Seo path="/j-equipe-une-equipe" />
 
       <NavBar />
       <main>

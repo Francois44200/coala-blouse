@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Helmet } from "react-helmet-async";
+import { Seo } from "@/components/coala/Seo";
 import { NavBar } from "@/components/coala/NavBar";
 import { Footer } from "@/components/coala/Footer";
 
@@ -71,11 +71,7 @@ export default function Contact() {
 
   return (
     <div className="coala-page">
-      <Helmet>
-        <title>Contact — Connect Link / COALA</title>
-        <meta name="description" content="Contactez l'équipe Connect Link pour toute question sur COALA : commande, devis, démonstration, partenariat." />
-        <link rel="canonical" href="https://blousecoala.fr/contact" />
-      </Helmet>
+      <Seo path="/contact" />
       <NavBar />
       <main>
         <section className="c-section-pad-lg">

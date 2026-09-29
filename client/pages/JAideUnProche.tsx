@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { Seo } from "@/components/coala/Seo";
 import { ChevronRight, Heart, Shield, Leaf, Users, CheckCircle2, ArrowRight } from "lucide-react";
 
 export default function JAideUnProche() {
@@ -50,79 +50,9 @@ export default function JAideUnProche() {
     { value: "À deux", label: "Le patient participe : on ne le porte plus, on l'accompagne." },
   ];
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Accueil", item: "https://blousecoala.fr/" },
-          { "@type": "ListItem", position: 2, name: "J'aide un proche", item: "https://blousecoala.fr/j-aide-un-proche" },
-        ],
-      },
-      {
-        "@type": "Product",
-        name: "COALA — Blouse de transfert réutilisable",
-        description: "Blouse textile conçue pour accompagner les gestes de transfert du quotidien, soulager les aidants et sécuriser les personnes accompagnées.",
-        brand: { "@type": "Brand", name: "Connect Link" },
-        manufacturer: {
-          "@type": "Organization",
-          name: "Connect Link",
-          url: "https://blousecoala.fr",
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: "70 rue du Docteur Yersin",
-            addressLocality: "Loos",
-            postalCode: "59120",
-            addressCountry: "FR",
-          },
-        },
-        offers: {
-          "@type": "Offer",
-          url: "https://shop.connectlink.fr",
-          priceCurrency: "EUR",
-          price: "189",
-          availability: "https://schema.org/InStock",
-          eligibleRegion: "FR",
-        },
-        /* À VALIDER : aggregateRating retiré — chiffres (4.8 / 312 avis) non confirmés par Connect Link */
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: faqItems.map((item) => ({
-          "@type": "Question",
-          name: item.q,
-          acceptedAnswer: { "@type": "Answer", text: item.a },
-        })),
-      },
-    ],
-  };
-
   return (
     <>
-      <Helmet>
-        <title>COALA — J'aide un proche au quotidien</title>
-        <meta
-          name="description"
-          content="Vous aidez un proche au quotidien ? COALA soulage les aidants et sécurise les transferts. Découvrez comment cette blouse textile fait la différence à domicile."
-        />
-        <meta name="robots" content="index, follow" />
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content="J'aide un proche — Blouse COALA pour aidants" />
-        <meta property="og:description" content="Blouse textile pour accompagner les transferts. Lavable, réutilisable, innovation française brevetée." />
-        <meta property="og:url" content="https://blousecoala.fr/j-aide-un-proche" />
-        <meta property="og:site_name" content="COALA" />
-        {/* À remplacer par une image 1200×630 dédiée (aidant + proche, ambiance domicile) */}
-        <meta property="og:image" content="https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png?width=1200&height=630&crop=center" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="J'aide un proche — COALA" />
-        <meta name="twitter:description" content="La blouse de transfert pour accompagner un proche au quotidien. Innovation française brevetée." />
-        <meta name="twitter:image" content="https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png?width=1200&height=630&crop=center" />
-        <link rel="canonical" href="https://blousecoala.fr/j-aide-un-proche" />
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-      </Helmet>
+      <Seo path="/j-aide-un-proche" />
 
       <main className="min-h-screen bg-white">
         {/* Hero Section */}

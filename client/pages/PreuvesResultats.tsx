@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Helmet } from "react-helmet-async";
+import { Seo } from "@/components/coala/Seo";
 import { Link } from "react-router-dom";
 import { NavBar } from "@/components/coala/NavBar";
 import { Footer } from "@/components/coala/Footer";
@@ -26,15 +26,6 @@ const CartIcon = () => (
     <circle cx="9" cy="21" r="1.4" /><circle cx="18" cy="21" r="1.4" />
   </svg>
 );
-
-const preuvesJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Accueil", item: "https://blousecoala.fr/" },
-    { "@type": "ListItem", position: 2, name: "Témoignages & résultats", item: "https://blousecoala.fr/preuves-resultats" },
-  ],
-};
 
 /* ── Reveal hook ── */
 function useReveal() {
@@ -399,22 +390,7 @@ export default function PreuvesResultats() {
 
   return (
     <div className="coala-page">
-      <Helmet>
-        <title>COALA — Témoignages &amp; résultats terrain</title>
-        <meta name="description" content="Découvrez les témoignages d'aidants familiaux et de professionnels de santé sur la blouse COALA. Plus de flexion du dos pour porter : le patient participe, on l'accompagne." />
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content="COALA — Témoignages & résultats terrain" />
-        <meta property="og:description" content="Témoignages d'aidants et de professionnels de santé sur la blouse COALA. Plus de flexion du dos pour porter : le patient participe, on l'accompagne." />
-        <meta property="og:url" content="https://blousecoala.fr/preuves-resultats" />
-        <meta property="og:site_name" content="COALA" />
-        <meta property="og:image" content="https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png?width=1200&height=630&crop=center" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="COALA — Témoignages & résultats" />
-        <meta name="twitter:description" content="Témoignages d'aidants et de professionnels de santé. Plus de flexion du dos pour porter, le patient participe." />
-        <meta name="twitter:image" content="https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png?width=1200&height=630&crop=center" />
-        <link rel="canonical" href="https://blousecoala.fr/preuves-resultats" />
-        <script type="application/ld+json">{JSON.stringify(preuvesJsonLd)}</script>
-      </Helmet>
+      <Seo path="/preuves-resultats" />
 
       <NavBar />
       <main>

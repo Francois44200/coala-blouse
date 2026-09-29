@@ -1,16 +1,11 @@
-import { Helmet } from "react-helmet-async";
+import { Seo } from "@/components/coala/Seo";
 import { NavBar } from "@/components/coala/NavBar";
 import { Footer } from "@/components/coala/Footer";
 
 export default function MentionsLegales() {
   return (
     <div className="coala-page">
-      <Helmet>
-        <title>Mentions légales — Connect Link</title>
-        <meta name="description" content="Mentions légales du site connectlink.fr — éditeur, hébergeur, propriété intellectuelle." />
-        <link rel="canonical" href="https://blousecoala.fr/mentions-legales" />
-        <meta name="robots" content="noindex" />
-      </Helmet>
+      <Seo path="/mentions-legales" />
       <NavBar />
       <main>
         {/* TODO: real content for /mentions-legales */}

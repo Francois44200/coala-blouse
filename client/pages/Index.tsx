@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Helmet } from "react-helmet-async";
+import { Seo } from "@/components/coala/Seo";
 import { Link } from "react-router-dom";
 import { NavBar } from "@/components/coala/NavBar";
 import { Footer } from "@/components/coala/Footer";
@@ -666,32 +666,6 @@ function CTAFinal() {
 }
 
 /* ============================================================
-   JSON-LD
-   ============================================================ */
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "Connect Link",
-  alternateName: "COALA",
-  url: "https://blousecoala.fr",
-  logo: "https://blousecoala.fr/favicon.png",
-  email: "contact@connectlink.fr",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "70 rue du Docteur Yersin",
-    addressLocality: "Loos",
-    postalCode: "59120",
-    addressCountry: "FR",
-  },
-  sameAs: [
-    "https://www.linkedin.com/company/connect-link-blouse-coala",
-    "https://www.youtube.com/@ConnectLink-COALA",
-    "https://www.instagram.com/coala_connectlink/",
-  ],
-  contactPoint: { "@type": "ContactPoint", contactType: "customer service", availableLanguage: "French", email: "contact@connectlink.fr" },
-};
-
-/* ============================================================
    Home page
    ============================================================ */
 export default function Index() {
@@ -699,25 +673,7 @@ export default function Index() {
 
   return (
     <div className="coala-page">
-      <Helmet>
-        <title>COALA — Blouse de transfert pour aidants et soignants</title>
-        <meta name="description" content="COALA accompagne les transferts du quotidien — soulage les aidants, sécurise la personne accompagnée. Innovation française brevetée, par Connect Link." />
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content="COALA — Blouse de transfert pour aidants et soignants" />
-        <meta property="og:description" content="COALA accompagne les transferts du quotidien. Soulage les aidants, sécurise la personne accompagnée. Innovation française brevetée." />
-        <meta property="og:url" content="https://blousecoala.fr/" />
-        <meta property="og:site_name" content="COALA" />
-        {/* À remplacer par une image sociale 1200×630 dédiée (visuel blouse COALA sur fond marine) */}
-        <meta property="og:image" content="https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png?width=1200&height=630&crop=center" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="COALA — Blouse de transfert" />
-        <meta name="twitter:description" content="Soulage les aidants, sécurise les transferts. Innovation française brevetée, par Connect Link." />
-        <meta name="twitter:image" content="https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png?width=1200&height=630&crop=center" />
-        <link rel="canonical" href="https://blousecoala.fr/" />
-        <script type="application/ld+json">{JSON.stringify(organizationJsonLd)}</script>
-      </Helmet>
+      <Seo path="/" />
 
       <NavBar />
       <main>

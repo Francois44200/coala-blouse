@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { Seo } from "@/components/coala/Seo";
 import { Link } from "react-router-dom";
 import { NavBar } from "@/components/coala/NavBar";
 import { Footer } from "@/components/coala/Footer";
@@ -6,11 +6,7 @@ import { Footer } from "@/components/coala/Footer";
 export default function VuSurInstagram() {
   return (
     <div className="coala-page">
-      <Helmet>
-        <title>COALA — Vu sur Instagram</title>
-        <meta name="description" content="Vous avez vu COALA sur Instagram ? Voici tout ce que vous devez savoir sur la blouse de transfert en 30 secondes." />
-        <link rel="canonical" href="https://blousecoala.fr/vu-sur-instagram" />
-      </Helmet>
+      <Seo path="/vu-sur-instagram" />
       <NavBar />
       <main>
         {/* TODO: real content for /vu-sur-instagram — landing page social, UGC, short pitch */}

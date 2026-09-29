@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { Seo } from "@/components/coala/Seo";
 import { Link } from "react-router-dom";
 import { NavBar } from "@/components/coala/NavBar";
 import { Footer } from "@/components/coala/Footer";
@@ -6,11 +6,7 @@ import { Footer } from "@/components/coala/Footer";
 export default function FactureAidesSubventions() {
   return (
     <div className="coala-page">
-      <Helmet>
-        <title>COALA — Facture acquittée, aides et subventions</title>
-        <meta name="description" content="COALA peut être financée par l'APA, la PCH, le crédit d'impôt aidants. Découvrez les aides disponibles et comment obtenir votre facture acquittée." />
-        <link rel="canonical" href="https://blousecoala.fr/facture-aides-subventions" />
-      </Helmet>
+      <Seo path="/facture-aides-subventions" />
       <NavBar />
       <main>
         {/* TODO: real content for /facture-aides-subventions — APA, PCH, crédit impôt, mutuelles */}

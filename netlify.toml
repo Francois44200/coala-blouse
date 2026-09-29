@@ -14,8 +14,8 @@
   status = 301
   force = true
 
-# SPA fallback — all routes serve index.html so React Router handles them
+# SPA fallback — routes without a pre-rendered page serve the untouched shell
 [[redirects]]
   from = "/*"
-  to = "/index.html"
+  to = "/app.html"
   status = 200
