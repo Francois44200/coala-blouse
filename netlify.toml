@@ -2,16 +2,6 @@
   command = "npm run build:client"
   publish = "dist/spa"
 
-[functions]
-  directory = "netlify/functions"
-  node_bundler = "esbuild"
-
-[[redirects]]
-  from = "/api/*"
-  to = "/.netlify/functions/api/:splat"
-  status = 200
-  force = true
-
 [[redirects]]
   from = "/politique-confidentialite"
   to = "https://shop.connectlink.fr/policies/privacy-policy"

@@ -1527,3 +1527,4 @@
 .ct-field-error { font-size: 13px; font-weight: 400; color: #B42318; }
 .dv-field input[aria-invalid="true"], .dv-field textarea[aria-invalid="true"] { border-color: #B42318; }
 .ct-fieldset[aria-invalid="true"] .ct-radio { border-color: #B42318; }
+.dv-title { margin-top: 16px; max-width: 20ch; }
