@@ -1486,3 +1486,44 @@
   .dv-form { padding: 24px; }
   .dv-row { grid-template-columns: 1fr; }
 }
+
+/* ── Contact form ── */
+.ct-title { margin-top: 16px; max-width: 16ch; }
+.ct-lede { margin-top: 24px; max-width: 46ch; }
+.ct-coords {
+  margin-top: 40px; padding: 28px; max-width: 420px;
+  display: flex; flex-direction: column; gap: 16px;
+  background: var(--bg-elev); border: 1px solid var(--hair); border-radius: var(--r-lg);
+}
+.ct-coords-label {
+  margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted);
+}
+.ct-coords-link { font-size: 16px; font-weight: 500; color: var(--ink); text-decoration: none; }
+.ct-coords-link:hover { text-decoration: underline; }
+.ct-coords-text { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink); }
+
+.ct-honey { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
+.ct-fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.ct-fieldset legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.ct-fieldset legend em, .ct-consent em { color: var(--accent); font-style: normal; }
+.ct-radios { display: flex; flex-wrap: wrap; gap: 10px; }
+.ct-radio {
+  position: relative; display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 16px; font-size: 14px; color: var(--ink);
+  background: #FFFFFF; border: 1px solid var(--hair); border-radius: 999px; cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.ct-radio input { margin: 0; accent-color: var(--navy); }
+.ct-radio:has(input:checked) { border-color: var(--navy); background: var(--bg-elev); }
+.ct-radio:has(input:focus-visible) { box-shadow: 0 0 0 3px rgba(15,39,71,0.18); }
+
+.ct-consent { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: start; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.ct-consent input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--navy); }
+.ct-consent a { color: var(--ink); }
+.ct-consent .ct-field-error { grid-column: 2; }
+
+.ct-field-error { font-size: 13px; font-weight: 400; color: #B42318; }
+.dv-field input[aria-invalid="true"], .dv-field textarea[aria-invalid="true"] { border-color: #B42318; }
+.ct-fieldset[aria-invalid="true"] .ct-radio { border-color: #B42318; }
