@@ -3,8 +3,6 @@ import { Helmet } from "react-helmet-async";
 import { NavBar } from "@/components/coala/NavBar";
 import { Footer } from "@/components/coala/Footer";
 
-const ENDPOINT = "https://formsubmit.co/ajax/c595c7400fb0ccf7c2a48872410c6dd7";
-
 type Status = "idle" | "sending" | "sent" | "error";
 
 export default function Devis() {
@@ -14,39 +12,13 @@ export default function Devis() {
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    const fd = new FormData(form);
-    if (fd.get("_honey")) return;
-    const get = (k: string) => String(fd.get(k) ?? "").trim();
-    const company = get("Nom de la société");
-    const email = get("E-mail");
-    const subject = "Demande de devis COALA — " + company;
-    const message = [
-      "From: " + company + " — " + get("Nom du contact") + " <" + email + ">",
-      "Subject: " + subject,
-      "",
-      "Message Body:",
-      get("Quantité souhaitée"),
-      get("Adresse de la société"),
-      get("Date souhaitée de livraison"),
-      get("Informations complémentaires"),
-      "",
-      "--",
-      "This is a notification that a quote form was submitted on your website (COALA https://blousecoala.fr/devis).",
-    ].join("\n");
+    const data = Object.fromEntries(new FormData(form).entries());
     setStatus("sending");
     try {
-      const res = await fetch(ENDPOINT, {
+      const res = await fetch("/api/devis", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name: company,
-          email,
-          message,
-          _subject: subject,
-          _replyto: email,
-          _template: "basic",
-          _captcha: "false",
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
       });
       if (!res.ok) throw new Error();
       form.reset();
@@ -91,33 +63,33 @@ export default function Devis() {
 
                 <label className="dv-field">
                   <span>Nom de la société <em>*</em></span>
-                  <input type="text" name="Nom de la société" required autoComplete="organization" />
+                  <input type="text" name="societe" required autoComplete="organization" />
                 </label>
                 <label className="dv-field">
                   <span>Nom du contact <em>*</em></span>
-                  <input type="text" name="Nom du contact" required autoComplete="name" />
+                  <input type="text" name="contact" required autoComplete="name" />
                 </label>
                 <label className="dv-field">
                   <span>E-mail <em>*</em></span>
-                  <input type="email" name="E-mail" required autoComplete="email" />
+                  <input type="email" name="email" required autoComplete="email" />
                 </label>
                 <label className="dv-field">
                   <span>Adresse de la société <em>*</em></span>
-                  <input type="text" name="Adresse de la société" required autoComplete="street-address" />
+                  <input type="text" name="adresse" required autoComplete="street-address" />
                 </label>
                 <div className="dv-row">
                   <label className="dv-field">
                     <span>Quantité souhaitée <em>*</em></span>
-                    <input type="number" name="Quantité souhaitée" required min={1} inputMode="numeric" />
+                    <input type="number" name="quantite" required min={1} inputMode="numeric" />
                   </label>
                   <label className="dv-field">
                     <span>Date souhaitée de livraison <em>*</em></span>
-                    <input type="date" name="Date souhaitée de livraison" required min={today} />
+                    <input type="date" name="date" required min={today} />
                   </label>
                 </div>
                 <label className="dv-field">
                   <span>Informations complémentaires</span>
-                  <textarea name="Informations complémentaires" rows={6} />
+                  <textarea name="infos" rows={6} />
                 </label>
 
                 {status === "error" && (
