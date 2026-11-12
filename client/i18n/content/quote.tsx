@@ -1,3 +1,4 @@
+import { collect } from "../collect";
 import type { ReactNode } from "react";
 import { Link } from "@/i18n/Link";
 
@@ -63,4 +64,7 @@ const en: QuoteCopy = {
   required: "* Required fields",
 };
 
-export const QUOTE = { en };
+export const QUOTE = {
+  ...collect<QuoteCopy>(import.meta.glob("./*/quote.tsx", { eager: true, import: "default" })),
+  en,
+};

@@ -1,4 +1,6 @@
-import { FAQ_DATA } from "@/data/faq";
+import { FAQ } from "@/data/faq";
+import { collect } from "@/i18n/collect";
+import type { SeoCopy } from "@/i18n/content/seoTypes";
 import { HOSTED_LOCALES, LOCALE_INFO, type Locale } from "@/i18n/locales";
 import { SITE_URL, urlFor, type PageKey } from "@/i18n/routes";
 
@@ -172,7 +174,10 @@ const META: Record<PageKey, Partial<Record<Locale, Meta>>> = {
   },
 };
 
-export const metaFor = (page: PageKey, locale: Locale): Meta => META[page][locale] ?? META[page].en ?? META[page].fr;
+const SEO = collect<SeoCopy>(import.meta.glob("../i18n/content/*/seo.ts", { eager: true, import: "default" }));
+
+export const metaFor = (page: PageKey, locale: Locale): Meta =>
+  SEO[locale]?.meta[page] ?? META[page][locale] ?? META[page].en ?? META[page].fr;
 
 const PRODUCT_NAME: Partial<Record<Locale, string>> = {
   en: "COALA transfer garment",
@@ -238,7 +243,7 @@ export function jsonLdFor(page: PageKey, locale: Locale) {
     graph.push({
       "@type": "Product",
       "@id": url + "#product",
-      name: PRODUCT_NAME[locale] ?? PRODUCT_NAME.en,
+      name: SEO[locale]?.productName ?? PRODUCT_NAME[locale] ?? PRODUCT_NAME.en,
       brand: { "@type": "Brand", name: "COALA" },
       description: meta.description,
       image: PRODUCT_IMAGE,
@@ -252,7 +257,7 @@ export function jsonLdFor(page: PageKey, locale: Locale) {
       "@type": "FAQPage",
       "@id": url + "#faq",
       inLanguage,
-      mainEntity: FAQ_DATA.flatMap((cat) =>
+      mainEntity: (FAQ[locale] ?? FAQ.en).flatMap((cat) =>
         cat.items.map((item) => ({
           "@type": "Question",
           name: item.q,

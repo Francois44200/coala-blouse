@@ -1,3 +1,4 @@
+import { collect } from "../collect";
 import type { ReactNode } from "react";
 
 export type FaqPageCopy = {
@@ -72,4 +73,7 @@ const en: FaqPageCopy = {
   ],
 };
 
-export const FAQ_PAGE = { en };
+export const FAQ_PAGE = {
+  ...collect<FaqPageCopy>(import.meta.glob("./*/faq.tsx", { eager: true, import: "default" })),
+  en,
+};

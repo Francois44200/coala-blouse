@@ -1,3 +1,4 @@
+import { collect } from "../collect";
 import type { ReactNode } from "react";
 
 type Spec = { label: string; value: string };
@@ -383,4 +384,7 @@ const en: ProductCopy = {
   ],
 };
 
-export const PRODUCT = { en };
+export const PRODUCT = {
+  ...collect<ProductCopy>(import.meta.glob("./*/product.tsx", { eager: true, import: "default" })),
+  en,
+};

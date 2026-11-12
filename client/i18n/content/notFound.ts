@@ -1,3 +1,4 @@
+import { collect } from "../collect";
 export type NotFoundCopy = {
   metaTitle: string;
   metaDescription: string;
@@ -22,4 +23,7 @@ const en: NotFoundCopy = {
   contact: "Contact us →",
 };
 
-export const NOT_FOUND = { en };
+export const NOT_FOUND = {
+  ...collect<NotFoundCopy>(import.meta.glob("./*/notFound.ts", { eager: true, import: "default" })),
+  en,
+};

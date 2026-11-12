@@ -1,3 +1,4 @@
+import { collect } from "../collect";
 import type { ReactNode } from "react";
 
 export type LegalCopy = {
@@ -44,4 +45,7 @@ const en: LegalCopy = {
     "All content on this website (text, images, trademarks) is the property of Connect Link. Any reproduction is prohibited without prior written permission.",
 };
 
-export const LEGAL = { en };
+export const LEGAL = {
+  ...collect<LegalCopy>(import.meta.glob("./*/legal.tsx", { eager: true, import: "default" })),
+  en,
+};

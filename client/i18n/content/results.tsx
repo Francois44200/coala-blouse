@@ -1,3 +1,4 @@
+import { collect } from "../collect";
 import type { ReactNode } from "react";
 
 export type ResultsCopy = {
@@ -230,4 +231,7 @@ const en: ResultsCopy = {
   ],
 };
 
-export const RESULTS = { en };
+export const RESULTS = {
+  ...collect<ResultsCopy>(import.meta.glob("./*/results.tsx", { eager: true, import: "default" })),
+  en,
+};

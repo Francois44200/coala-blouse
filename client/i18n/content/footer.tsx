@@ -1,3 +1,4 @@
+import { collect } from "../collect";
 import type { ReactNode } from "react";
 
 export type FooterCopy = {
@@ -54,4 +55,7 @@ const en: FooterCopy = {
   patented: "Patented French innovation",
 };
 
-export const FOOTER = { en };
+export const FOOTER = {
+  ...collect<FooterCopy>(import.meta.glob("./*/footer.tsx", { eager: true, import: "default" })),
+  en,
+};

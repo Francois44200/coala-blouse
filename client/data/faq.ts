@@ -1,3 +1,4 @@
+import { collect } from "@/i18n/collect";
 export type FaqItem = { q: string; a: string };
 export type FaqCategory = { id: string; label: string; desc: string; items: FaqItem[] };
 
@@ -131,4 +132,7 @@ export const FAQ_DATA: FaqCategory[] = [
   },
 ];
 
-export const FAQ = { en: FAQ_DATA };
+export const FAQ = {
+  ...collect<FaqCategory[]>(import.meta.glob("../i18n/content/*/faqData.ts", { eager: true, import: "default" })),
+  en: FAQ_DATA,
+};

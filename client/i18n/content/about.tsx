@@ -1,3 +1,4 @@
+import { collect } from "../collect";
 import type { ReactNode } from "react";
 
 export type AboutCopy = {
@@ -36,4 +37,7 @@ const en: AboutCopy = {
   ctaHome: "Back to home →",
 };
 
-export const ABOUT = { en };
+export const ABOUT = {
+  ...collect<AboutCopy>(import.meta.glob("./*/about.tsx", { eager: true, import: "default" })),
+  en,
+};

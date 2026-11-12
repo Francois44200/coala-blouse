@@ -1,3 +1,4 @@
+import { collect } from "../collect";
 import type { ReactNode } from "react";
 
 export type HomeCopy = {
@@ -260,4 +261,7 @@ const en: HomeCopy = {
   },
 };
 
-export const HOME = { en };
+export const HOME = {
+  ...collect<HomeCopy>(import.meta.glob("./*/home.tsx", { eager: true, import: "default" })),
+  en,
+};

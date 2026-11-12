@@ -1,3 +1,4 @@
+import { collect } from "../collect";
 import type { ReactNode } from "react";
 
 type Step = { n: string; title: string; body: string };
@@ -307,4 +308,7 @@ const en: HowItWorksCopy = {
   },
 };
 
-export const HOW_IT_WORKS = { en };
+export const HOW_IT_WORKS = {
+  ...collect<HowItWorksCopy>(import.meta.glob("./*/howItWorks.tsx", { eager: true, import: "default" })),
+  en,
+};

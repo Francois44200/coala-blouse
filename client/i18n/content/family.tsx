@@ -1,3 +1,4 @@
+import { collect } from "../collect";
 import type { ReactNode } from "react";
 
 export type FamilyCopy = {
@@ -175,4 +176,7 @@ const en: FamilyCopy = {
   ],
 };
 
-export const FAMILY = { en };
+export const FAMILY = {
+  ...collect<FamilyCopy>(import.meta.glob("./*/family.tsx", { eager: true, import: "default" })),
+  en,
+};

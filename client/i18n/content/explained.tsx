@@ -1,3 +1,4 @@
+import { collect } from "../collect";
 import type { ReactNode } from "react";
 
 export type ExplainedCopy = {
@@ -22,4 +23,7 @@ const en: ExplainedCopy = {
   ctaHome: "Back to home →",
 };
 
-export const EXPLAINED = { en };
+export const EXPLAINED = {
+  ...collect<ExplainedCopy>(import.meta.glob("./*/explained.tsx", { eager: true, import: "default" })),
+  en,
+};

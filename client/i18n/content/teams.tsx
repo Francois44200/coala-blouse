@@ -1,3 +1,4 @@
+import { collect } from "../collect";
 import type { ReactNode } from "react";
 
 export type TeamsCopy = {
@@ -253,4 +254,7 @@ const en: TeamsCopy = {
   ],
 };
 
-export const TEAMS = { en };
+export const TEAMS = {
+  ...collect<TeamsCopy>(import.meta.glob("./*/teams.tsx", { eager: true, import: "default" })),
+  en,
+};

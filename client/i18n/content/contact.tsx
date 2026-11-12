@@ -1,3 +1,4 @@
+import { collect } from "../collect";
 import type { ReactNode } from "react";
 import { Link } from "@/i18n/Link";
 
@@ -84,4 +85,7 @@ const en: ContactCopy = {
   required: "* Required fields",
 };
 
-export const CONTACT = { en };
+export const CONTACT = {
+  ...collect<ContactCopy>(import.meta.glob("./*/contact.tsx", { eager: true, import: "default" })),
+  en,
+};
