@@ -38,4 +38,5 @@ COALA is worn by the caregiver — the family caregiver or care professional who
 - About Connect Link: https://coalawear.com/en/about
 
 ## Other languages
-The site is available in English, French, German, Spanish, Italian, Dutch, Portuguese, Polish, Danish, Finnish, Norwegian, Swedish, Hungarian, Romanian and Greek, under https://coalawear.com/{language-code}/ (e.g. /de/, /es/, /sv/). Full list of URLs: https://coalawear.com/sitemap.xml
+The site is available in English, German, Spanish, Italian, Dutch, Portuguese, Polish, Danish, Finnish, Norwegian, Swedish, Hungarian, Romanian and Greek, under https://coalawear.com/{language-code}/ (e.g. /de/, /es/, /sv/). Full list of URLs: https://coalawear.com/sitemap.xml
+French version: https://blousecoala.fr/

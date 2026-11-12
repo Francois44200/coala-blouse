@@ -22,7 +22,7 @@ import QuestionsSurCoala from "./pages/QuestionsSurCoala";
 import MentionsLegales from "./pages/MentionsLegales";
 import ExternalRedirect from "./components/ExternalRedirect";
 import NotFound from "./pages/NotFound";
-import { LOCALES } from "./i18n/locales";
+import { HOSTED_LOCALES } from "./i18n/locales";
 import { PAGE_KEYS, pathFor, localeFromPath, type PageKey } from "./i18n/routes";
 import { LocaleProvider } from "./i18n/LocaleContext";
 import { RootRedirect } from "./i18n/RootRedirect";
@@ -65,7 +65,7 @@ const App = () => (
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<RootRedirect />} />
-            {LOCALES.flatMap((locale) =>
+            {HOSTED_LOCALES.flatMap((locale) =>
               PAGE_KEYS.map((page) => {
                 const Page = PAGE_COMPONENTS[page];
                 return (

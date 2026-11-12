@@ -2,12 +2,12 @@ import { renderToString } from "react-dom/server";
 import { HelmetProvider, type HelmetServerState } from "react-helmet-async";
 import { Seo } from "@/components/coala/Seo";
 import { LocaleProvider } from "@/i18n/LocaleContext";
-import { LOCALES, type Locale } from "@/i18n/locales";
+import { FR_SITE_URL, HOSTED_LOCALES, type Locale } from "@/i18n/locales";
 import { INDEXABLE_PAGES, PAGE_KEYS, alternatesFor, pathFor, urlFor, type PageKey } from "@/i18n/routes";
 
 const PRIVACY_POLICY_URL = "https://shop.connectlink.fr/policies/privacy-policy";
 
-export const entries = LOCALES.flatMap((locale) =>
+export const entries = HOSTED_LOCALES.flatMap((locale) =>
   PAGE_KEYS.filter((page) => page !== "privacy").map((page) => ({ locale, page, path: pathFor(page, locale) })),
 );
 
@@ -29,7 +29,7 @@ export function renderHead(page: PageKey, locale: Locale) {
 
 export function sitemapXml(): string {
   const urls = INDEXABLE_PAGES.flatMap((page) =>
-    LOCALES.map((locale) => {
+    HOSTED_LOCALES.map((locale) => {
       const links = alternatesFor(page)
         .map((a) => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`)
         .join("\n");
@@ -44,5 +44,7 @@ ${urls.join("\n")}
 }
 
 export function netlifyRedirects(): string {
-  return LOCALES.map((locale) => `${pathFor("privacy", locale)}  ${PRIVACY_POLICY_URL}  301!`).join("\n") + "\n";
+  const privacy = HOSTED_LOCALES.map((locale) => `${pathFor("privacy", locale)}  ${PRIVACY_POLICY_URL}  301!`);
+  // French slugs are identical on blousecoala.fr.
+  return [...privacy, `/fr/*  ${FR_SITE_URL}/:splat  301!`].join("\n") + "\n";
 }

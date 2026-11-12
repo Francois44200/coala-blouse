@@ -1,5 +1,5 @@
 import { FAQ_DATA } from "@/data/faq";
-import { LOCALES, LOCALE_INFO, type Locale } from "@/i18n/locales";
+import { HOSTED_LOCALES, LOCALE_INFO, type Locale } from "@/i18n/locales";
 import { SITE_URL, urlFor, type PageKey } from "@/i18n/routes";
 
 export const DEFAULT_OG_IMAGE =
@@ -145,7 +145,7 @@ const website = {
   url: SITE_URL + "/",
   name: "COALA",
   publisher: { "@id": ORG_ID },
-  inLanguage: LOCALES.map((l) => LOCALE_INFO[l].htmlLang),
+  inLanguage: HOSTED_LOCALES.map((l) => LOCALE_INFO[l].htmlLang),
 };
 
 export function jsonLdFor(page: PageKey, locale: Locale) {

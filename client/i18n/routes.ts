@@ -1,4 +1,4 @@
-import { LOCALES, DEFAULT_LOCALE, isLocale, type Locale } from "./locales";
+import { LOCALES, DEFAULT_LOCALE, FR_SITE_URL, isHostedLocale, type Locale } from "./locales";
 
 export const SITE_URL = "https://coalawear.com";
 
@@ -108,11 +108,14 @@ export function pathFor(page: PageKey, locale: Locale): string {
   return page === "home" ? `/${locale}/` : `/${locale}/${SLUGS[locale][page]}`;
 }
 
-export const urlFor = (page: PageKey, locale: Locale) => SITE_URL + pathFor(page, locale);
+export function urlFor(page: PageKey, locale: Locale): string {
+  if (locale === "fr") return FR_SITE_URL + (page === "home" ? "/" : `/${SLUGS.fr[page]}`);
+  return SITE_URL + pathFor(page, locale);
+}
 
 export function localeFromPath(pathname: string): Locale {
   const first = pathname.split("/")[1];
-  return isLocale(first) ? first : DEFAULT_LOCALE;
+  return isHostedLocale(first) ? first : DEFAULT_LOCALE;
 }
 
 export function alternatesFor(page: PageKey) {

@@ -1226,6 +1226,10 @@
 .je-benefits-grid {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
 }
+.je-benefits-grid--2, .je-fam-product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.je-fam-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 14px; }
+.je-fam-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; color: var(--ink-2); line-height: 1.5; }
+@media (max-width: 720px) { .je-benefits-grid--2, .je-fam-product-grid { grid-template-columns: 1fr; } }
 .je-benefit-card {
   background: var(--surface); border: 1px solid var(--hair);
   border-radius: var(--r-lg); padding: 32px;

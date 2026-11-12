@@ -1,290 +1,377 @@
+import { useState, useEffect } from "react";
 import { Seo } from "@/components/coala/Seo";
 import { Link } from "@/i18n/Link";
-import { ChevronRight, Heart, Shield, Leaf, Users, CheckCircle2, ArrowRight } from "lucide-react";
+import { NavBar } from "@/components/coala/NavBar";
+import { Footer } from "@/components/coala/Footer";
 
-export default function JAideUnProche() {
-  const faqItems = [
-    {
-      q: "COALA convient-elle à mon proche ?",
-      a: "COALA est adaptée à toute personne nécessitant une aide au transfert, du XS au 4XL, valide ou semi-valide. Pour les pathologies spécifiques (escarres avancées, post-opératoire récent), demandez l'avis de l'équipe soignante.",
-    },
-    {
-      q: "Combien de temps dure une blouse ?",
-      a: "En usage domestique (1-2 transferts/jour) : 4-6 ans. En usage professionnel (10-15 transferts/jour) : 18-24 mois. Le tissu supporte le lavage en machine à 40°C avec séchage délicat.",
-    },
-    {
-      q: "Puis-je essayer avant d'acheter ?",
-      a: "Nous ne proposons pas de prêt gracieux. Le produit peut être retourné sous 14 jours s'il n'a pas été porté et reste en état neuf, après contrôle du retour.",
-    },
-  ];
+const SHOP_URL = "https://shop.connectlink.fr";
 
-  const benefits = [
-    {
-      icon: Shield,
-      title: "Sécurise le geste",
-      description: "Prises renforcées, points d'appui répartis, anti-glissement",
-    },
-    {
-      icon: Leaf,
-      title: "Respecte la personne",
-      description: "Tissu doux, port digne, vêtements gardés pendant le transfert",
-    },
-    {
-      icon: Heart,
-      title: "Préserve votre dos",
-      description: "Plus d'engagement du dos en flexion pour porter, plus de charge sur les épaules et les bras",
-    },
-    {
-      icon: Users,
-      title: "Maintient l'autonomie",
-      description: "La personne peut participer activement au mouvement",
-    },
-  ];
+const ArrowIcon = ({ className = "" }: { className?: string }) => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+);
+const CartIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M3 4h2l2.5 12.5a2 2 0 0 0 2 1.5h7.5a2 2 0 0 0 2-1.6L21 8H6" />
+    <circle cx="9" cy="21" r="1.4" /><circle cx="18" cy="21" r="1.4" />
+  </svg>
+);
+const PlusIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+);
+const MinusIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M5 12h14" /></svg>
+);
+const ShieldIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.5 8-8 9-4.5-1-8-4.5-8-9V6l8-3z" /></svg>
+);
+const LeafIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z" /><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" /></svg>
+);
+const HeartIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21C12 21 3 14 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 13-9 13z" /></svg>
+);
+const UsersIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2" /><circle cx="17" cy="9" r="2.6" /><path d="M3 20c1-3 3-4.5 6-4.5s5 1.5 6 4.5M15 20c.5-2 2-3 3.5-3s2.5 1 3 3" /></svg>
+);
+const CheckIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg>
+);
 
-  const stats = [
-    { value: "Le dos", label: "Plus d'engagement du dos en flexion pour porter." },
-    { value: "Les bras", label: "Plus de charge sur les épaules et les bras." },
-    { value: "À deux", label: "Le patient participe : on ne le porte plus, on l'accompagne." },
-  ];
+function useReveal() {
+  useEffect(() => {
+    const els = document.querySelectorAll(".c-reveal");
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("c-reveal--in"); }),
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+}
 
+function Hero() {
   return (
-    <>
-      <Seo page="family" />
-
-      <main className="min-h-screen bg-white">
-        {/* Hero Section */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 to-slate-100 py-20 md:py-32">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center">
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-2 text-sm font-medium text-blue-900">
-                <Heart className="h-4 w-4" />
-                Conçu pour les aidants familiaux
-              </div>
-              <h1 className="mb-6 text-4xl font-bold leading-tight text-slate-900 md:text-5xl lg:text-6xl">
-                J’aide un proche.{" "}<br />
-                <span className="text-blue-600">COALA m’aide.</span>
-              </h1>
-              <p className="mb-8 text-lg text-slate-600 md:text-xl">
-                Chaque jour, vous aidez votre proche au transfert. COALA accompagne ce geste pour soulager votre dos, sécuriser le mouvement et préserver la dignité.
-              </p>
-              <div className="flex flex-col justify-center gap-4 sm:flex-row">
-                <a
-                  href="https://shop.connectlink.fr"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3 font-medium text-white transition hover:bg-blue-700"
-                >
-                  Commander la blouse
-                  <ArrowRight className="h-4 w-4" />
-                </a>
-                <a
-                  href="#faq"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3 font-medium text-slate-900 transition hover:bg-slate-50"
-                >
-                  En savoir plus
-                  <ChevronRight className="h-4 w-4" />
-                </a>
-              </div>
+    <section className="je-hero">
+      <div className="c-container">
+        <div className="je-hero-grid">
+          <div className="c-reveal">
+            <p className="c-eyebrow"><span className="c-dot" />Parcours aidants · Conçu pour les aidants familiaux</p>
+            <h1 className="c-h-display je-hero-title">
+              J'aide un proche.<br /><em>COALA m'aide.</em>
+            </h1>
+            <p className="c-lede je-hero-lede">
+              Chaque jour, vous aidez votre proche au transfert. COALA accompagne ce geste pour soulager votre dos,
+              sécuriser le mouvement et préserver la dignité.
+            </p>
+            <div className="je-hero-ctas">
+              <a href={SHOP_URL} target="_blank" rel="noopener noreferrer" className="c-btn c-btn--primary c-btn--lg">
+                <CartIcon /> Commander la blouse
+              </a>
+              <Link page="contact" className="c-btn c-btn--secondary c-btn--lg">
+                Être conseillé·e avant achat
+              </Link>
+              <Link page="howItWorks" className="c-btn c-btn--ghost">
+                Voir comment ça marche <ArrowIcon className="c-arr" />
+              </Link>
+            </div>
+            <div className="je-hero-trust">
+              <span>Retour sous 14 jours</span>
+              <span className="je-sep">·</span>
+              <span>Support client humain</span>
+              <span className="je-sep">·</span>
+              <span>Tutoriels vidéo inclus</span>
             </div>
           </div>
-        </section>
 
-        {/* Benefits Grid */}
-        <section className="py-16 md:py-24">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <h2 className="mb-4 text-3xl font-bold text-slate-900">Pourquoi COALA ?</h2>
-            <p className="mb-12 text-lg text-slate-600">
-              Une solution pensée spécifiquement pour les aidants familiaux
-            </p>
-            <div className="grid gap-8 md:grid-cols-2">
-              {benefits.map((benefit, idx) => {
-                const Icon = benefit.icon;
-                return (
-                  <div key={idx} className="rounded-lg border border-slate-200 bg-white p-6 transition hover:shadow-md">
-                    <Icon className="mb-4 h-8 w-8 text-blue-600" />
-                    <h3 className="mb-2 font-semibold text-slate-900">{benefit.title}</h3>
-                    <p className="text-slate-600">{benefit.description}</p>
-                  </div>
-                );
-              })}
-            </div>
+          <div className="c-reveal je-hero-visual-wrap" style={{ transitionDelay: "120ms" }}>
+            <HeroVisual />
           </div>
-        </section>
+        </div>
+      </div>
+    </section>
+  );
+}
 
-        {/* How It Works */}
-        <section className="bg-slate-50 py-16 md:py-24">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <h2 className="mb-4 text-3xl font-bold text-slate-900">Comment ça marche ?</h2>
-            <p className="mb-12 text-lg text-slate-600">
-              Trois gestes simples pour accompagner le transfert en toute sécurité
-            </p>
-            <ol className="space-y-8">
-              {[
-                {
-                  num: "01",
-                  title: "Enfiler",
-                  desc: "Vous portez COALA comme une blouse classique. Mise en place rapide, en quelques secondes.",
-                },
-                {
-                  num: "02",
-                  title: "Saisir les zones de prise",
-                  desc: "Identifiez les poignées renforcées (épaules, taille, hanches). Position basse, dos droit.",
-                },
-                {
-                  num: "03",
-                  title: "Transférer",
-                  desc: "Guidez le mouvement sans forcer. Lit, fauteuil, sortie de salle de bain — le geste est fluide.",
-                },
-              ].map((step, idx) => (
-                <li key={idx} className="flex gap-6">
-                  <div className="flex-shrink-0">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-600 font-bold text-white">
-                      {step.num}
-                    </div>
-                  </div>
-                  <div>
-                    <h3 className="mb-2 font-semibold text-slate-900">{step.title}</h3>
-                    <p className="text-slate-600">{step.desc}</p>
-                  </div>
+function HeroVisual() {
+  return (
+    <div className="je-visual">
+      <div className="je-visual-stage">
+        <img
+          src="https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F513dfe4a239f4e3b9fd44a59bbeb753f"
+          alt="Aidante utilisant la blouse COALA lors d'un transfert"
+          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+        />
+        <div className="je-visual-card je-visual-card--top" aria-hidden="true">
+          <div className="je-visual-card-eyebrow">Préserve votre dos</div>
+          <div className="je-visual-card-claim">Plus de flexion du dos pour porter</div>
+          <div className="je-visual-card-desc">on ne le porte plus, on l'accompagne</div>
+        </div>
+        <div className="je-visual-card je-visual-card--bot" aria-hidden="true">
+          <div className="je-visual-card-eyebrow">Au quotidien</div>
+          <div style={{ display: "flex", gap: "8px", marginTop: "10px", flexWrap: "wrap" }}>
+            {["Lit", "Fauteuil", "Salle de bain"].map((t) => (
+              <span key={t} className="je-visual-pill">{t}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const BENEFITS = [
+  { icon: <ShieldIcon />, title: "Sécurise le geste", desc: "Prises renforcées, points d'appui répartis, anti-glissement." },
+  { icon: <LeafIcon />, title: "Respecte la personne", desc: "Tissu doux, port digne, vêtements gardés pendant le transfert." },
+  { icon: <HeartIcon />, title: "Préserve votre dos", desc: "Plus de flexion du dos pour porter, plus de charge sur les épaules et les bras." },
+  { icon: <UsersIcon />, title: "Maintient l'autonomie", desc: "Votre proche peut participer activement au mouvement." },
+];
+
+function Benefits() {
+  return (
+    <section className="c-section-pad-lg je-benefits">
+      <div className="c-container">
+        <div className="c-reveal" style={{ maxWidth: "640px", marginBottom: "56px" }}>
+          <p className="c-eyebrow"><span className="c-dot" />Pourquoi COALA ?</p>
+          <h2 className="c-h1" style={{ marginTop: 16 }}>
+            Une solution pensée<br />pour les <em>aidants familiaux</em>.
+          </h2>
+        </div>
+        <div className="je-benefits-grid je-benefits-grid--2">
+          {BENEFITS.map((b, i) => (
+            <article key={b.title} className="je-benefit-card c-reveal" style={{ transitionDelay: `${(i % 2) * 80}ms` }}>
+              <span className="je-benefit-icon">{b.icon}</span>
+              <h3 className="c-h3 je-benefit-title">{b.title}</h3>
+              <p className="je-benefit-desc">{b.desc}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const STEPS = [
+  { title: "Enfiler", desc: "Vous portez COALA comme une blouse classique. Mise en place rapide, en quelques secondes." },
+  // TODO-EN: confirm grip zones (shoulders, waist, hips) and posture wording with Connect Link.
+  { title: "Saisir les zones de prise", desc: "Votre proche saisit les poignées renforcées (épaules, taille, hanches). Vous restez en position basse, dos droit." },
+  { title: "Transférer", desc: "Guidez le mouvement sans forcer. Lit, fauteuil, sortie de salle de bain : le geste est fluide." },
+];
+
+function Steps() {
+  return (
+    <section className="c-section-pad je-technique">
+      <div className="c-container">
+        <div className="je-technique-grid">
+          <div className="c-reveal">
+            <p className="c-eyebrow"><span className="c-dot" />Comment ça marche ?</p>
+            <h2 className="c-h1" style={{ marginTop: 16 }}>
+              Trois gestes simples<br />pour un transfert <em>en sécurité</em>.
+            </h2>
+            <ol className="je-steps-list">
+              {STEPS.map((s, i) => (
+                <li key={s.title} className="je-step">
+                  <span className="je-step-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="je-step-text"><strong style={{ color: "var(--ink)", fontWeight: 500 }}>{s.title}.</strong> {s.desc}</span>
                 </li>
               ))}
             </ol>
           </div>
-        </section>
-
-        {/* Stats */}
-        <section className="py-16 md:py-24">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <h2 className="mb-12 text-center text-3xl font-bold text-slate-900">Ce que COALA change</h2>
-            <div className="grid gap-8 md:grid-cols-3">
-              {stats.map((stat, idx) => (
-                <div key={idx} className="text-center">
-                  <div className="mb-2 text-2xl font-bold text-blue-600 md:text-3xl">{stat.value}</div>
-                  <p className="text-slate-600">{stat.label}</p>
-                </div>
-              ))}
+          <div className="c-reveal je-technique-note" style={{ transitionDelay: "120ms" }}>
+            <div className="je-technique-note-inner">
+              <p className="je-technique-note-eyebrow">Ce que COALA change</p>
+              <ul className="je-steps-list" style={{ marginTop: 0 }}>
+                {[
+                  ["Le dos", "Plus de flexion du dos pour porter."],
+                  ["Les bras", "Plus de charge sur les épaules et les bras."],
+                  ["À deux", "Votre proche participe : on ne le porte plus, on l'accompagne."],
+                ].map(([k, v]) => (
+                  <li key={k} className="je-step">
+                    <span className="je-step-num">{k}</span>
+                    <span className="je-step-text">{v}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link page="howItWorks" className="c-btn c-btn--ghost" style={{ marginTop: "24px" }}>
+                Voir le mode d'emploi en 7 étapes <ArrowIcon className="c-arr" />
+              </Link>
             </div>
           </div>
-        </section>
+        </div>
+      </div>
+    </section>
+  );
+}
 
-        {/* Product Details */}
-        <section className="bg-slate-50 py-16 md:py-24">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <h2 className="mb-8 text-3xl font-bold text-slate-900">Le produit</h2>
-            <div className="grid gap-8 md:grid-cols-2">
-              <div>
-                <h3 className="mb-4 font-semibold text-slate-900">Spécifications</h3>
-                <ul className="space-y-3 text-slate-600">
-                  <li className="flex gap-3">
-                    <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-green-600" />
-                    <span>Polyester technique 215 g/m²</span>
-                  </li>
-                  <li className="flex gap-3">
-                    <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-green-600" />
-                    <span>4 zones de prise renforcées</span>
-                  </li>
-                  <li className="flex gap-3">
-                    <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-green-600" />
-                    <span>Tailles XS à 4XL</span>
-                  </li>
-                  <li className="flex gap-3">
-                    <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-green-600" />
-                    <span>Lavable à 40°C · séchage délicat</span>
-                  </li>
-                  <li className="flex gap-3">
-                    <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-green-600" />
-                    <span>Innovation française brevetée</span>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="mb-4 font-semibold text-slate-900">Engagements</h3>
-                <ul className="space-y-3 text-slate-600">
-                  <li className="flex gap-3">
-                    <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-green-600" />
-                    <span>Livraison France offerte</span>
-                  </li>
-                  <li className="flex gap-3">
-                    <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-green-600" />
-                    <span>Retour sous 14 jours, produit non porté</span>
-                  </li>
-                  <li className="flex gap-3">
-                    <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-green-600" />
-                    <span>Support client humain</span>
-                  </li>
-                  <li className="flex gap-3">
-                    <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-green-600" />
-                    <span>Tutoriels vidéo inclus</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
+const SPECS = [
+  "Polyester technique 215 g/m²",
+  "4 zones de prise renforcées",
+  "Tailles XS à 4XL",
+  "Lavable à 40°C · séchage délicat",
+  "Innovation française brevetée",
+];
+// TODO-EN: "Livraison France offerte" removed; restore once international shipping terms are set on Shopify.
+const COMMITMENTS = [
+  "Retour sous 14 jours, produit non porté",
+  "Support client humain",
+  "Tutoriels vidéo inclus",
+];
+
+function Product() {
+  return (
+    <section className="c-section-pad-lg je-benefits">
+      <div className="c-container">
+        <div className="c-reveal" style={{ maxWidth: "640px", marginBottom: "56px" }}>
+          <p className="c-eyebrow"><span className="c-dot" />Le produit</p>
+          <h2 className="c-h1" style={{ marginTop: 16 }}>
+            Une blouse simple,<br /><em>solide</em> et lavable.
+          </h2>
+        </div>
+        <div className="je-fam-product-grid">
+          {[
+            { title: "Spécifications", items: SPECS },
+            { title: "Engagements", items: COMMITMENTS },
+          ].map((col, i) => (
+            <article key={col.title} className="je-benefit-card c-reveal" style={{ transitionDelay: `${i * 80}ms` }}>
+              <h3 className="c-h3 je-benefit-title">{col.title}</h3>
+              <ul className="je-fam-list">
+                {col.items.map((item) => (
+                  <li key={item}><span className="je-benefit-icon" style={{ margin: 0 }}><CheckIcon /></span>{item}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const FAQ_ITEMS = [
+  {
+    q: "COALA convient-elle à mon proche ?",
+    a: "COALA est adaptée à toute personne nécessitant une aide au transfert, du XS au 4XL, valide ou semi-valide. Pour les pathologies spécifiques (escarres avancées, post-opératoire récent), demandez l'avis de l'équipe soignante.",
+  },
+  {
+    q: "Combien de temps dure une blouse ?",
+    a: "En usage domestique (1-2 transferts/jour) : 4-6 ans. En usage professionnel (10-15 transferts/jour) : 18-24 mois. Le tissu supporte le lavage en machine à 40°C avec séchage délicat.",
+  },
+  {
+    q: "Puis-je essayer avant d'acheter ?",
+    a: "Nous ne proposons pas de prêt gracieux. Le produit peut être retourné sous 14 jours s'il n'a pas été porté et reste en état neuf, après contrôle du retour.",
+  },
+];
+
+function Faq() {
+  const [openIdx, setOpenIdx] = useState<number | null>(null);
+  const toggle = (i: number) => setOpenIdx((prev) => (prev === i ? null : i));
+
+  return (
+    <section className="c-section-pad-lg je-faq" id="faq">
+      <div className="c-container">
+        <div className="je-faq-grid">
+          <div className="c-reveal je-faq-header">
+            <p className="c-eyebrow"><span className="c-dot" />Questions des aidants</p>
+            <h2 className="c-h1" style={{ marginTop: 16 }}>
+              Ce que nous demandent<br />les <em>familles</em>.
+            </h2>
+            <Link page="faq" className="c-btn c-btn--ghost" style={{ marginTop: "24px" }}>
+              Voir toutes les questions <ArrowIcon className="c-arr" />
+            </Link>
           </div>
-        </section>
-
-        {/* FAQ */}
-        <section id="faq" className="py-16 md:py-24">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <h2 className="mb-12 text-3xl font-bold text-slate-900">Questions fréquentes</h2>
-            <div className="space-y-6">
-              {faqItems.map((item, idx) => (
-                <details key={idx} className="group rounded-lg border border-slate-200 p-6">
-                  <summary className="flex cursor-pointer items-center justify-between font-semibold text-slate-900">
-                    {item.q}
-                    <span className="transition group-open:rotate-180">
-                      <ChevronRight className="h-5 w-5 text-slate-600" />
+          <div className="je-faq-list c-reveal" style={{ transitionDelay: "100ms" }}>
+            {FAQ_ITEMS.map((item, i) => {
+              const isOpen = openIdx === i;
+              const btnId = `ja-faq-btn-${i}`;
+              const panelId = `ja-faq-panel-${i}`;
+              return (
+                <div key={item.q} className="fq-item">
+                  <button id={btnId} className="fq-item-btn" aria-expanded={isOpen} aria-controls={panelId} onClick={() => toggle(i)}>
+                    <span>{item.q}</span>
+                    <span className={`fq-item-icon${isOpen ? " fq-item-icon--open" : ""}`}>
+                      {isOpen ? <MinusIcon /> : <PlusIcon />}
                     </span>
-                  </summary>
-                  <p className="mt-4 text-slate-600">{item.a}</p>
-                </details>
-              ))}
-            </div>
+                  </button>
+                  <div id={panelId} role="region" aria-labelledby={btnId} className={`fq-item-answer${isOpen ? " fq-item-answer--open" : ""}`}>
+                    <p>{item.a}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
-        </section>
+        </div>
+      </div>
+    </section>
+  );
+}
 
-        {/* CTA Section */}
-        <section className="bg-gradient-to-br from-blue-600 to-blue-700 py-16 md:py-24">
-          <div className="mx-auto max-w-2xl px-4 text-center sm:px-6 lg:px-8">
-            <h2 className="mb-4 text-3xl font-bold text-white md:text-4xl">Prêt à essayer COALA ?</h2>
-            <p className="mb-8 text-lg text-blue-100">
-              Livraison gratuite. Retour possible sous 14 jours si le produit n'a pas été porté.
-            </p>
-            <a
-              href="https://shop.connectlink.fr"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-8 py-3 font-semibold text-blue-600 transition hover:bg-blue-50"
-            >
-              Commander maintenant
-              <ArrowRight className="h-4 w-4" />
+function FinalCta() {
+  return (
+    <section className="je-final-cta">
+      <div className="c-container">
+        <div className="je-final-cta-inner c-reveal">
+          <p className="c-eyebrow je-final-cta-eyebrow"><span className="c-dot" />Prêt à essayer COALA ?</p>
+          <h2 className="c-h1 je-final-cta-title">
+            Accompagnez votre proche,<br /><em>préservez votre dos</em>.
+          </h2>
+          <p className="je-final-cta-sub">
+            Retour possible sous 14 jours si le produit n'a pas été porté · Besoin de conseil ? contact@connectlink.fr
+          </p>
+          <div className="je-final-cta-btns">
+            <a href={SHOP_URL} target="_blank" rel="noopener noreferrer" className="c-btn c-btn--accent c-btn--lg">
+              <CartIcon /> Commander la blouse
             </a>
-            <p className="mt-6 text-sm text-blue-100">
-              Besoin de conseil ? Écrivez-nous : <a href="mailto:contact@connectlink.fr" className="underline text-blue-200">contact@connectlink.fr</a>
-            </p>
+            <Link page="contact" className="c-btn je-btn-outline c-btn--lg">
+              Nous écrire
+            </Link>
           </div>
-        </section>
+        </div>
+      </div>
+    </section>
+  );
+}
 
-        {/* Liens internes contextuels */}
-        <nav aria-label="Pages liées" className="py-12 bg-white border-t border-slate-100">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <p className="mb-6 text-sm font-medium uppercase tracking-widest text-slate-400">Pour aller plus loin</p>
-            <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
-              <Link page="product" className="flex flex-col gap-1 rounded-lg border border-slate-200 p-4 hover:border-blue-300 hover:bg-blue-50 transition">
-                <span className="text-xs text-slate-400 uppercase tracking-wide">Le produit</span>
-                <span className="font-medium text-slate-900">Fiche technique COALA →</span>
-              </Link>
-              <Link page="howItWorks" className="flex flex-col gap-1 rounded-lg border border-slate-200 p-4 hover:border-blue-300 hover:bg-blue-50 transition">
-                <span className="text-xs text-slate-400 uppercase tracking-wide">Guide</span>
-                <span className="font-medium text-slate-900">Mode d’emploi en 7 étapes →</span>
-              </Link>
-              <Link page="faq" className="flex flex-col gap-1 rounded-lg border border-slate-200 p-4 hover:border-blue-300 hover:bg-blue-50 transition">
-                <span className="text-xs text-slate-400 uppercase tracking-wide">Questions</span>
-                <span className="font-medium text-slate-900">FAQ complète →</span>
-              </Link>
+function CrossLink() {
+  const items = [
+    { eyebrow: "Le produit", title: "Fiche technique COALA", page: "product" as const },
+    { eyebrow: "Guide", title: "Mode d'emploi en 7 étapes", page: "howItWorks" as const },
+    { eyebrow: "Questions", title: "FAQ complète", page: "faq" as const },
+  ];
+  return (
+    <section className="fp-crosslink">
+      <div className="fp-crosslink-grid">
+        {items.map((item, i) => (
+          <Link key={item.page} page={item.page} className="fp-crosslink-card c-reveal" style={{ transitionDelay: `${i * 60}ms` }}>
+            <div>
+              <div className="fp-crosslink-eyebrow">{item.eyebrow}</div>
+              <div className="fp-crosslink-title">{item.title}</div>
             </div>
-          </div>
-        </nav>
+            <div className="fp-crosslink-arrow" aria-hidden="true">
+              <ArrowIcon className="c-arr" />
+            </div>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default function JAideUnProche() {
+  useReveal();
+
+  return (
+    <div className="coala-page">
+      <Seo page="family" />
+      <NavBar />
+      <main>
+        <Hero />
+        <Benefits />
+        <Steps />
+        <Product />
+        <Faq />
+        <FinalCta />
+        <CrossLink />
       </main>
-    </>
+      <Footer />
+    </div>
   );
 }

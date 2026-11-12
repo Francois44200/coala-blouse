@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useLocale } from "@/i18n/LocaleContext";
 import { LOCALES, LOCALE_INFO } from "@/i18n/locales";
-import { pathFor } from "@/i18n/routes";
+import { pathFor, urlFor } from "@/i18n/routes";
 import { rememberLocale } from "@/i18n/RootRedirect";
 
 export function LanguageSwitcher() {
@@ -22,21 +22,30 @@ export function LanguageSwitcher() {
         <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" className="c-lang__chevron" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" sideOffset={8} className="c-lang__menu">
-        {LOCALES.map((l) => (
-          <DropdownMenuItem key={l} asChild className="c-lang__item">
-            <Link
-              to={pathFor(page ?? "home", l)}
-              hrefLang={l}
-              lang={LOCALE_INFO[l].htmlLang}
-              aria-current={l === locale ? "true" : undefined}
-              onClick={() => rememberLocale(l)}
-            >
+        {LOCALES.map((l) => {
+          const label = (
+            <>
               <span className="c-lang__code">{l.toUpperCase()}</span>
               <span className="c-lang__name">{LOCALE_INFO[l].name}</span>
               {l === locale && <Check size={14} aria-hidden="true" className="c-lang__check" />}
-            </Link>
-          </DropdownMenuItem>
-        ))}
+            </>
+          );
+          const common = {
+            hrefLang: l,
+            lang: LOCALE_INFO[l].htmlLang,
+            "aria-current": l === locale ? ("true" as const) : undefined,
+            onClick: () => rememberLocale(l),
+          };
+          return (
+            <DropdownMenuItem key={l} asChild className="c-lang__item">
+              {l === "fr" ? (
+                <a href={urlFor(page ?? "home", l)} {...common}>{label}</a>
+              ) : (
+                <Link to={pathFor(page ?? "home", l)} {...common}>{label}</Link>
+              )}
+            </DropdownMenuItem>
+          );
+        })}
       </DropdownMenuContent>
     </DropdownMenu>
   );

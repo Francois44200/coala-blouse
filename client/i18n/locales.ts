@@ -4,6 +4,14 @@ export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = "en";
 
+// French is served by the original site, not by coalawear.com.
+export const FR_SITE_URL = "https://blousecoala.fr";
+
+export const HOSTED_LOCALES = LOCALES.filter((l) => l !== "fr");
+
+export const isHostedLocale = (value: string | undefined | null): value is Locale =>
+  !!value && value !== "fr" && (LOCALES as readonly string[]).includes(value);
+
 export const LOCALE_COOKIE = "coala_lang";
 
 type LocaleInfo = {
