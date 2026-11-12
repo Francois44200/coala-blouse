@@ -29,6 +29,11 @@ const META: Record<PageKey, Partial<Record<Locale, Meta>>> = {
     },
   },
   product: {
+    en: {
+      title: "COALA transfer garment for caregivers | Connect Link",
+      description:
+        "COALA is a textile transfer garment worn by caregivers, with four grip areas and an exoskeleton that protects your back. From 129 €, sizes XS to 4XL.",
+    },
     fr: {
       title: "La blouse COALA – Aide textile au transfert",
       description:
@@ -36,6 +41,11 @@ const META: Record<PageKey, Partial<Record<Locale, Meta>>> = {
     },
   },
   family: {
+    en: {
+      title: "I care for a loved one | COALA transfer garment",
+      description:
+        "Caring for a loved one every day? COALA, worn by you, makes transfers more stable and less effortful, protecting your back and their dignity.",
+    },
     fr: {
       title: "J'aide un proche – Blouse COALA pour les aidants",
       description:
@@ -43,6 +53,11 @@ const META: Record<PageKey, Partial<Record<Locale, Meta>>> = {
     },
   },
   teams: {
+    en: {
+      title: "COALA for care teams | Transfer garment for professionals",
+      description:
+        "Equip your care team with COALA, the transfer garment that helps prevent MSDs, makes transfers safer and encourages patient participation.",
+    },
     fr: {
       title: "J'équipe une équipe – COALA pour les professionnels",
       description:
@@ -50,6 +65,11 @@ const META: Record<PageKey, Partial<Record<Locale, Meta>>> = {
     },
   },
   howItWorks: {
+    en: {
+      title: "How COALA works: transfer garment user guide",
+      description:
+        "Step-by-step guide to putting on and taking off the COALA transfer garment, plus handle grips, verbal cues, caregiver posture and washing instructions.",
+    },
     fr: {
       title: "Comment ça marche – Utiliser la blouse COALA",
       description:
@@ -57,6 +77,11 @@ const META: Record<PageKey, Partial<Record<Locale, Meta>>> = {
     },
   },
   results: {
+    en: {
+      title: "COALA results and awards: feedback from the field",
+      description:
+        "Testimonials, field results, awards and partners for COALA, the transfer garment worn by family caregivers and care professionals.",
+    },
     fr: {
       title: "Preuves et résultats – Retours terrain sur COALA",
       description:
@@ -64,6 +89,11 @@ const META: Record<PageKey, Partial<Record<Locale, Meta>>> = {
     },
   },
   explained: {
+    en: {
+      title: "COALA explained: what the garment does and does not do",
+      description:
+        "COALA is not a patient hoist. What the transfer garment does, its limits and the situations it suits, explained simply.",
+    },
     fr: {
       title: "COALA, concrètement : ce que la blouse fait et ne fait pas",
       description:
@@ -71,6 +101,11 @@ const META: Record<PageKey, Partial<Record<Locale, Meta>>> = {
     },
   },
   faq: {
+    en: {
+      title: "FAQ: COALA transfer garment questions answered",
+      description:
+        "Sizing, washing, use and team orders: clear answers about the COALA transfer garment for family caregivers and care professionals.",
+    },
     fr: {
       title: "FAQ – Questions fréquentes sur la blouse COALA",
       description:
@@ -78,6 +113,11 @@ const META: Record<PageKey, Partial<Record<Locale, Meta>>> = {
     },
   },
   about: {
+    en: {
+      title: "About Connect Link, the company behind COALA",
+      description:
+        "Connect Link, founded in 2022 at Eurasanté (Loos, France), designs the COALA transfer garment to reduce the risks linked to transfers.",
+    },
     fr: {
       title: "À propos – Connect Link, créateur de la blouse COALA",
       description:
@@ -85,6 +125,11 @@ const META: Record<PageKey, Partial<Record<Locale, Meta>>> = {
     },
   },
   contact: {
+    en: {
+      title: "Contact us | COALA transfer garment",
+      description:
+        "Questions about the COALA transfer garment? Contact the Connect Link team, whether you are a family caregiver or a care professional.",
+    },
     fr: {
       title: "Contact – Blouse COALA",
       description:
@@ -92,6 +137,11 @@ const META: Record<PageKey, Partial<Record<Locale, Meta>>> = {
     },
   },
   quote: {
+    en: {
+      title: "Request a quote | COALA transfer garment for care teams",
+      description:
+        "Care homes, home care services, healthcare facilities: request a quote to equip your teams with the COALA transfer garment.",
+    },
     fr: {
       title: "Demander un devis – Blouse COALA pour les structures",
       description:
@@ -99,12 +149,22 @@ const META: Record<PageKey, Partial<Record<Locale, Meta>>> = {
     },
   },
   legal: {
+    en: {
+      title: "Legal notice | COALA",
+      description:
+        "Legal notice for coalawear.com, published by Connect Link SAS (Loos, France). Hosted by Netlify.",
+    },
     fr: {
       title: "Mentions légales – Blouse COALA",
       description: "Mentions légales du site coalawear.com, édité par Connect Link.",
     },
   },
   privacy: {
+    en: {
+      title: "Privacy policy | COALA",
+      description:
+        "Privacy policy for coalawear.com, published by Connect Link SAS (Loos, France).",
+    },
     fr: {
       title: "Politique de confidentialité – Blouse COALA",
       description: "Politique de confidentialité du site coalawear.com, édité par Connect Link.",

@@ -3,6 +3,8 @@ import { Seo } from "@/components/coala/Seo";
 import { Link } from "@/i18n/Link";
 import { NavBar } from "@/components/coala/NavBar";
 import { Footer } from "@/components/coala/Footer";
+import { useCopy } from "@/i18n/useCopy";
+import { RESULTS } from "@/i18n/content/results";
 
 /* ── Icons ── */
 const ArrowIcon = ({ className = "" }: { className?: string }) => (
@@ -40,127 +42,24 @@ function useReveal() {
   }, []);
 }
 
-/* ── Data ── */
-const STATS = [
-  { value: "95%", label: "d'impact sur la santé et les condition de travail", source: "Étude ARACT 2026 sur 48 soignants" },
-  { value: "65%", label: "Des patients sont compatibles avec COALA pour des transferts ou des manoeuvres au lit", source: "Étude Connect Link 2024 sur 95 patients" },
-  { value: "0", label: "Évènements indésirables remontées depuis Novembre 2024", source: "Suivi client Connect Link et étude ARACT 2026" },
-  { value: "665", label: "Patients adressés avec COALA lors de l'étude d'impact ARACT 2026", source: "Étude ARACT 2026" },
-];
 
-const TESTIMONIALS = [
-  {
-    quote: "Je m'occupe de mon mari depuis quatre ans. La première fois que j'ai utilisé COALA pour le transfert lit-fauteuil, j'ai compris que je n'avais pas besoin de devenir kiné. Juste d'un outil pensé pour mon corps à moi.",
-    name: "Hélène M.",
-    role: "Aidante familiale",
-    location: "Nantes",
-    type: "aidant",
-    rating: 5,
-  },
-  {
-    quote: "On a équipé nos 12 auxiliaires de vie avec COALA il y a 8 mois. Les arrêts ont baissé de moitié. C'est la seule chose qu'on ait changée dans nos pratiques cette année-là.",
-    name: "Isabelle R.",
-    role: "Responsable SAAD",
-    location: "Lyon",
-    type: "pro",
-    rating: 5,
-  },
-  {
-    quote: "Ma mère est lourde et je faisais les transferts seul. Je ne voulais pas la mettre en EHPAD. COALA m'a donné 2 ans de plus à domicile qu'on n'espérait pas.",
-    name: "Patrick D.",
-    role: "Fils aidant",
-    location: "Bordeaux",
-    type: "aidant",
-    rating: 5,
-  },
-  {
-    quote: "La formation incluse est ce qui fait la différence. En 60 minutes, mes équipes ont compris le geste. On a pas eu un seul incident de transfert depuis le déploiement.",
-    name: "Dr. Arnaud V.",
-    role: "Médecin coordonnateur, EHPAD",
-    location: "Hauts-de-France",
-    type: "pro",
-    rating: 5,
-  },
-  {
-    quote: "Honnêtement, j'étais sceptique. Une blouse pour ça ? Mais après la première semaine, je ne m'imagine plus travailler sans elle. La sensation de prise est vraiment différente.",
-    name: "Sylvie T.",
-    role: "Aide à domicile, ADMR",
-    location: "Bretagne",
-    type: "pro",
-    rating: 5,
-  },
-  {
-    quote: "J'ai 71 ans et j'aide mon mari handicapé. J'avais peur de me blesser le dos. Avec COALA, j'ai l'impression que le poids est réparti différemment. C'est difficile à expliquer mais c'est très efficace.",
-    name: "Monique L.",
-    role: "Aidante familiale",
-    location: "Toulouse",
-    type: "aidant",
-    rating: 5,
-  },
-  {
-    quote: "On l'a intégré dans notre protocole d'accueil. Chaque nouvel intervenant reçoit sa blouse dès le premier jour. C'est un véritable EPI pour nos intervenantes.",
-    name: "Claire B.",
-    role: "Directrice, Service de Soins à Domicile",
-    location: "Strasbourg",
-    type: "pro",
-    rating: 5,
-  },
-  {
-    quote: "Ça a changé ma relation avec mon père. Avant les transferts, j'étais stressée, lui aussi. Maintenant on fait ça plus sereinement. Ce petit détail a changé beaucoup de choses.",
-    name: "Amina K.",
-    role: "Fille aidante",
-    location: "Paris",
-    type: "aidant",
-    rating: 5,
-  },
-  {
-    quote: "On a 3 sites en Bretagne, 60 blouses déployées. Les retours terrain sont unanimes. Le geste est plus précis, les accidents de travail lié aux manutentions ont pratiquement disparu.",
-    name: "François L.",
-    role: "Directeur EHPAD, groupe mutualiste",
-    location: "Pays de la Loire",
-    type: "pro",
-    rating: 5,
-  },
-];
-
-const CASE_STUDIES = [
-  {
-    tag: "Établissement · SOIN à DOMICILE",
-    title: "10 aides soignantes formées, aucun arrêt en 18 mois",
-    body: "Un groupe hospitalier du Nord a déployé COALA sur l'ensemble de son SSIAD et de son HAD après un essai terrain de 6 semaines avec 4 professionnelles volontaires. Résultat : 0 arrêt lombaire sur la période post-déploiement, contre 3 sur la même période l'année précédente.",
-    metrics: [
-      { v: "0", l: "Arrêts TMS et lombaires" },
-      { v: "18 mois", l: "de recul sur la cohorte" },
-      { v: "10", l: "Soignants équipés et formés" },
-    ],
-  },
-  {
-    tag: "Aidant familial · domicile",
-    title: "2 ans de maintien à domicile supplémentaires pour une famille du Bordelais",
-    body: "Patrick D. aidait seul son père de 87 kg. Les transferts quotidiens lit-fauteuil devenaient physiquement impossibles. Après introduction de COALA et un appel avec l'ergothérapeute Connect Link, il a pu poursuivre l'aide à domicile sans recours à l'EHPAD pendant 26 mois supplémentaires.",
-    metrics: [
-      { v: "+26", l: "Mois à domicile" },
-      { v: "1", l: "Aidant seul" },
-      { v: "87 kg", l: "Personne aidée" },
-    ],
-  },
-];
+/* ── Data (copy lives in @/i18n/content/results) ── */
+const HERO_IMAGE =
+  "https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F513dfe4a239f4e3b9fd44a59bbeb753f";
+const TRUST_LOGOS = ["ADMR", "Adiaph", "Croix-Rouge française", "Synerpa", "Fehap", "AD-PA"];
+const CROSSLINK_PAGES = ["product", "quote", "faq"] as const;
 
 /* ── Hero ── */
 function Hero() {
+  const t = useCopy(RESULTS).hero;
   return (
     <section className="pr-hero">
       <div className="c-container">
         <div className="pr-hero-grid">
           <div className="pr-hero-inner c-reveal">
-            <p className="c-eyebrow"><span className="c-dot" />Preuves &amp; témoignages</p>
-            <h1 className="c-h-display pr-hero-title">
-              Ce que disent<br />celles et ceux<br />qui <em>l'utilisent</em>.
-            </h1>
-            <p className="c-lede pr-hero-lede">
-              Des aidants familiaux, des auxiliaires de vie, des directeurs d'établissements.
-              Des témoignages réels, des chiffres mesurés sur le terrain.
-            </p>
+            <p className="c-eyebrow"><span className="c-dot" />{t.eyebrow}</p>
+            <h1 className="c-h-display pr-hero-title">{t.title}</h1>
+            <p className="c-lede pr-hero-lede">{t.lede}</p>
             <div className="pr-hero-ctas">
               <a
                 href="https://shop.connectlink.fr"
@@ -168,21 +67,16 @@ function Hero() {
                 rel="noopener noreferrer"
                 className="c-btn c-btn--primary c-btn--lg"
               >
-                <CartIcon /> Commander la blouse
+                <CartIcon /> {t.ctaOrder}
               </a>
-              <a href="#temoignages" className="c-btn c-btn--ghost">
-                Lire les témoignages <ArrowIcon className="c-arr" />
+              <a href="#testimonials" className="c-btn c-btn--ghost">
+                {t.ctaTestimonials} <ArrowIcon className="c-arr" />
               </a>
             </div>
           </div>
 
           <div className="pr-hero-media c-reveal" style={{ transitionDelay: "120ms" }}>
-            <img
-              src="https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F513dfe4a239f4e3b9fd44a59bbeb753f"
-              alt="Aidante utilisant la blouse COALA lors d'un transfert"
-              loading="lazy"
-              decoding="async"
-            />
+            <img src={HERO_IMAGE} alt={t.imageAlt} loading="lazy" decoding="async" />
           </div>
         </div>
       </div>
@@ -192,11 +86,12 @@ function Hero() {
 
 /* ── Stats bar ── */
 function Stats() {
+  const stats = useCopy(RESULTS).stats;
   return (
     <section className="pr-stats">
       <div className="c-container">
         <div className="pr-stats-grid">
-          {STATS.map((s, i) => (
+          {stats.map((s, i) => (
             <div key={i} className="pr-stat c-reveal" style={{ transitionDelay: `${i * 60}ms` }}>
               <div className="pr-stat-value">{s.value}</div>
               <div className="pr-stat-label">{s.label}</div>
@@ -211,19 +106,16 @@ function Stats() {
 
 /* ── Pull quote ── */
 function PullQuote() {
+  const t = useCopy(RESULTS).pullQuote;
   return (
     <section className="pr-pull c-section-pad">
       <div className="c-container">
         <figure className="pr-pull-figure c-reveal">
           <QuoteIcon />
-          <blockquote className="pr-pull-text">
-            On m'avait dit que c'était une aide de confort. Ce n'est pas ça.
-            C'est une aide à la sécurité — pour la personne aidée et pour l'aidant.
-            La différence, je l'ai mesurée.
-          </blockquote>
+          <blockquote className="pr-pull-text">{t.text}</blockquote>
           <figcaption>
-            <div className="pr-pull-name">Dr. Arnaud V.</div>
-            <div className="pr-pull-role">Médecin coordonnateur · EHPAD Associatif · Hauts-de-France</div>
+            <div className="pr-pull-name">{t.name}</div>
+            <div className="pr-pull-role">{t.role}</div>
           </figcaption>
         </figure>
       </div>
@@ -233,33 +125,32 @@ function PullQuote() {
 
 /* ── Testimonials grid ── */
 function TestimonialsGrid() {
+  const t = useCopy(RESULTS).testimonials;
   return (
-    <section className="c-section-pad-lg" id="temoignages">
+    <section className="c-section-pad-lg" id="testimonials">
       <div className="c-container">
         <div className="c-reveal" style={{ maxWidth: "640px", marginBottom: "56px" }}>
-          <p className="c-eyebrow"><span className="c-dot" />Témoignages</p>
-          <h2 className="c-h1" style={{ marginTop: 16 }}>
-            Ils ont essayé.<br />Voilà ce qu'ils <em>en disent</em>.
-          </h2>
+          <p className="c-eyebrow"><span className="c-dot" />{t.eyebrow}</p>
+          <h2 className="c-h1" style={{ marginTop: 16 }}>{t.title}</h2>
         </div>
         <div className="pr-testi-grid">
-          {TESTIMONIALS.map((t, i) => (
+          {t.items.map((item, i) => (
             <article key={i} className="pr-testi-card c-reveal" style={{ transitionDelay: `${Math.floor(i / 3) * 80}ms` }}>
               <div className="pr-testi-type">
-                <span className={`pr-testi-badge${t.type === "pro" ? " pr-testi-badge--pro" : ""}`}>
-                  {t.type === "pro" ? "Professionnel" : "Aidant familial"}
+                <span className={`pr-testi-badge${item.type === "pro" ? " pr-testi-badge--pro" : ""}`}>
+                  {item.type === "pro" ? t.badgePro : t.badgeFamily}
                 </span>
-                <span className="pr-testi-stars" aria-label={`${t.rating} étoiles sur 5`}>
-                  {Array.from({ length: t.rating }).map((_, j) => <StarIcon key={j} />)}
+                <span className="pr-testi-stars" aria-label={t.ratingLabel(item.rating)}>
+                  {Array.from({ length: item.rating }).map((_, j) => <StarIcon key={j} />)}
                 </span>
               </div>
               <blockquote className="pr-testi-quote">
                 <QuoteIcon />
-                <p>{t.quote}</p>
+                <p>{item.quote}</p>
               </blockquote>
               <footer className="pr-testi-footer">
-                <div className="pr-testi-name">{t.name}</div>
-                <div className="pr-testi-meta">{t.role} · {t.location}</div>
+                <div className="pr-testi-name">{item.name}</div>
+                <div className="pr-testi-meta">{item.role} · {item.location}</div>
               </footer>
             </article>
           ))}
@@ -271,17 +162,16 @@ function TestimonialsGrid() {
 
 /* ── Case studies ── */
 function CaseStudies() {
+  const t = useCopy(RESULTS).cases;
   return (
     <section className="c-section-pad-lg pr-cases">
       <div className="c-container">
         <div className="c-reveal" style={{ maxWidth: "640px", marginBottom: "56px" }}>
-          <p className="c-eyebrow"><span className="c-dot" />Études de cas terrain</p>
-          <h2 className="c-h1" style={{ marginTop: 16 }}>
-            Des résultats<br /><em>mesurés</em>, pas estimés.
-          </h2>
+          <p className="c-eyebrow"><span className="c-dot" />{t.eyebrow}</p>
+          <h2 className="c-h1" style={{ marginTop: 16 }}>{t.title}</h2>
         </div>
         <div className="pr-cases-grid">
-          {CASE_STUDIES.map((c, i) => (
+          {t.items.map((c, i) => (
             <article key={i} className="pr-case-card c-reveal" style={{ transitionDelay: `${i * 80}ms` }}>
               <div className="pr-case-tag">{c.tag}</div>
               <h3 className="c-h3 pr-case-title">{c.title}</h3>
@@ -302,21 +192,29 @@ function CaseStudies() {
   );
 }
 
-/* ── Trust logos placeholder ── */
+/* ── Trust logos + awards ── */
 function TrustBar() {
-  const logos = ["ADMR", "Adiaph", "Croix-Rouge française", "Synerpa", "Fehap", "AD-PA"];
+  const t = useCopy(RESULTS).trust;
   return (
     <section className="pr-trust">
       <div className="c-container">
         <div className="c-reveal">
-          <p className="pr-trust-label">Utilisé par des structures qui font confiance à COALA</p>
-          <div className="pr-trust-logos" aria-label="Partenaires et structures utilisatrices">
-            {logos.map((l) => (
+          <p className="pr-trust-label">{t.label}</p>
+          <div className="pr-trust-logos" aria-label={t.ariaLabel}>
+            {TRUST_LOGOS.map((l) => (
               <div key={l} className="pr-trust-logo" aria-label={l}>
                 <span>{l}</span>
               </div>
             ))}
           </div>
+          <p className="pr-trust-label" style={{ marginTop: 40 }}>{t.awardsLabel}</p>
+          <ul className="pr-trust-logos" aria-label={t.awardsAriaLabel} role="list" style={{ listStyle: "none", padding: 0, margin: 0 }}>
+            {t.awards.map((name) => (
+              <li key={name} className="pr-trust-logo" style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", color: "var(--ink-2)" }}>
+                {name}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
@@ -325,20 +223,16 @@ function TrustBar() {
 
 /* ── Final CTA ── */
 function FinalCta() {
+  const t = useCopy(RESULTS).finalCta;
   return (
     <section className="pr-final-cta c-section-pad">
       <div className="c-container">
         <div className="pr-final-cta-inner c-reveal">
           <p className="c-eyebrow" style={{ justifyContent: "center" }}>
-            <span className="c-dot" />Prêt à essayer ?
+            <span className="c-dot" />{t.eyebrow}
           </p>
-          <h2 className="c-h1 pr-final-cta-title">
-            14 jours pour vous faire<br />votre propre <em>avis</em>.
-          </h2>
-          <p className="c-lede pr-final-cta-lede">
-            Retour possible sous 14 jours si le produit n'a pas été porté.
-            Livraison 48h, formation au déploiement.
-          </p>
+          <h2 className="c-h1 pr-final-cta-title">{t.title}</h2>
+          <p className="c-lede pr-final-cta-lede">{t.lede}</p>
           <div className="pr-final-cta-btns">
             <a
               href="https://shop.connectlink.fr"
@@ -346,10 +240,10 @@ function FinalCta() {
               rel="noopener noreferrer"
               className="c-btn c-btn--primary c-btn--lg"
             >
-              <CartIcon /> Commander · dès 129 €
+              <CartIcon /> {t.ctaOrder}
             </a>
             <Link page="quote" className="c-btn c-btn--secondary c-btn--lg">
-              Devis établissement
+              {t.ctaQuote}
             </Link>
           </div>
         </div>
@@ -360,16 +254,12 @@ function FinalCta() {
 
 /* ── CrossLink ── */
 function CrossLink() {
-  const items = [
-    { eyebrow: "La blouse en détail", title: "Fiche produit complète", page: "product" as const },
-    { eyebrow: "Vous équipez une équipe ?", title: "Devis pros sous 48h", page: "quote" as const },
-    { eyebrow: "Des questions ?", title: "FAQ complète", page: "faq" as const },
-  ];
+  const items = useCopy(RESULTS).crossLinks;
   return (
     <section className="fp-crosslink">
       <div className="fp-crosslink-grid">
         {items.map((item, i) => (
-          <Link key={i} page={item.page} className="fp-crosslink-card c-reveal" style={{ transitionDelay: `${i * 60}ms` }}>
+          <Link key={i} page={CROSSLINK_PAGES[i]} className="fp-crosslink-card c-reveal" style={{ transitionDelay: `${i * 60}ms` }}>
             <div>
               <div className="fp-crosslink-eyebrow">{item.eyebrow}</div>
               <div className="fp-crosslink-title">{item.title}</div>

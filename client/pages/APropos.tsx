@@ -2,41 +2,41 @@ import { Seo } from "@/components/coala/Seo";
 import { Link } from "@/i18n/Link";
 import { NavBar } from "@/components/coala/NavBar";
 import { Footer } from "@/components/coala/Footer";
+import { useCopy } from "@/i18n/useCopy";
+import { ABOUT } from "@/i18n/content/about";
 
 export default function APropos() {
+  const t = useCopy(ABOUT);
   return (
     <div className="coala-page">
       <Seo page="about" />
       <NavBar />
       <main>
-        {/* TODO: real content for /a-propos — histoire, équipe, valeurs, partenaires, presse */}
+        {/* TODO: real content for this page: history, team, values, partners, press */}
         <section className="c-section-pad-lg">
           <div className="c-container">
-            <p className="c-eyebrow"><span className="c-dot" />L'entreprise</p>
-            <h1 className="c-h-display" style={{ marginTop: 16, maxWidth: "18ch" }}>
-              À propos de<br /><em>Connect Link</em>.
-            </h1>
-            <p className="c-lede" style={{ marginTop: 24, maxWidth: "52ch" }}>
-              Connect Link conçoit <strong>COALA</strong>, la blouse de transfert dédiée aux aidants familiaux et aux professionnels de santé, une innovation française brevetée. Notre mission est de réduire les risques de chute et les troubles musculo-squelettiques lors des transferts du quotidien.
-            </p>
+            <p className="c-eyebrow"><span className="c-dot" />{t.eyebrow}</p>
+            <h1 className="c-h-display" style={{ marginTop: 16, maxWidth: "18ch" }}>{t.title}</h1>
+            <p className="c-lede" style={{ marginTop: 24, maxWidth: "52ch" }}>{t.lede}</p>
             <div style={{
               marginTop: "40px", padding: "32px", background: "var(--bg-2)",
               borderRadius: "var(--r-lg)", border: "1px solid var(--hair)",
             }}>
-              <h2 style={{ fontSize: "18px", fontWeight: 600, color: "var(--ink)", marginBottom: "12px" }}>Notre engagement</h2>
+              <h2 style={{ fontSize: "18px", fontWeight: 600, color: "var(--ink)", marginBottom: "12px" }}>{t.commitmentTitle}</h2>
               <ul style={{ margin: 0, paddingLeft: "20px", color: "var(--ink-2)", fontSize: "15px", lineHeight: "1.65" }}>
-                <li style={{ marginBottom: "8px" }}><strong>Innovation française brevetée</strong> — Conception et brevet déposés par Connect Link</li>
-                <li style={{ marginBottom: "8px" }}><strong>Qualité contrôlée</strong> — Contrôle qualité strict sur chaque série</li>
-                <li style={{ marginBottom: "8px" }}><strong>Pour tous</strong> — Accessible aux aidants comme aux structures professionnelles</li>
-                <li><strong>Efficace</strong> — Testé et approuvé par des aidants et professionnels</li>
+                {t.commitments.map((c, i) => (
+                  <li key={i} style={i < t.commitments.length - 1 ? { marginBottom: "8px" } : undefined}>
+                    <strong>{c.title}</strong>: {c.body}
+                  </li>
+                ))}
               </ul>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "40px", alignItems: "center" }}>
               <Link page="contact" className="c-btn c-btn--primary">
-                Nous contacter
+                {t.ctaContact}
               </Link>
               <Link page="home" className="c-btn c-btn--ghost">
-                Retour à l'accueil →
+                {t.ctaHome}
               </Link>
             </div>
           </div>

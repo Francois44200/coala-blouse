@@ -3,6 +3,8 @@ import { Seo } from "@/components/coala/Seo";
 import { Link } from "@/i18n/Link";
 import { NavBar } from "@/components/coala/NavBar";
 import { Footer } from "@/components/coala/Footer";
+import { FAMILY } from "@/i18n/content/family";
+import { useCopy } from "@/i18n/useCopy";
 
 const SHOP_URL = "https://shop.connectlink.fr";
 
@@ -50,36 +52,36 @@ function useReveal() {
 }
 
 function Hero() {
+  const t = useCopy(FAMILY).hero;
   return (
     <section className="je-hero">
       <div className="c-container">
         <div className="je-hero-grid">
           <div className="c-reveal">
-            <p className="c-eyebrow"><span className="c-dot" />Parcours aidants · Conçu pour les aidants familiaux</p>
+            <p className="c-eyebrow"><span className="c-dot" />{t.eyebrow}</p>
             <h1 className="c-h-display je-hero-title">
-              J'aide un proche.<br /><em>COALA m'aide.</em>
+              {t.title}
             </h1>
             <p className="c-lede je-hero-lede">
-              Chaque jour, vous aidez votre proche au transfert. COALA accompagne ce geste pour soulager votre dos,
-              sécuriser le mouvement et préserver la dignité.
+              {t.lede}
             </p>
             <div className="je-hero-ctas">
               <a href={SHOP_URL} target="_blank" rel="noopener noreferrer" className="c-btn c-btn--primary c-btn--lg">
-                <CartIcon /> Commander la blouse
+                <CartIcon /> {t.ctaOrder}
               </a>
               <Link page="contact" className="c-btn c-btn--secondary c-btn--lg">
-                Être conseillé·e avant achat
+                {t.ctaAdvice}
               </Link>
               <Link page="howItWorks" className="c-btn c-btn--ghost">
-                Voir comment ça marche <ArrowIcon className="c-arr" />
+                {t.ctaHow} <ArrowIcon className="c-arr" />
               </Link>
             </div>
             <div className="je-hero-trust">
-              <span>Retour sous 14 jours</span>
+              <span>{t.trust[0]}</span>
               <span className="je-sep">·</span>
-              <span>Support client humain</span>
+              <span>{t.trust[1]}</span>
               <span className="je-sep">·</span>
-              <span>Tutoriels vidéo inclus</span>
+              <span>{t.trust[2]}</span>
             </div>
           </div>
 
@@ -93,24 +95,25 @@ function Hero() {
 }
 
 function HeroVisual() {
+  const t = useCopy(FAMILY).hero;
   return (
     <div className="je-visual">
       <div className="je-visual-stage">
         <img
           src="https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F513dfe4a239f4e3b9fd44a59bbeb753f"
-          alt="Aidante utilisant la blouse COALA lors d'un transfert"
+          alt={t.imageAlt}
           style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
         />
         <div className="je-visual-card je-visual-card--top" aria-hidden="true">
-          <div className="je-visual-card-eyebrow">Préserve votre dos</div>
-          <div className="je-visual-card-claim">Plus de flexion du dos pour porter</div>
-          <div className="je-visual-card-desc">on ne le porte plus, on l'accompagne</div>
+          <div className="je-visual-card-eyebrow">{t.cardTop.eyebrow}</div>
+          <div className="je-visual-card-claim">{t.cardTop.claim}</div>
+          <div className="je-visual-card-desc">{t.cardTop.desc}</div>
         </div>
         <div className="je-visual-card je-visual-card--bot" aria-hidden="true">
-          <div className="je-visual-card-eyebrow">Au quotidien</div>
+          <div className="je-visual-card-eyebrow">{t.cardBottom.eyebrow}</div>
           <div style={{ display: "flex", gap: "8px", marginTop: "10px", flexWrap: "wrap" }}>
-            {["Lit", "Fauteuil", "Salle de bain"].map((t) => (
-              <span key={t} className="je-visual-pill">{t}</span>
+            {t.cardBottom.pills.map((p) => (
+              <span key={p} className="je-visual-pill">{p}</span>
             ))}
           </div>
         </div>
@@ -119,27 +122,23 @@ function HeroVisual() {
   );
 }
 
-const BENEFITS = [
-  { icon: <ShieldIcon />, title: "Sécurise le geste", desc: "Prises renforcées, points d'appui répartis, anti-glissement." },
-  { icon: <LeafIcon />, title: "Respecte la personne", desc: "Tissu doux, port digne, vêtements gardés pendant le transfert." },
-  { icon: <HeartIcon />, title: "Préserve votre dos", desc: "Plus de flexion du dos pour porter, plus de charge sur les épaules et les bras." },
-  { icon: <UsersIcon />, title: "Maintient l'autonomie", desc: "Votre proche peut participer activement au mouvement." },
-];
+const BENEFIT_ICONS = [<ShieldIcon key="shield" />, <LeafIcon key="leaf" />, <HeartIcon key="heart" />, <UsersIcon key="users" />];
 
 function Benefits() {
+  const t = useCopy(FAMILY).benefits;
   return (
     <section className="c-section-pad-lg je-benefits">
       <div className="c-container">
         <div className="c-reveal" style={{ maxWidth: "640px", marginBottom: "56px" }}>
-          <p className="c-eyebrow"><span className="c-dot" />Pourquoi COALA ?</p>
+          <p className="c-eyebrow"><span className="c-dot" />{t.eyebrow}</p>
           <h2 className="c-h1" style={{ marginTop: 16 }}>
-            Une solution pensée<br />pour les <em>aidants familiaux</em>.
+            {t.title}
           </h2>
         </div>
         <div className="je-benefits-grid je-benefits-grid--2">
-          {BENEFITS.map((b, i) => (
+          {t.items.map((b, i) => (
             <article key={b.title} className="je-benefit-card c-reveal" style={{ transitionDelay: `${(i % 2) * 80}ms` }}>
-              <span className="je-benefit-icon">{b.icon}</span>
+              <span className="je-benefit-icon">{BENEFIT_ICONS[i]}</span>
               <h3 className="c-h3 je-benefit-title">{b.title}</h3>
               <p className="je-benefit-desc">{b.desc}</p>
             </article>
@@ -150,25 +149,19 @@ function Benefits() {
   );
 }
 
-const STEPS = [
-  { title: "Enfiler", desc: "Vous portez COALA comme une blouse classique. Mise en place rapide, en quelques secondes." },
-  // TODO-EN: confirm grip zones (shoulders, waist, hips) and posture wording with Connect Link.
-  { title: "Saisir les zones de prise", desc: "Votre proche saisit les poignées renforcées (épaules, taille, hanches). Vous restez en position basse, dos droit." },
-  { title: "Transférer", desc: "Guidez le mouvement sans forcer. Lit, fauteuil, sortie de salle de bain : le geste est fluide." },
-];
-
 function Steps() {
+  const t = useCopy(FAMILY).steps;
   return (
     <section className="c-section-pad je-technique">
       <div className="c-container">
         <div className="je-technique-grid">
           <div className="c-reveal">
-            <p className="c-eyebrow"><span className="c-dot" />Comment ça marche ?</p>
+            <p className="c-eyebrow"><span className="c-dot" />{t.eyebrow}</p>
             <h2 className="c-h1" style={{ marginTop: 16 }}>
-              Trois gestes simples<br />pour un transfert <em>en sécurité</em>.
+              {t.title}
             </h2>
             <ol className="je-steps-list">
-              {STEPS.map((s, i) => (
+              {t.items.map((s, i) => (
                 <li key={s.title} className="je-step">
                   <span className="je-step-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                   <span className="je-step-text"><strong style={{ color: "var(--ink)", fontWeight: 500 }}>{s.title}.</strong> {s.desc}</span>
@@ -178,13 +171,9 @@ function Steps() {
           </div>
           <div className="c-reveal je-technique-note" style={{ transitionDelay: "120ms" }}>
             <div className="je-technique-note-inner">
-              <p className="je-technique-note-eyebrow">Ce que COALA change</p>
+              <p className="je-technique-note-eyebrow">{t.noteEyebrow}</p>
               <ul className="je-steps-list" style={{ marginTop: 0 }}>
-                {[
-                  ["Le dos", "Plus de flexion du dos pour porter."],
-                  ["Les bras", "Plus de charge sur les épaules et les bras."],
-                  ["À deux", "Votre proche participe : on ne le porte plus, on l'accompagne."],
-                ].map(([k, v]) => (
+                {t.changes.map(([k, v]) => (
                   <li key={k} className="je-step">
                     <span className="je-step-num">{k}</span>
                     <span className="je-step-text">{v}</span>
@@ -192,7 +181,7 @@ function Steps() {
                 ))}
               </ul>
               <Link page="howItWorks" className="c-btn c-btn--ghost" style={{ marginTop: "24px" }}>
-                Voir le mode d'emploi en 7 étapes <ArrowIcon className="c-arr" />
+                {t.guideLink} <ArrowIcon className="c-arr" />
               </Link>
             </div>
           </div>
@@ -202,34 +191,21 @@ function Steps() {
   );
 }
 
-const SPECS = [
-  "Polyester technique 215 g/m²",
-  "4 zones de prise renforcées",
-  "Tailles XS à 4XL",
-  "Lavable à 40°C · séchage délicat",
-  "Innovation française brevetée",
-];
-// TODO-EN: "Livraison France offerte" removed; restore once international shipping terms are set on Shopify.
-const COMMITMENTS = [
-  "Retour sous 14 jours, produit non porté",
-  "Support client humain",
-  "Tutoriels vidéo inclus",
-];
-
 function Product() {
+  const t = useCopy(FAMILY).product;
   return (
     <section className="c-section-pad-lg je-benefits">
       <div className="c-container">
         <div className="c-reveal" style={{ maxWidth: "640px", marginBottom: "56px" }}>
-          <p className="c-eyebrow"><span className="c-dot" />Le produit</p>
+          <p className="c-eyebrow"><span className="c-dot" />{t.eyebrow}</p>
           <h2 className="c-h1" style={{ marginTop: 16 }}>
-            Une blouse simple,<br /><em>solide</em> et lavable.
+            {t.title}
           </h2>
         </div>
         <div className="je-fam-product-grid">
           {[
-            { title: "Spécifications", items: SPECS },
-            { title: "Engagements", items: COMMITMENTS },
+            { title: t.specsTitle, items: t.specs },
+            { title: t.commitmentsTitle, items: t.commitments },
           ].map((col, i) => (
             <article key={col.title} className="je-benefit-card c-reveal" style={{ transitionDelay: `${i * 80}ms` }}>
               <h3 className="c-h3 je-benefit-title">{col.title}</h3>
@@ -246,22 +222,8 @@ function Product() {
   );
 }
 
-const FAQ_ITEMS = [
-  {
-    q: "COALA convient-elle à mon proche ?",
-    a: "COALA est adaptée à toute personne nécessitant une aide au transfert, du XS au 4XL, valide ou semi-valide. Pour les pathologies spécifiques (escarres avancées, post-opératoire récent), demandez l'avis de l'équipe soignante.",
-  },
-  {
-    q: "Combien de temps dure une blouse ?",
-    a: "En usage domestique (1-2 transferts/jour) : 4-6 ans. En usage professionnel (10-15 transferts/jour) : 18-24 mois. Le tissu supporte le lavage en machine à 40°C avec séchage délicat.",
-  },
-  {
-    q: "Puis-je essayer avant d'acheter ?",
-    a: "Nous ne proposons pas de prêt gracieux. Le produit peut être retourné sous 14 jours s'il n'a pas été porté et reste en état neuf, après contrôle du retour.",
-  },
-];
-
 function Faq() {
+  const t = useCopy(FAMILY).faq;
   const [openIdx, setOpenIdx] = useState<number | null>(null);
   const toggle = (i: number) => setOpenIdx((prev) => (prev === i ? null : i));
 
@@ -270,16 +232,16 @@ function Faq() {
       <div className="c-container">
         <div className="je-faq-grid">
           <div className="c-reveal je-faq-header">
-            <p className="c-eyebrow"><span className="c-dot" />Questions des aidants</p>
+            <p className="c-eyebrow"><span className="c-dot" />{t.eyebrow}</p>
             <h2 className="c-h1" style={{ marginTop: 16 }}>
-              Ce que nous demandent<br />les <em>familles</em>.
+              {t.title}
             </h2>
             <Link page="faq" className="c-btn c-btn--ghost" style={{ marginTop: "24px" }}>
-              Voir toutes les questions <ArrowIcon className="c-arr" />
+              {t.cta} <ArrowIcon className="c-arr" />
             </Link>
           </div>
           <div className="je-faq-list c-reveal" style={{ transitionDelay: "100ms" }}>
-            {FAQ_ITEMS.map((item, i) => {
+            {t.items.map((item, i) => {
               const isOpen = openIdx === i;
               const btnId = `ja-faq-btn-${i}`;
               const panelId = `ja-faq-panel-${i}`;
@@ -305,23 +267,24 @@ function Faq() {
 }
 
 function FinalCta() {
+  const t = useCopy(FAMILY).finalCta;
   return (
     <section className="je-final-cta">
       <div className="c-container">
         <div className="je-final-cta-inner c-reveal">
-          <p className="c-eyebrow je-final-cta-eyebrow"><span className="c-dot" />Prêt à essayer COALA ?</p>
+          <p className="c-eyebrow je-final-cta-eyebrow"><span className="c-dot" />{t.eyebrow}</p>
           <h2 className="c-h1 je-final-cta-title">
-            Accompagnez votre proche,<br /><em>préservez votre dos</em>.
+            {t.title}
           </h2>
           <p className="je-final-cta-sub">
-            Retour possible sous 14 jours si le produit n'a pas été porté · Besoin de conseil ? contact@connectlink.fr
+            {t.sub}
           </p>
           <div className="je-final-cta-btns">
             <a href={SHOP_URL} target="_blank" rel="noopener noreferrer" className="c-btn c-btn--accent c-btn--lg">
-              <CartIcon /> Commander la blouse
+              <CartIcon /> {t.ctaOrder}
             </a>
             <Link page="contact" className="c-btn je-btn-outline c-btn--lg">
-              Nous écrire
+              {t.ctaWrite}
             </Link>
           </div>
         </div>
@@ -331,11 +294,9 @@ function FinalCta() {
 }
 
 function CrossLink() {
-  const items = [
-    { eyebrow: "Le produit", title: "Fiche technique COALA", page: "product" as const },
-    { eyebrow: "Guide", title: "Mode d'emploi en 7 étapes", page: "howItWorks" as const },
-    { eyebrow: "Questions", title: "FAQ complète", page: "faq" as const },
-  ];
+  const t = useCopy(FAMILY).crossLinks;
+  const pages = ["product", "howItWorks", "faq"] as const;
+  const items = pages.map((page, i) => ({ ...t[i], page }));
   return (
     <section className="fp-crosslink">
       <div className="fp-crosslink-grid">
