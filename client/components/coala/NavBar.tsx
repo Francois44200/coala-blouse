@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/i18n/Link";
+import type { PageKey } from "@/i18n/routes";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 const CartIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -8,12 +10,12 @@ const CartIcon = () => (
   </svg>
 );
 
-const NAV_LINKS = [
-  { key: "produit", label: "Nos produits", to: "/la-blouse-coala" },
-  { key: "comment", label: "Comment ça marche", to: "/comment-ca-marche" },
-  { key: "pour-qui", label: "Pour les pros", to: "/j-equipe-une-equipe" },
-  { key: "preuves", label: "Témoignages", to: "/preuves-resultats" },
-  { key: "faq", label: "FAQ", to: "/faq" },
+const NAV_LINKS: { page: PageKey; label: string }[] = [
+  { page: "product", label: "Nos produits" },
+  { page: "howItWorks", label: "Comment ça marche" },
+  { page: "teams", label: "Pour les pros" },
+  { page: "results", label: "Témoignages" },
+  { page: "faq", label: "FAQ" },
 ];
 
 export function NavBar() {
@@ -29,7 +31,7 @@ export function NavBar() {
     <nav className={`c-nav${scrolled ? " c-nav--scrolled" : ""}`} aria-label="Navigation principale">
       <div className="c-nav__inner c-container">
         <div className="c-nav__left">
-          <Link to="/" className="c-logo" aria-label="COALA — Accueil">
+          <Link page="home" className="c-logo" aria-label="COALA — Accueil">
             <img
               src="https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2Fb05481afa26c4be590a522f19604a999?format=webp&width=800&height=1200"
               alt="COALA"
@@ -40,13 +42,14 @@ export function NavBar() {
         </div>
         <ul className="c-nav__links" role="list">
           {NAV_LINKS.map((item) => (
-            <li key={item.key}>
-              <Link to={item.to}>{item.label}</Link>
+            <li key={item.page}>
+              <Link page={item.page}>{item.label}</Link>
             </li>
           ))}
         </ul>
         <div className="c-nav__cta">
-          <Link to="/devis" className="c-btn c-btn--ghost c-btn--sm">
+          <LanguageSwitcher />
+          <Link page="quote" className="c-btn c-btn--ghost c-btn--sm">
             Demander un devis
           </Link>
           <a

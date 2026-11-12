@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Seo } from "@/components/coala/Seo";
-import { Link } from "react-router-dom";
+import { Link } from "@/i18n/Link";
 import { NavBar } from "@/components/coala/NavBar";
 import { Footer } from "@/components/coala/Footer";
 
@@ -163,13 +163,13 @@ function Hero() {
             </p>
 
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 40, alignItems: "center" }}>
-              <Link to="/j-aide-un-proche" className="c-btn c-btn--primary c-btn--lg">
+              <Link page="family" className="c-btn c-btn--primary c-btn--lg">
                 <UserIcon /> J'aide un proche
               </Link>
-              <Link to="/j-equipe-une-equipe" className="c-btn c-btn--secondary c-btn--lg">
+              <Link page="teams" className="c-btn c-btn--secondary c-btn--lg">
                 <TeamIcon /> J'équipe une équipe
               </Link>
-              <Link to="/comment-ca-marche" className="c-btn c-btn--ghost">
+              <Link page="howItWorks" className="c-btn c-btn--ghost">
                 <PlayIcon /> Voir comment ça marche <ArrowIcon className="c-arr" />
               </Link>
             </div>
@@ -330,7 +330,7 @@ function Solution() {
               <a href="https://shop.connectlink.fr" target="_blank" rel="noopener noreferrer" className="c-btn c-btn--primary">
                 <CartIcon /> Commander la blouse
               </a>
-              <Link to="/la-blouse-coala" className="c-btn c-btn--ghost">
+              <Link page="product" className="c-btn c-btn--ghost">
                 Voir la fiche détaillée <ArrowIcon className="c-arr" />
               </Link>
             </div>
@@ -408,7 +408,7 @@ function HowItWorks() {
 }
 
 function Parcours() {
-  const aidantsBullets = ["Conseil avant achat", "Livraison à domicile, retours sous 14 jours", "Facture acquittée pour les démarches d'aide", "Tutoriels vidéo & service client humain"];
+  const aidantsBullets = ["Conseil avant achat", "Livraison à domicile, retours sous 14 jours", "Tutoriels vidéo & service client humain"];
   const prosBullets = ["Démonstration sur site ou par visio", "Broderie et personnalisation en commandes groupées", "Accompagnement formation et retours d'usage", "Modèle COALA Pro dédié et durable"];
 
   return (
@@ -445,7 +445,7 @@ function Parcours() {
               <span style={{ fontSize: 13, color: "var(--muted)" }}>soignants et aidants équipés à domicile</span>
             </div>
             <div style={{ marginTop: 28, display: "flex", gap: 12, flexWrap: "wrap" }}>
-              <Link to="/j-aide-un-proche" className="c-btn c-btn--primary">
+              <Link page="family" className="c-btn c-btn--primary">
                 Découvrir le parcours aidant <ArrowIcon />
               </Link>
               <a href="https://shop.connectlink.fr" target="_blank" rel="noopener noreferrer" className="c-btn c-btn--ghost">
@@ -477,10 +477,10 @@ function Parcours() {
               <span style={{ fontSize: 13, color: "rgba(245,240,230,0.65)" }}>structures partenaires déployées</span>
             </div>
             <div style={{ marginTop: 28, display: "flex", gap: 12, flexWrap: "wrap" }}>
-              <Link to="/j-equipe-une-equipe" className="c-btn c-btn--accent">
+              <Link page="teams" className="c-btn c-btn--accent">
                 Demander un devis <ArrowIcon />
               </Link>
-              <Link to="/j-equipe-une-equipe" className="c-btn c-btn--ghost" style={{ color: "#F5F0E6" }}>
+              <Link page="teams" className="c-btn c-btn--ghost" style={{ color: "#F5F0E6" }}>
                 Organiser une démo <ArrowIcon className="c-arr" />
               </Link>
             </div>
@@ -573,7 +573,6 @@ function HomeFAQ() {
     { q: "COALA remplace-t-elle un lève-personne ?", a: "Non. COALA est une aide textile pour les transferts manuels accompagnés, dans des situations où la personne peut au moins participer partiellement au mouvement. Dans les situations qui exigent une aide mécanique — personne très dépendante, transfert sans participation possible — un lève-personne reste indispensable. COALA vient compléter l'équipement, pas le remplacer." },
     { q: "Comment choisir la bonne taille ?", a: "Huits tailles de XS à 4XL. Le choix se fait sur le tour de poitrine et la taille de la personne accompagnée. Un guide de tailles précis est disponible sur la page produit. En cas de doute, notre équipe vous conseille avant achat — par email, sans engagement." },
     { q: "La blouse est-elle lavable ?", a: "Oui. COALA se lave en machine à 40°C et respecte la recommandation HAS r.47 sur l'hygiène des textiles médicaux. Un séchage délicat ou basse température recommandé pour préserver l'imperceptibilité du vêtement technique COALA." },
-    { q: "Peut-on obtenir une facture pour une demande d'aide ou de subvention ?", a: "Oui. Après votre achat, une facture acquittée vous est fournie. Elle peut être utilisée dans vos démarches (APA, PCH, fonds de soutien aux aidants, mutuelles, comités d'entreprise). Notre équipe peut vous orienter, sans jamais promettre automatiquement une prise en charge. Pour les structures, des financements via l'ARS, les Conseils Départementaux et vos organismes de santé prévoyance sont éligibles sur la base de devis. La prescription par votre médecine du travail de COALA comme aménagement de poste pour vos intervenantes offre une prise en charge de 85% par l'assurance maladie." },
     { q: "Peut-on organiser une démonstration pour notre structure ?", a: "Oui, sur site ou en visio selon votre localisation. Un référent COALA se déplace pour présenter le produit, faire essayer plusieurs tailles et répondre aux questions de vos équipes. La démonstration est gratuite et sans engagement." },
     { q: "Dans quels cas COALA n'est pas la bonne solution ?", a: "COALA doit permettre au patient de participer activement aux transfert pour préserver la santé de son soignant.\u00a0Pour cela, le patient doit disposer d'un appui, avoir un rapport de poids fonctionnel avec l'aidant et pouvoir s'accrocher avec les 2 mains aux poignées." },
   ];
@@ -591,7 +590,7 @@ function HomeFAQ() {
             <p className="c-lede" style={{ marginTop: 20 }}>
               On répond directement, sans surpromesse — y compris aux questions qu'on nous pose après le buzz.
             </p>
-            <Link to="/faq" className="c-btn c-btn--ghost" style={{ marginTop: 24 }}>
+            <Link page="faq" className="c-btn c-btn--ghost" style={{ marginTop: 24 }}>
               Voir toutes les questions <ArrowIcon className="c-arr" />
             </Link>
           </aside>
@@ -638,10 +637,10 @@ function CTAFinal() {
               <a href="https://shop.connectlink.fr" target="_blank" rel="noopener noreferrer" className="c-btn c-btn--accent c-btn--lg">
                 <CartIcon /> Commander la blouse
               </a>
-              <Link to="/devis" className="c-btn c-btn--lg" style={{ background: "rgba(255,255,255,0.08)", color: "#F5F0E6", border: "1px solid rgba(255,255,255,0.18)" }}>
+              <Link page="quote" className="c-btn c-btn--lg" style={{ background: "rgba(255,255,255,0.08)", color: "#F5F0E6", border: "1px solid rgba(255,255,255,0.18)" }}>
                 Demander un devis <ArrowIcon />
               </Link>
-              <Link to="/contact" className="c-btn c-btn--ghost" style={{ color: "rgba(245,240,230,0.85)" }}>
+              <Link page="contact" className="c-btn c-btn--ghost" style={{ color: "rgba(245,240,230,0.85)" }}>
                 Être conseillé·e avant achat <ArrowIcon className="c-arr" />
               </Link>
             </div>
@@ -649,7 +648,6 @@ function CTAFinal() {
               {[
                 { strong: "24 h", sub: "délai de réponse moyen" },
                 { strong: "14\u00a0 j", sub: "pour un retour" },
-                { strong: "Facture", sub: "acquittée systématique" },
                 { strong: "Adopté par 1000+ aidants et soignants en France", sub: "", wide: true },
               ].map((t, i) => (
                 <div key={i} className={t.wide ? "home-trust-grid__wide" : undefined}>
@@ -673,7 +671,7 @@ export default function Index() {
 
   return (
     <div className="coala-page">
-      <Seo path="/" />
+      <Seo page="home" />
 
       <NavBar />
       <main>

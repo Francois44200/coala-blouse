@@ -1,4 +1,5 @@
 import { Seo } from "@/components/coala/Seo";
+import { Link } from "@/i18n/Link";
 import { ChevronRight, Heart, Shield, Leaf, Users, CheckCircle2, ArrowRight } from "lucide-react";
 
 export default function JAideUnProche() {
@@ -10,10 +11,6 @@ export default function JAideUnProche() {
     {
       q: "Combien de temps dure une blouse ?",
       a: "En usage domestique (1-2 transferts/jour) : 4-6 ans. En usage professionnel (10-15 transferts/jour) : 18-24 mois. Le tissu supporte le lavage en machine à 40°C avec séchage délicat.",
-    },
-    {
-      q: "Est-ce remboursé par la sécu ou la mutuelle ?",
-      a: "COALA n'est pas inscrite à la Liste des Produits et Prestations. Cependant, plusieurs aides peuvent financer la blouse : APA, PCH, crédit d'impôt aidants. Contactez-nous pour plus d'information.",
     },
     {
       q: "Puis-je essayer avant d'acheter ?",
@@ -52,7 +49,7 @@ export default function JAideUnProche() {
 
   return (
     <>
-      <Seo path="/j-aide-un-proche" />
+      <Seo page="family" />
 
       <main className="min-h-screen bg-white">
         {/* Hero Section */}
@@ -126,7 +123,7 @@ export default function JAideUnProche() {
                 {
                   num: "01",
                   title: "Enfiler",
-                  desc: "Votre proche porte COALA comme une blouse classique. Mise en place rapide, par devant ou par le bas.",
+                  desc: "Vous portez COALA comme une blouse classique. Mise en place rapide, en quelques secondes.",
                 },
                 {
                   num: "02",
@@ -213,10 +210,6 @@ export default function JAideUnProche() {
                   </li>
                   <li className="flex gap-3">
                     <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-green-600" />
-                    <span>Facture acquittée fournie</span>
-                  </li>
-                  <li className="flex gap-3">
-                    <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-green-600" />
                     <span>Support client humain</span>
                   </li>
                   <li className="flex gap-3">
@@ -275,23 +268,19 @@ export default function JAideUnProche() {
         <nav aria-label="Pages liées" className="py-12 bg-white border-t border-slate-100">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <p className="mb-6 text-sm font-medium uppercase tracking-widest text-slate-400">Pour aller plus loin</p>
-            <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4">
-              <a href="/la-blouse-coala" className="flex flex-col gap-1 rounded-lg border border-slate-200 p-4 hover:border-blue-300 hover:bg-blue-50 transition">
+            <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+              <Link page="product" className="flex flex-col gap-1 rounded-lg border border-slate-200 p-4 hover:border-blue-300 hover:bg-blue-50 transition">
                 <span className="text-xs text-slate-400 uppercase tracking-wide">Le produit</span>
                 <span className="font-medium text-slate-900">Fiche technique COALA →</span>
-              </a>
-              <a href="/comment-ca-marche" className="flex flex-col gap-1 rounded-lg border border-slate-200 p-4 hover:border-blue-300 hover:bg-blue-50 transition">
+              </Link>
+              <Link page="howItWorks" className="flex flex-col gap-1 rounded-lg border border-slate-200 p-4 hover:border-blue-300 hover:bg-blue-50 transition">
                 <span className="text-xs text-slate-400 uppercase tracking-wide">Guide</span>
                 <span className="font-medium text-slate-900">Mode d’emploi en 7 étapes →</span>
-              </a>
-              <a href="/facture-aides-subventions" className="flex flex-col gap-1 rounded-lg border border-slate-200 p-4 hover:border-blue-300 hover:bg-blue-50 transition">
-                <span className="text-xs text-slate-400 uppercase tracking-wide">Financement</span>
-                <span className="font-medium text-slate-900">Aides &amp; subventions →</span>
-              </a>
-              <a href="/faq" className="flex flex-col gap-1 rounded-lg border border-slate-200 p-4 hover:border-blue-300 hover:bg-blue-50 transition">
+              </Link>
+              <Link page="faq" className="flex flex-col gap-1 rounded-lg border border-slate-200 p-4 hover:border-blue-300 hover:bg-blue-50 transition">
                 <span className="text-xs text-slate-400 uppercase tracking-wide">Questions</span>
                 <span className="font-medium text-slate-900">FAQ complète →</span>
-              </a>
+              </Link>
             </div>
           </div>
         </nav>

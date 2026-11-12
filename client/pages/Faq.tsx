@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect, useRef, useId } from "react";
 import { Seo } from "@/components/coala/Seo";
-import { Link } from "react-router-dom";
+import { Link } from "@/i18n/Link";
 import { NavBar } from "@/components/coala/NavBar";
 import { Footer } from "@/components/coala/Footer";
 import { FAQ_DATA } from "@/data/faq";
@@ -202,7 +202,7 @@ function FaqContent() {
             </nav>
             <div className="fq-toc-help">
               <div className="fq-toc-help-tag">Pas de réponse ?</div>
-              <Link to="/contact" className="fq-toc-help-link">
+              <Link page="contact" className="fq-toc-help-link">
                 Écrire à notre équipe <ArrowIcon className="c-arr" />
               </Link>
             </div>
@@ -251,7 +251,7 @@ function FaqContent() {
                 <p style={{ marginTop: 8, color: "var(--ink-2)" }}>
                   Reformulez votre recherche, ou écrivez-nous directement.
                 </p>
-                <Link to="/contact" className="c-btn c-btn--secondary" style={{ marginTop: 24 }}>
+                <Link page="contact" className="c-btn c-btn--secondary" style={{ marginTop: 24 }}>
                   Nous écrire <ArrowIcon className="c-arr" />
                 </Link>
               </div>
@@ -266,16 +266,16 @@ function FaqContent() {
 /* ── CrossLink ── */
 function CrossLink() {
   const items = [
-    { eyebrow: "Toujours pas trouvé ?", title: "Écrire à l'équipe COALA", to: "/contact" },
-    { eyebrow: "Vous équipez une équipe ?", title: "Devis pros sous 48h", to: "/devis" },
-    { eyebrow: "Le produit en détail", title: "Voir la fiche complète", to: "/la-blouse-coala" },
+    { eyebrow: "Toujours pas trouvé ?", title: "Écrire à l'équipe COALA", page: "contact" as const },
+    { eyebrow: "Vous équipez une équipe ?", title: "Devis pros sous 48h", page: "quote" as const },
+    { eyebrow: "Le produit en détail", title: "Voir la fiche complète", page: "product" as const },
   ];
 
   return (
     <section className="fp-crosslink">
       <div className="fp-crosslink-grid">
         {items.map((item, i) => (
-          <Link key={i} to={item.to} className="fp-crosslink-card c-reveal" style={{ transitionDelay: `${i * 60}ms` }}>
+          <Link key={i} page={item.page} className="fp-crosslink-card c-reveal" style={{ transitionDelay: `${i * 60}ms` }}>
             <div>
               <div className="fp-crosslink-eyebrow">{item.eyebrow}</div>
               <div className="fp-crosslink-title">{item.title}</div>
@@ -296,7 +296,7 @@ export default function Faq() {
 
   return (
     <div className="coala-page">
-      <Seo path="/faq" />
+      <Seo page="faq" />
 
       <NavBar />
       <main>

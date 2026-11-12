@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /mentions-legales
 
-Sitemap: https://blousecoala.fr/sitemap.xml
+Sitemap: https://coalawear.com/sitemap.xml

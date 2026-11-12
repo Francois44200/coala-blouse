@@ -1,12 +1,12 @@
 import { Seo } from "@/components/coala/Seo";
-import { Link } from "react-router-dom";
+import { Link } from "@/i18n/Link";
 import { NavBar } from "@/components/coala/NavBar";
 import { Footer } from "@/components/coala/Footer";
 
 export default function APropos() {
   return (
     <div className="coala-page">
-      <Seo path="/a-propos" />
+      <Seo page="about" />
       <NavBar />
       <main>
         {/* TODO: real content for /a-propos — histoire, équipe, valeurs, partenaires, presse */}
@@ -32,10 +32,10 @@ export default function APropos() {
               </ul>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "40px", alignItems: "center" }}>
-              <Link to="/contact" className="c-btn c-btn--primary">
+              <Link page="contact" className="c-btn c-btn--primary">
                 Nous contacter
               </Link>
-              <Link to="/" className="c-btn c-btn--ghost">
+              <Link page="home" className="c-btn c-btn--ghost">
                 Retour à l'accueil →
               </Link>
             </div>

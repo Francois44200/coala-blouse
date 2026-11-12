@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Seo } from "@/components/coala/Seo";
+import { Link } from "@/i18n/Link";
+import { useLocale } from "@/i18n/LocaleContext";
 import { NavBar } from "@/components/coala/NavBar";
 import { Footer } from "@/components/coala/Footer";
 
@@ -32,6 +34,7 @@ function validate(form: HTMLFormElement): Partial<Record<FieldName, string>> {
 }
 
 export default function Contact() {
+  const { locale } = useLocale();
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
 
@@ -71,7 +74,7 @@ export default function Contact() {
 
   return (
     <div className="coala-page">
-      <Seo path="/contact" />
+      <Seo page="contact" />
       <NavBar />
       <main>
         <section className="c-section-pad-lg">
@@ -107,14 +110,15 @@ export default function Contact() {
             ) : (
               <form
                 className="dv-form"
-                name="contact"
+                name="contact-intl"
                 method="POST"
                 data-netlify="true"
                 netlify-honeypot="bot-field"
                 noValidate
                 onSubmit={handleSubmit}
               >
-                <input type="hidden" name="form-name" value="contact" />
+                <input type="hidden" name="form-name" value="contact-intl" />
+                <input type="hidden" name="langue" value={locale} />
                 <label className="ct-honey" aria-hidden="true">
                   Ne pas remplir
                   <input type="text" name="bot-field" tabIndex={-1} autoComplete="off" />
@@ -186,7 +190,7 @@ export default function Contact() {
                     aria-invalid={invalid("rgpd")} aria-describedby={describedBy("rgpd")} />
                   <label htmlFor="ct-rgpd">
                     J'accepte que mes données soient utilisées pour répondre à ma demande. Voir la{" "}
-                    <a href="/politique-confidentialite/">politique de confidentialité</a>. <em>*</em>
+                    <Link page="privacy">politique de confidentialité</Link>. <em>*</em>
                   </label>
                   {errorText("rgpd")}
                 </div>

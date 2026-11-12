@@ -73,33 +73,6 @@ export const FAQ_DATA = [
     ],
   },
   {
-    id: "financement",
-    label: "Financement & subventions",
-    desc: "APA, PCH, crédit d'impôt, mutuelle",
-    items: [
-      {
-        q: "COALA est-elle remboursée par la sécurité sociale ?",
-        a: "Non, car COALA n'est pas inscrite à la Liste des Produits et Prestations (LPP). En revanche, plusieurs aides existent ci-dessous.",
-      },
-      {
-        q: "Puis-je utiliser l'APA pour financer COALA ?",
-        a: "Oui, l'APA (Allocation Personnalisée d'Autonomie) peut financer du matériel non-LPP au titre du « soutien à la vie quotidienne ». Faites la demande auprès de votre conseil départemental.",
-      },
-      {
-        q: "La PCH peut-elle financer COALA ?",
-        a: "Oui, dans le cadre de la PCH « aides techniques » (volet 3). Le MDPH évalue au cas par cas. Notre équipe peut fournir un certificat d'usage si besoin.",
-      },
-      {
-        q: "Existe-t-il un crédit d'impôt aidants ?",
-        a: "Le crédit d'impôt « services à la personne » (50%) peut couvrir COALA si la blouse est utilisée par un intervenant déclaré (auxiliaire de vie, SAAD). Demandez une facture détaillée à l'achat.",
-      },
-      {
-        q: "Ma mutuelle peut-elle prendre en charge ?",
-        a: "Variable selon les contrats. Les mutuelles « santé/dépendance » remboursent parfois jusqu'à 100 € sur présentation de facture. Demandez à votre mutuelle si elle propose un forfait « aide aux aidants ».",
-      },
-    ],
-  },
-  {
     id: "pros",
     label: "Pros & établissements",
     desc: "EHPAD, hôpital, SAAD, ADMR",

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Seo } from "@/components/coala/Seo";
-import { Link } from "react-router-dom";
+import { Link } from "@/i18n/Link";
 import { NavBar } from "@/components/coala/NavBar";
 import { Footer } from "@/components/coala/Footer";
 
@@ -82,13 +82,13 @@ function Hero() {
               réduction de la pénibilité, participation active de la personne accompagnée.
             </p>
             <div className="je-hero-ctas">
-              <Link to="/devis" className="c-btn c-btn--primary c-btn--lg">
+              <Link page="quote" className="c-btn c-btn--primary c-btn--lg">
                 Demander un devis
               </Link>
-              <Link to="/contact?type=demo" className="c-btn c-btn--secondary c-btn--lg">
+              <Link page="contact" search="?type=demo" className="c-btn c-btn--secondary c-btn--lg">
                 Organiser une démonstration
               </Link>
-              <Link to="/comment-ca-marche" className="c-btn c-btn--ghost">
+              <Link page="howItWorks" className="c-btn c-btn--ghost">
                 Voir comment ça marche <ArrowIcon className="c-arr" />
               </Link>
             </div>
@@ -272,54 +272,6 @@ function Benefits() {
   );
 }
 
-/* 3bis. Aides financières */
-const FUNDINGS = [
-  {
-    rate: "80 à 100 %",
-    title: "ARS, Conseil Départemental et complémentaires",
-    body: "La blouse COALA est éligible à des financements entre 80 % et 100 % par CNR, CLACT et CPOM de l'ARS, également via des dotations complémentaires de votre Conseil Départemental et via votre mutuelle ou votre assureur en santé prévoyance collective.",
-  },
-  {
-    rate: "85 %",
-    title: "FIPU CARSAT · prévention de la désinsertion professionnelle",
-    body: "COALA est éligible au titre de la prévention de la désinsertion professionnelle (PDP) à des prises en charge de 85 % par le FIPU CARSAT, via une préconisation de la médecine du travail (aménagement de poste / annexe 4).",
-  },
-];
-
-function Fundings() {
-  return (
-    <section className="c-section-pad je-fundings" id="aides">
-      <div className="c-container">
-        <div className="c-reveal" style={{ maxWidth: "680px" }}>
-          <p className="c-eyebrow"><span className="c-dot" />Aides financières</p>
-          <h2 className="c-h1" style={{ marginTop: 16 }}>
-            Financez l'équipement<br />de vos <em>équipes</em>.
-          </h2>
-          <p className="c-lede" style={{ marginTop: 20, maxWidth: "54ch" }}>
-            Une synthèse des aides financières mobilisables pour équiper vos professionnels avec COALA.
-          </p>
-        </div>
-
-        <div className="je-fundings-grid">
-          {FUNDINGS.map((f, i) => (
-            <article key={f.title} className="je-funding-card c-reveal" style={{ transitionDelay: `${i * 80}ms` }}>
-              <span className="je-funding-rate">{f.rate}</span>
-              <h3 className="je-funding-title">{f.title}</h3>
-              <p className="je-funding-body">{f.body}</p>
-            </article>
-          ))}
-        </div>
-
-        <p className="je-funding-note c-reveal">
-          Nous vous accompagnons dans le montage de votre dossier.{" "}
-          <Link to="/devis">Demandez un devis</Link> ou consultez notre page{" "}
-          <Link to="/facture-aides-subventions">aides &amp; subventions</Link>.
-        </p>
-      </div>
-    </section>
-  );
-}
-
 /* 4. Technique d'utilisation */
 const TECHNIQUE_STEPS = [
   "Conserver le dos bien droit en guidant le patient à se pencher vers vous.",
@@ -355,7 +307,7 @@ function Technique() {
                 s'accroche aux poignées et participe activement à son mouvement. L'effort est partagé,
                 la dignité est préservée, la relation soignant-soigné est renforcée.
               </p>
-              <Link to="/comment-ca-marche" className="c-btn c-btn--ghost" style={{ marginTop: "24px" }}>
+              <Link page="howItWorks" className="c-btn c-btn--ghost" style={{ marginTop: "24px" }}>
                 Voir tous les cas d'usage <ArrowIcon className="c-arr" />
               </Link>
             </div>
@@ -416,7 +368,7 @@ function Partnerships() {
               Connect Link développe des partenariats avec les acteurs de la santé et de l'industrie
               textile : revente, co-développement produit, collaboration industrielle, licence de marque.
             </p>
-            <Link to="/contact?type=partenariat" className="c-btn c-btn--ghost" style={{ marginTop: "24px" }}>
+            <Link page="contact" search="?type=partenariat" className="c-btn c-btn--ghost" style={{ marginTop: "24px" }}>
               Discuter d'un partenariat <ArrowIcon className="c-arr" />
             </Link>
           </div>
@@ -506,7 +458,7 @@ function FaqPros() {
             <h2 className="c-h1" style={{ marginTop: 16 }}>
               Ce que nous demandent<br />les <em>équipes terrain</em>.
             </h2>
-            <Link to="/faq" className="c-btn c-btn--ghost" style={{ marginTop: "24px" }}>
+            <Link page="faq" className="c-btn c-btn--ghost" style={{ marginTop: "24px" }}>
               Voir toutes les questions <ArrowIcon className="c-arr" />
             </Link>
           </div>
@@ -562,10 +514,10 @@ function FinalCta() {
             Accompagnement personnalisé · Formation incluse · Suivi terrain
           </p>
           <div className="je-final-cta-btns">
-            <Link to="/devis" className="c-btn c-btn--accent c-btn--lg">
+            <Link page="quote" className="c-btn c-btn--accent c-btn--lg">
               Demander un devis
             </Link>
-            <Link to="/contact?type=demo" className="c-btn je-btn-outline c-btn--lg">
+            <Link page="contact" search="?type=demo" className="c-btn je-btn-outline c-btn--lg">
               Organiser une démonstration
             </Link>
           </div>
@@ -578,15 +530,15 @@ function FinalCta() {
 /* ── CrossLink ── */
 function CrossLink() {
   const items = [
-    { eyebrow: "Le produit en détail", title: "Fiche produit complète", to: "/la-blouse-coala" },
-    { eyebrow: "Des questions ?", title: "FAQ complète", to: "/faq" },
-    { eyebrow: "Avis terrain", title: "Lire les témoignages", to: "/preuves-resultats" },
+    { eyebrow: "Le produit en détail", title: "Fiche produit complète", page: "product" as const },
+    { eyebrow: "Des questions ?", title: "FAQ complète", page: "faq" as const },
+    { eyebrow: "Avis terrain", title: "Lire les témoignages", page: "results" as const },
   ];
   return (
     <section className="fp-crosslink">
       <div className="fp-crosslink-grid">
         {items.map((item, i) => (
-          <Link key={i} to={item.to} className="fp-crosslink-card c-reveal" style={{ transitionDelay: `${i * 60}ms` }}>
+          <Link key={i} page={item.page} className="fp-crosslink-card c-reveal" style={{ transitionDelay: `${i * 60}ms` }}>
             <div>
               <div className="fp-crosslink-eyebrow">{item.eyebrow}</div>
               <div className="fp-crosslink-title">{item.title}</div>
@@ -607,14 +559,13 @@ export default function JEquipeUneEquipe() {
 
   return (
     <div className="coala-page">
-      <Seo path="/j-equipe-une-equipe" />
+      <Seo page="teams" />
 
       <NavBar />
       <main>
         <Hero />
         <Structures />
         <Benefits />
-        <Fundings />
         <Technique />
         <DeployProcess />
         <Partnerships />

@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Seo } from "@/components/coala/Seo";
-import { Link } from "react-router-dom";
+import { Link } from "@/i18n/Link";
 import { NavBar } from "@/components/coala/NavBar";
 import { Footer } from "@/components/coala/Footer";
 
@@ -348,7 +348,7 @@ function FinalCta() {
             >
               <CartIcon /> Commander · dès 129 €
             </a>
-            <Link to="/devis" className="c-btn c-btn--secondary c-btn--lg">
+            <Link page="quote" className="c-btn c-btn--secondary c-btn--lg">
               Devis établissement
             </Link>
           </div>
@@ -361,15 +361,15 @@ function FinalCta() {
 /* ── CrossLink ── */
 function CrossLink() {
   const items = [
-    { eyebrow: "La blouse en détail", title: "Fiche produit complète", to: "/la-blouse-coala" },
-    { eyebrow: "Vous équipez une équipe ?", title: "Devis pros sous 48h", to: "/devis" },
-    { eyebrow: "Des questions ?", title: "FAQ complète", to: "/faq" },
+    { eyebrow: "La blouse en détail", title: "Fiche produit complète", page: "product" as const },
+    { eyebrow: "Vous équipez une équipe ?", title: "Devis pros sous 48h", page: "quote" as const },
+    { eyebrow: "Des questions ?", title: "FAQ complète", page: "faq" as const },
   ];
   return (
     <section className="fp-crosslink">
       <div className="fp-crosslink-grid">
         {items.map((item, i) => (
-          <Link key={i} to={item.to} className="fp-crosslink-card c-reveal" style={{ transitionDelay: `${i * 60}ms` }}>
+          <Link key={i} page={item.page} className="fp-crosslink-card c-reveal" style={{ transitionDelay: `${i * 60}ms` }}>
             <div>
               <div className="fp-crosslink-eyebrow">{item.eyebrow}</div>
               <div className="fp-crosslink-title">{item.title}</div>
@@ -390,7 +390,7 @@ export default function PreuvesResultats() {
 
   return (
     <div className="coala-page">
-      <Seo path="/preuves-resultats" />
+      <Seo page="results" />
 
       <NavBar />
       <main>

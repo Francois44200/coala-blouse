@@ -1,12 +1,12 @@
 import { Seo } from "@/components/coala/Seo";
-import { Link } from "react-router-dom";
+import { Link } from "@/i18n/Link";
 import { NavBar } from "@/components/coala/NavBar";
 import { Footer } from "@/components/coala/Footer";
 
 export default function QuestionsSurCoala() {
   return (
     <div className="coala-page">
-      <Seo path="/questions-sur-coala" />
+      <Seo page="explained" />
       <NavBar />
       <main>
         {/* TODO: real content for /questions-sur-coala — objections, limites, comparaisons, honnêteté */}
@@ -20,10 +20,10 @@ export default function QuestionsSurCoala() {
               Ce que la blouse fait, ce qu'elle ne fait pas, les objections courantes. Cette page est en cours de préparation.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "40px", alignItems: "center" }}>
-              <Link to="/faq" className="c-btn c-btn--primary">
+              <Link page="faq" className="c-btn c-btn--primary">
                 Voir la FAQ complète
               </Link>
-              <Link to="/" className="c-btn c-btn--ghost">
+              <Link page="home" className="c-btn c-btn--ghost">
                 Retour à l'accueil →
               </Link>
             </div>

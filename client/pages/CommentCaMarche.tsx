@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Seo } from "@/components/coala/Seo";
-import { Link } from "react-router-dom";
+import { Link } from "@/i18n/Link";
 import { NavBar } from "@/components/coala/NavBar";
 import { Footer } from "@/components/coala/Footer";
 
@@ -198,7 +198,7 @@ export default function CommentCaMarche() {
 
   return (
     <div className="coala-page">
-      <Seo path="/comment-ca-marche" />
+      <Seo page="howItWorks" />
 
       <NavBar />
       <main>
@@ -208,7 +208,7 @@ export default function CommentCaMarche() {
           <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "radial-gradient(60% 60% at 80% 10%, rgba(220,234,255,0.55) 0%, transparent 70%)", zIndex: -1 }} />
           <div className="c-container">
             <nav aria-label="Fil d'ariane" style={{ fontSize: 13, color: "var(--muted)", marginBottom: 24, display: "flex", gap: 6, alignItems: "center" }}>
-              <Link to="/" style={{ color: "var(--muted)", textDecoration: "none" }}>Accueil</Link>
+              <Link page="home" style={{ color: "var(--muted)", textDecoration: "none" }}>Accueil</Link>
               <span>/</span>
               <span>Comment ça marche</span>
             </nav>
@@ -225,7 +225,7 @@ export default function CommentCaMarche() {
               <a href="https://shop.connectlink.fr" target="_blank" rel="noopener noreferrer" className="c-btn c-btn--primary">
                 Commander COALA
               </a>
-              <Link to="/la-blouse-coala" className="c-btn c-btn--ghost">
+              <Link page="product" className="c-btn c-btn--ghost">
                 Voir la fiche produit <ArrowIcon />
               </Link>
             </div>
@@ -557,7 +557,7 @@ export default function CommentCaMarche() {
                 <a href="https://shop.connectlink.fr" target="_blank" rel="noopener noreferrer" className="c-btn c-btn--accent c-btn--lg">
                   Commander la blouse
                 </a>
-                <Link to="/devis" className="c-btn c-btn--lg" style={{ background: "rgba(255,255,255,0.1)", color: "#F5F0E6", border: "1px solid rgba(255,255,255,0.2)" }}>
+                <Link page="quote" className="c-btn c-btn--lg" style={{ background: "rgba(255,255,255,0.1)", color: "#F5F0E6", border: "1px solid rgba(255,255,255,0.2)" }}>
                   Devis structure
                 </Link>
               </div>
@@ -565,11 +565,11 @@ export default function CommentCaMarche() {
 
             <div style={{ marginTop: 40, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px,1fr))", gap: 1, background: "var(--hair)", border: "1px solid var(--hair)", borderRadius: "var(--r-lg)", overflow: "hidden" }}>
               {[
-                { eyebrow: "La blouse en détail", title: "Fiche produit complète", to: "/la-blouse-coala" },
-                { eyebrow: "Ils l'utilisent", title: "Témoignages & résultats", to: "/preuves-resultats" },
-                { eyebrow: "Questions", title: "FAQ complète", to: "/faq" },
+                { eyebrow: "La blouse en détail", title: "Fiche produit complète", page: "product" as const },
+                { eyebrow: "Ils l'utilisent", title: "Témoignages & résultats", page: "results" as const },
+                { eyebrow: "Questions", title: "FAQ complète", page: "faq" as const },
               ].map((c) => (
-                <Link key={c.to} to={c.to} style={{ display: "flex", flexDirection: "column", gap: 6, padding: "28px 32px", background: "var(--bg)", textDecoration: "none" }}>
+                <Link key={c.page} page={c.page} style={{ display: "flex", flexDirection: "column", gap: 6, padding: "28px 32px", background: "var(--bg)", textDecoration: "none" }}>
                   <span style={{ fontSize: 12, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--muted)" }}>{c.eyebrow}</span>
                   <span style={{ fontSize: 18, fontWeight: 500, color: "var(--ink)" }}>{c.title} →</span>
                 </Link>

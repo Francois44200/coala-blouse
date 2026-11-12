@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Seo } from "@/components/coala/Seo";
-import { Link } from "react-router-dom";
+import { Link } from "@/i18n/Link";
 import { NavBar } from "@/components/coala/NavBar";
 import { Footer } from "@/components/coala/Footer";
 
@@ -208,7 +208,7 @@ function ProductBuy() {
               >
                 <CartIcon /> Commander sur la boutique
               </a>
-              <Link to="/devis" className="c-btn c-btn--secondary c-btn--lg">
+              <Link page="quote" className="c-btn c-btn--secondary c-btn--lg">
                 Devis pour un établissement
               </Link>
             </div>
@@ -397,7 +397,7 @@ function ProductRange() {
 
         <p className="fp-range-note">
           Le harnais pèse environ 200 g et se déploie en une dizaine de secondes. Pour une
-          structure, <Link to="/devis">demandez un devis</Link> plutôt qu'une commande unitaire.
+          structure, <Link page="quote">demandez un devis</Link> plutôt qu'une commande unitaire.
         </p>
       </div>
     </section>
@@ -454,7 +454,7 @@ function ProductGo() {
                   <h3 className="c-h2 fp-go-sub">Le gilet qui protège votre santé pour mieux protéger les <em>autres</em>.</h3>
                   <div className="fp-go-price">
                     <span className="fp-go-price-value">Tarif sur demande</span>
-                    <Link to="/devis" className="c-btn c-btn--accent">
+                    <Link page="quote" className="c-btn c-btn--accent">
                       Demander le tarif <ArrowIcon className="c-arr" />
                     </Link>
                   </div>
@@ -742,10 +742,6 @@ function ProductFAQ() {
       a: "En usage domestique (1-2 transferts/jour) : 4-6 ans. En usage professionnel (10-15 transferts/jour) : 18-24 mois. Le tissu supporte le lavage en machine à 40°C avec séchage délicat.",
     },
     {
-      q: "Est-ce remboursé par la sécu ou la mutuelle ?",
-      a: "COALA n'est pas un dispositif médical inscrit à la LPP. En revanche, plusieurs aides existent : APA, PCH, crédit d'impôt aidants. Voir notre page FAQ pour le détail.",
-    },
-    {
       q: "Puis-je essayer avant d'acheter ?",
       a: "Pas de prêt gracieux, y compris pour les professionnels. Le produit peut être retourné sous 14 jours s'il n'a pas été porté et reste en état neuf, après contrôle du retour.",
     },
@@ -765,7 +761,7 @@ function ProductFAQ() {
             <h2 className="c-h1" style={{ marginTop: 18 }}>
               Cinq questions<br />qu'on nous pose<br />le <em>plus souvent</em>.
             </h2>
-            <Link to="/faq" className="c-btn c-btn--ghost" style={{ marginTop: 24 }}>
+            <Link page="faq" className="c-btn c-btn--ghost" style={{ marginTop: 24 }}>
               Voir toutes les questions <ArrowIcon className="c-arr" />
             </Link>
           </div>
@@ -800,16 +796,16 @@ function ProductFAQ() {
    ============================================================ */
 function CrossLink() {
   const items = [
-    { eyebrow: "Étape suivante", title: "Comment ça marche, concrètement ?", to: "/comment-ca-marche" },
-    { eyebrow: "Vous équipez une équipe ?", title: "Devis pour établissement", to: "/devis" },
-    { eyebrow: "Avis terrain", title: "Lire les témoignages", to: "/preuves-resultats" },
+    { eyebrow: "Étape suivante", title: "Comment ça marche, concrètement ?", page: "howItWorks" as const },
+    { eyebrow: "Vous équipez une équipe ?", title: "Devis pour établissement", page: "quote" as const },
+    { eyebrow: "Avis terrain", title: "Lire les témoignages", page: "results" as const },
   ];
 
   return (
     <section className="fp-crosslink">
       <div className="fp-crosslink-grid">
         {items.map((item, i) => (
-          <Link key={i} to={item.to} className="fp-crosslink-card c-reveal" style={{ transitionDelay: `${i * 60}ms` }}>
+          <Link key={i} page={item.page} className="fp-crosslink-card c-reveal" style={{ transitionDelay: `${i * 60}ms` }}>
             <div>
               <div className="fp-crosslink-eyebrow">{item.eyebrow}</div>
               <div className="fp-crosslink-title">{item.title}</div>
@@ -832,7 +828,7 @@ export default function LaBlouseCoala() {
 
   return (
     <div className="coala-page">
-      <Seo path="/la-blouse-coala" />
+      <Seo page="product" />
 
       <NavBar />
       <main>

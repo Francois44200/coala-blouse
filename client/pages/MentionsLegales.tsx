@@ -5,7 +5,7 @@ import { Footer } from "@/components/coala/Footer";
 export default function MentionsLegales() {
   return (
     <div className="coala-page">
-      <Seo path="/mentions-legales" />
+      <Seo page="legal" />
       <NavBar />
       <main>
         {/* TODO: real content for /mentions-legales */}
