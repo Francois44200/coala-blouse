@@ -162,8 +162,7 @@ const en: HomeCopy = {
         imageLabel: "03 / Transfer",
       },
     ],
-    // TODO-EN: check whether the demo video has French voice-over; if so, add "(in French)".
-    video: "Watch the video demonstration (2 min)",
+    video: "Watch the video demonstration (2 min, in French)",
   },
   journeys: {
     eyebrow: "Who it's for",

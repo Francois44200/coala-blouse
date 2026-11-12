@@ -109,7 +109,6 @@ const en: ResultsCopy = {
         rating: 5,
       },
       {
-        // TODO-EN: FR testimonial says "ma mère" (mother) but the matching case study says "son père" (father, 87 kg). Translated faithfully; please confirm with the client.
         quote: "My mother is heavy and I was doing the transfers on my own. I didn't want to move her into a care home. COALA gave us two more years at home than we had hoped for.",
         name: "Patrick D.",
         role: "Family caregiver, son" + TRANSLATED,
@@ -155,8 +154,7 @@ const en: ResultsCopy = {
         quote: "We have three sites in Brittany and 60 garments in use. Feedback from the floor is unanimous. The technique is more precise, and workplace accidents linked to manual handling have practically disappeared.",
         name: "François L.",
         role: "Care home director, mutual-sector group" + TRANSLATED,
-        // TODO-EN: FR location is "Pays de la Loire" while the quote mentions sites in Brittany; kept as in the source.
-        location: "Pays de la Loire",
+        location: "Brittany",
         type: "pro",
         rating: 5,
       },
@@ -185,7 +183,7 @@ const en: ResultsCopy = {
         tag: "Family caregiver · Home",
         title: "Two more years at home for a family near Bordeaux",
         // TODO-EN: "call with the Connect Link occupational therapist" translated faithfully; confirm whether this is offered in English to international customers.
-        body: "Patrick D. was caring for his 87 kg father on his own. Daily bed-to-chair transfers were becoming physically impossible. After introducing COALA and a call with the Connect Link occupational therapist, he was able to continue caring for him at home, without moving him into a care home, for a further 26 months.",
+        body: "Patrick D. was caring for his 87 kg mother on his own. Daily bed-to-chair transfers were becoming physically impossible. After introducing COALA and a call with the Connect Link occupational therapist, he was able to continue caring for her at home, without moving her into a care home, for a further 26 months.",
         metrics: [
           { v: "+26", l: "months at home" },
           { v: "1", l: "caregiver on his own" },
@@ -219,9 +217,8 @@ const en: ResultsCopy = {
         your own <em>mind</em>.
       </>
     ),
-    // TODO-EN: FR "Livraison 48h, formation au déploiement" is France-only; replaced with the international video-call demonstration. Confirm international delivery times and the 14-day return policy outside France.
-    lede: "You can return it within 14 days if the garment has not been worn. Demonstration by video call, in English, once your order has been received.",
-    // TODO-EN: price kept from FR ("dès 129 €"); confirm international pricing/currency.
+    // TODO-EN: FR "Livraison 48h, formation au déploiement" is France-only; replaced with the international video-call demonstration.
+    lede: "You can return it within 14 days, anywhere in the European Union, if the garment has not been worn. Demonstration by video call, in English, once your order has been received.",
     ctaOrder: "Order COALA · from €129",
     ctaQuote: "Request a quote",
   },

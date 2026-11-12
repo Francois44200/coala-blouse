@@ -11,7 +11,7 @@ export default function MentionsLegales() {
       <Seo page="legal" />
       <NavBar />
       <main>
-        {/* TODO-EN: LCEN mandatory items missing in source (share capital, SIREN/RCS, publication director, host postal address). Not invented. */}
+        {/* TODO-EN: share capital and host postal address still missing (not in the public registry data used). */}
         <section className="c-section-pad-lg">
           <div className="c-container" style={{ maxWidth: "760px" }}>
             <h1 className="c-h1">{t.title}</h1>
@@ -20,10 +20,12 @@ export default function MentionsLegales() {
               <div>
                 <h2 style={{ fontSize: "17px", fontWeight: 500, color: "var(--ink)", marginBottom: "12px" }}>{t.publisherHeading}</h2>
                 <p>
-                  <strong>Connect Link SAS</strong><br />
-                  {/* TODO-EN: source read "Docteur Versin"; corrected to "Docteur Yersin" to match the contact page address. Please confirm. */}
-                  70 rue du Docteur Yersin<br />
-                  59120 Loos · France<br />
+                  <strong>Connect Link SAS</strong> · {t.legalForm}<br />
+                  {t.registeredOffice}: 1 rue Étienne Destranges, 44200 Nantes, France<br />
+                  {t.premises}: Bio-incubateur Eurasanté, 70 rue du Docteur Yersin, 59120 Loos, France<br />
+                  {t.registration} 913 632 683 (SIRET 913 632 683 00029)<br />
+                  {t.vat}: FR04913632683<br />
+                  {t.director}: François-Rémi Roche, {t.directorRole}<br />
                   {t.emailLabel}: <a href="mailto:contact@connectlink.fr" style={{ color: "var(--accent)", textDecoration: "none" }}>contact@connectlink.fr</a>
                 </p>
               </div>

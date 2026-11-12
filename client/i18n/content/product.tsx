@@ -131,9 +131,9 @@ const en: ProductCopy = {
     ctaOrder: "Order COALA",
     ctaQuote: "Request a quote",
     reassuranceAria: "Our commitments",
-    // TODO-EN: removed "Livraison 48-72h · France métropolitaine" (France-only delivery promise). Confirm that free 14-day returns apply to international orders.
+    // TODO-EN: removed "Livraison 48-72h · France métropolitaine" (France-only delivery promise).
     reassurance: [
-      "Free returns within 14 days",
+      "Free returns within 14 days across the EU",
       "Patented French innovation",
       "Machine washable at 40°C",
     ],

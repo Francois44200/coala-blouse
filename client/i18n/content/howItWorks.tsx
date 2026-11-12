@@ -17,6 +17,7 @@ export type HowItWorksCopy = {
     eyebrow: string;
     title: ReactNode;
     iframeTitle: string;
+    note: string;
   };
   steps: {
     eyebrow: string;
@@ -122,8 +123,8 @@ const en: HowItWorksCopy = {
         The COALA technique<br />in <em>real situations</em>.
       </>
     ),
-    // TODO-EN: the embedded YouTube video appears to be French-language. Should we label it "(in French)" or replace it with an English version?
-    iframeTitle: "COALA transfer garment demonstration",
+    iframeTitle: "COALA transfer garment demonstration (in French)",
+    note: "Video in French",
   },
   steps: {
     eyebrow: "Instructions",

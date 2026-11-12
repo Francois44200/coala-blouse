@@ -131,7 +131,6 @@ const en: TeamsCopy = {
         desc: "The person being helped can take a much greater part in their own movement.",
       },
       {
-        // TODO-EN: weight given as "+200g" here but "+280g" in the FAQ (both in French source); confirm the correct figure with Connect Link.
         title: "Easy to integrate",
         desc: "A lightweight work garment (+200g) that can be activated or deactivated in 5 seconds.",
       },
@@ -216,9 +215,8 @@ const en: TeamsCopy = {
         a: "Yes. COALA is already used in several care homes. It meets traceability and hygiene requirements (washable at 40°C, gentle drying) and supports the MSD prevention programmes led by care home medical teams.",
       },
       {
-        // TODO-EN: original "TODO: validate with Connect Link". Weight given as +280g here vs +200g in benefits.
         q: "Is COALA suitable for home care services?",
-        a: "Absolutely. In fact, it was originally designed for home care. Lightweight (+280g), it fits easily into a home care worker's bag. Training can be delivered by video call or during a team meeting.",
+        a: "Absolutely. In fact, it was originally designed for home care. Lightweight (+200g), it fits easily into a home care worker's bag. Training can be delivered by video call or during a team meeting.",
       },
       {
         q: "Can you train a team?",

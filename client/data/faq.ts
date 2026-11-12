@@ -73,7 +73,7 @@ export const FAQ_DATA: FaqCategory[] = [
       },
       {
         q: "Can I return my garment?",
-        a: "Yes, within 14 days, provided the product has not been worn and is as new. Every return is checked before an exchange or refund. For hygiene reasons, the garment is delivered to you sealed.",
+        a: "Yes, within 14 days from anywhere in the European Union, provided the product has not been worn and is as new. Every return is checked before an exchange or refund. For hygiene reasons, the garment is delivered to you sealed.",
       },
       {
         q: "Can I try it before buying?",

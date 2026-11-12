@@ -152,7 +152,7 @@ const META: Record<PageKey, Partial<Record<Locale, Meta>>> = {
     en: {
       title: "Legal notice | COALA",
       description:
-        "Legal notice for coalawear.com, published by Connect Link SAS (Loos, France). Hosted by Netlify.",
+        "Legal notice for coalawear.com, published by Connect Link SAS (Nantes, France). Hosted by Netlify.",
     },
     fr: {
       title: "Mentions légales – Blouse COALA",
@@ -163,7 +163,7 @@ const META: Record<PageKey, Partial<Record<Locale, Meta>>> = {
     en: {
       title: "Privacy policy | COALA",
       description:
-        "Privacy policy for coalawear.com, published by Connect Link SAS (Loos, France).",
+        "Privacy policy for coalawear.com, published by Connect Link SAS (Nantes, France).",
     },
     fr: {
       title: "Politique de confidentialité – Blouse COALA",

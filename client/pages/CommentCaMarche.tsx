@@ -165,6 +165,7 @@ export default function CommentCaMarche() {
                 style={{ display: "block", width: "100%", height: "100%", border: 0 }}
               />
             </div>
+            <p style={{ marginTop: 14, fontSize: 13, color: "rgba(245,240,230,0.6)" }}>{t.video.note}</p>
           </div>
         </section>
 

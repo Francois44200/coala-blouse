@@ -4,6 +4,13 @@ export type LegalCopy = {
   title: string;
   intro: ReactNode;
   publisherHeading: string;
+  legalForm: string;
+  registeredOffice: string;
+  premises: string;
+  registration: string;
+  vat: string;
+  director: string;
+  directorRole: string;
   emailLabel: string;
   hostHeading: string;
   hostText: string;
@@ -22,6 +29,13 @@ const en: LegalCopy = {
     </>
   ),
   publisherHeading: "Publisher",
+  legalForm: "Simplified joint-stock company (SAS) under French law",
+  registeredOffice: "Registered office",
+  premises: "Premises",
+  registration: "Registered with the Nantes Trade and Companies Register (RCS) under number",
+  vat: "EU VAT number",
+  director: "Publication director",
+  directorRole: "President",
   emailLabel: "Email",
   hostHeading: "Hosting",
   hostText: "This website is hosted by",
