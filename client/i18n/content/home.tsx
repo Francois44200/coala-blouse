@@ -109,7 +109,6 @@ const en: HomeCopy = {
       </>
     ),
     lede: "Lifting, moving, sitting up, supporting. Every day, millions of repeated movements, sometimes painful and always under strain. COALA was designed from this reality.",
-    // TODO-EN: all three figures are French sources; consider European equivalents for international markets.
     cards: [
       { stat: "94%", label: "of occupational illnesses among care professionals and caregivers are musculoskeletal disorders (MSDs)", source: "Assurance Maladie (France) 2025" },
       { stat: "4 min", label: "average time for a bed-to-chair transfer with a mechanical lifting aid", source: "BRCS study 2021" },
@@ -185,8 +184,8 @@ const en: HomeCopy = {
     teams: {
       kicker: "02 — Professionals",
       title: "I equip a care team",
-      body: "Home care services, care homes, hospitals, disability services. Quotes, on-site or video demonstrations and supported roll-out, to reduce physical strain and prevent MSDs.",
-      bullets: ["On-site or video demonstration", "Embroidery and customisation for group orders", "Training support and usage feedback", "Dedicated, durable COALA Pro model"],
+      body: "Home care services, care homes, hospitals, disability services. Quotes, video demonstrations in English and supported roll-out, to reduce physical strain and prevent MSDs.",
+      bullets: ["Video demonstration in English once your order is received", "Embroidery and customisation for group orders", "Training support and usage feedback", "Dedicated, durable COALA Pro model"],
       statLabel: "partner organisations equipped",
       ctaPrimary: "Request a quote",
       ctaDemo: "Arrange a demo",
@@ -235,8 +234,7 @@ const en: HomeCopy = {
       },
       {
         q: "Can we arrange a demonstration for our organisation?",
-        // TODO-EN: confirm on-site demonstrations are offered outside France.
-        a: "Yes, on site or by video call depending on your location. A COALA representative presents the product, lets your teams try several sizes and answers their questions. The demonstration is free and comes with no obligation.",
+        a: "Yes, by video call in English once your order has been received. A COALA representative presents the product, shows your teams how to use it and answers their questions. The demonstration is free.",
       },
       {
         q: "When is COALA not the right solution?",
@@ -255,11 +253,10 @@ const en: HomeCopy = {
     ctaOrder: "Order COALA",
     ctaQuote: "Request a quote",
     ctaAdvice: "Talk to us before buying",
-    // TODO-EN: FR shows both "1000+" (here) and "1500+" (journeys section); please confirm the figure.
     trust: [
       { strong: "24 h", sub: "average response time" },
       { strong: "14\u00a0days", sub: "to return your order" },
-      { strong: "Trusted by 1,000+ caregivers and care professionals in France", sub: "", wide: true },
+      { strong: "Trusted by 1,500+ caregivers and care professionals in France", sub: "", wide: true },
     ],
   },
 };
