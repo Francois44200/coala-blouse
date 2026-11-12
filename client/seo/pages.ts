@@ -14,9 +14,14 @@ export const NOINDEX_PAGES: PageKey[] = ["legal", "privacy"];
 
 type Meta = { title: string; description: string };
 
-// TODO-EN: only French metadata exists so far; other locales fall back to it until step 2 (translation).
+// Locales without their own entry fall back to English, then French.
 const META: Record<PageKey, Partial<Record<Locale, Meta>>> = {
   home: {
+    en: {
+      title: "COALA – Transfer garment for caregivers and care teams",
+      description:
+        "COALA makes everyday transfers easier, reduces physical strain on caregivers and helps keep people with reduced mobility safe. Patented French innovation.",
+    },
     fr: {
       title: "Blouse COALA – La blouse de transfert pour aidants et soignants",
       description:
@@ -107,7 +112,7 @@ const META: Record<PageKey, Partial<Record<Locale, Meta>>> = {
   },
 };
 
-export const metaFor = (page: PageKey, locale: Locale): Meta => META[page][locale] ?? META[page].fr;
+export const metaFor = (page: PageKey, locale: Locale): Meta => META[page][locale] ?? META[page].en ?? META[page].fr;
 
 const PRODUCT_NAME: Partial<Record<Locale, string>> = {
   en: "COALA transfer garment",
