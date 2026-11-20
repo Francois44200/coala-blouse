@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Seo } from "@/components/coala/Seo";
 import { useLocale } from "@/i18n/LocaleContext";
 import { NavBar } from "@/components/coala/NavBar";
@@ -27,6 +27,8 @@ export default function Contact() {
   const t = useCopy(CONTACT);
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
+  const [pageUrl, setPageUrl] = useState("");
+  useEffect(() => setPageUrl(window.location.href), []);
 
   const invalid = (k: FieldName) => (errors[k] ? true : undefined);
   const describedBy = (k: FieldName) => (errors[k] ? `ct-err-${k}` : undefined);
@@ -47,11 +49,13 @@ export default function Contact() {
 
     setStatus("sending");
     try {
-      const formData = new FormData(form);
+      const fields = Object.fromEntries(
+        Array.from(new FormData(form).entries()).filter(([, v]) => typeof v === "string"),
+      ) as Record<string, string>;
       const res = await fetch("/", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(formData as unknown as Record<string, string>).toString(),
+        body: new URLSearchParams({ ...fields, "form-name": "contact-intl", langue: locale, page: window.location.href }).toString(),
       });
       if (!res.ok) throw new Error();
       setStatus("sent");
@@ -109,6 +113,7 @@ export default function Contact() {
               >
                 <input type="hidden" name="form-name" value="contact-intl" />
                 <input type="hidden" name="langue" value={locale} />
+                <input type="hidden" name="page" value={pageUrl} />
                 <label className="ct-honey" aria-hidden="true">
                   {t.honeypot}
                   <input type="text" name="bot-field" tabIndex={-1} autoComplete="off" />
