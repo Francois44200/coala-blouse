@@ -30,7 +30,7 @@ export default function JAideUnProche() {
     {
       icon: Leaf,
       title: "Respecte la personne",
-      description: "Tissu doux, port digne, vêtements gardés pendant le transfert",
+      description: "Aucun vêtement à retirer, contact visuel conservé, participation de la personne",
     },
     {
       icon: Heart,
@@ -126,7 +126,7 @@ export default function JAideUnProche() {
                 {
                   num: "01",
                   title: "Enfiler",
-                  desc: "Votre proche porte COALA comme une blouse classique. Mise en place rapide, par devant ou par le bas.",
+                  desc: "Vous portez COALA comme une blouse classique. Mise en place rapide, par devant ou par le bas.",
                 },
                 {
                   num: "02",

@@ -250,7 +250,7 @@ function FeatureGrid() {
     {
       tag: "03 · Contention désactivable",
       title: "Relâchement en 5 secondes",
-      body: "Une fois les transferts réalisés, l'aidant relâche les zones de contention et replace les prises instantanément. Aucune contention une fois relâchée, COALA est imperceptible pour l'utilisateur comme pour le regard des autres.",
+      body: "Une fois les transferts réalisés, l'aidant relâche les zones de contention et replace les prises instantanément. Aucune contention une fois relâchée, COALA est imperceptible pour l'aidant comme pour le regard des autres.",
       src: `${SHOP_IMG}/COALAouverteharnais.png?v=1770111585`,
       label: "Harnais interne de la blouse COALA, relâchable en cinq secondes",
       fit: "contain" as const,

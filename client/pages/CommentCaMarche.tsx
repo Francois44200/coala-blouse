@@ -92,7 +92,7 @@ const STEPS_DESEQUIPER = [
   { n: "02", title: "Libérer la tension des épaules", body: "Relevez les tenseurs sous les aisselles pour relâcher les bretelles." },
   { n: "03", title: "Déscratcher la ceinture lombaire", body: "Ouvrez la ceinture pour supprimer complètement la tension." },
   { n: "04", title: "Ranger la ceinture", body: "Rescratchez les deux extrémités de la ceinture à l'intérieur des deux pans de la blouse." },
-  { n: "05", title: "Refermer les deux boutons du bas", body: "COALA redevient une blouse ordinaire, imperceptible pour l'utilisateur comme pour le regard des autres." },
+  { n: "05", title: "Refermer les deux boutons du bas", body: "COALA redevient une blouse ordinaire, imperceptible pour l'aidant comme pour le regard des autres." },
 ];
 
 /* ── Situations d'usage ── */
