@@ -78,7 +78,7 @@ function useReveal() {
    ============================================================ */
 function HeroVisual() {
   return (
-    <div style={{ position: "relative", aspectRatio: "5/6", width: "100%" }}>
+    <div style={{ position: "relative", aspectRatio: "3/2", width: "100%" }}>
       <div style={{ position: "absolute", inset: 0, borderRadius: 0, overflow: "hidden", boxShadow: "0 24px 56px -28px rgba(15,39,71,0.32), 0 2px 6px rgba(15,39,71,0.06)", backgroundImage: "url(https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F3db594d5efc34d709b60baa2c75efe10)", backgroundRepeat: "no-repeat", backgroundPosition: "center", backgroundSize: "cover" }}>
 
         {/* Floating card — bottom right */}
