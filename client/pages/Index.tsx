@@ -228,11 +228,12 @@ function ImageBanner() {
         aria-label="Présentation visuelle de COALA"
         className="c-reveal"
         style={{
-          minHeight: 400,
+          aspectRatio: "1392 / 516",
+          width: "100%",
           backgroundImage: "url(https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2Fe02adac6e7ff4327994fcd0a0243efaa)",
           backgroundRepeat: "no-repeat",
           backgroundPosition: "center",
-          backgroundSize: "cover",
+          backgroundSize: "contain",
         }}
       />
     </section>
