@@ -129,7 +129,7 @@ function HeroVisual() {
           </defs>
           <rect width="400" height="460" fill="url(#jvGrad)" />
           <image
-            href="https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F01b497e6c5b14ea095fe4b1e4cc1eb3e?format=webp&width=800"
+            href="/images/equipe-visuel.webp"
             x="0"
             y="0"
             width="400"
@@ -194,7 +194,7 @@ function Structures() {
           </div>
           <div className="je-struct-media c-reveal" style={{ transitionDelay: "120ms" }}>
             <img
-              src="https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F1bc224f743604b689637e6eeadd9b29c?format=webp&width=900"
+              src="/images/equipe-soignantes.webp"
               alt="Équipe de soignantes équipées de la blouse COALA"
               loading="lazy"
               decoding="async"
@@ -422,7 +422,7 @@ function Partnerships() {
           </div>
           <figure className="je-partnerships-photo">
             <img
-              src="https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2Fd1dd2c2d8a03430bab49fb03cf043215?format=webp&width=800"
+              src="/images/soignante-blouse.webp"
               alt="Soignante portant la blouse COALA"
               loading="lazy"
               decoding="async"

@@ -79,7 +79,7 @@ function useReveal() {
 function HeroVisual() {
   return (
     <div style={{ position: "relative", aspectRatio: "5/6", width: "100%" }}>
-      <div style={{ position: "absolute", inset: 0, borderRadius: 0, overflow: "hidden", boxShadow: "0 24px 56px -28px rgba(15,39,71,0.32), 0 2px 6px rgba(15,39,71,0.06)", backgroundImage: "url(https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F3db594d5efc34d709b60baa2c75efe10)", backgroundRepeat: "no-repeat", backgroundPosition: "center", backgroundSize: "cover" }}>
+      <div style={{ position: "absolute", inset: 0, borderRadius: 0, overflow: "hidden", boxShadow: "0 24px 56px -28px rgba(15,39,71,0.32), 0 2px 6px rgba(15,39,71,0.06)", backgroundImage: "url(/images/home-hero.jpg)", backgroundRepeat: "no-repeat", backgroundPosition: "center", backgroundSize: "cover" }}>
 
         {/* Floating card — bottom right */}
         <div style={{ position: "absolute", bottom: "6%", right: "4%", background: "rgba(251,247,238,0.96)", backdropFilter: "blur(8px)", border: "1px solid rgba(15,39,71,0.08)", borderRadius: 14, padding: "14px 16px", boxShadow: "0 12px 32px -16px rgba(0,0,0,0.4)", minWidth: 240 }}>
@@ -105,7 +105,7 @@ function HeroVisual() {
 function SolutionVisual() {
   return (
     <div style={{ width: "100%" }}>
-      <div style={{ position: "relative", background: "var(--bg-elev)", backgroundImage: "url(https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2Feb04f1d723b64f49bc6ed25c988cf50a)", backgroundRepeat: "no-repeat", backgroundPosition: "center", backgroundSize: "cover", border: "1px solid rgba(211,184,114,1)", borderRadius: 20, padding: 32, aspectRatio: "4/5", overflow: "hidden" }}>
+      <div style={{ position: "relative", background: "var(--bg-elev)", backgroundImage: "url(/images/home-visuel-blouse.jpg)", backgroundRepeat: "no-repeat", backgroundPosition: "center", backgroundSize: "cover", border: "1px solid rgba(211,184,114,1)", borderRadius: 20, padding: 32, aspectRatio: "4/5", overflow: "hidden" }}>
         <div aria-hidden="true" style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(to right, rgba(13,31,54,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(13,31,54,0.04) 1px, transparent 1px)", backgroundSize: "32px 32px", maskImage: "radial-gradient(70% 70% at 50% 50%, #000 60%, transparent 100%)", WebkitMaskImage: "radial-gradient(70% 70% at 50% 50%, #000 60%, transparent 100%)" }} />
         <span style={{ position: "absolute", top: 16, left: 20, fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)" }}>01</span>
         <span style={{ position: "absolute", top: 16, right: 20, fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)" }}>HP COALA - M</span>
@@ -119,9 +119,9 @@ function SolutionVisual() {
    Step Images
    ============================================================ */
 const stepImages = [
-  { src: "https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F0a03b36aafd94e879a675579ed372b0d", label: "01 / ENFILER" },
-  { src: "https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2Fbc9ace64599c4ec3bb75db9bf60439cf", label: "02 / ACCOMPAGNER" },
-  { src: "https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F3a46e9d90cd840f0a0631429d562624c", label: "03 / TRANSFÉRER" },
+  { src: "/images/etape-01-enfiler.jpg", label: "01 / ENFILER" },
+  { src: "/images/etape-02-accompagner.webp", label: "02 / ACCOMPAGNER" },
+  { src: "/images/etape-03-transferer.jpg", label: "03 / TRANSFÉRER" },
 ];
 
 function StepIllu({ n }: { n: number }) {
@@ -231,7 +231,7 @@ function ImageBanner() {
         style={{
           aspectRatio: "1392 / 516",
           width: "100%",
-          backgroundImage: "url(https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2Fe02adac6e7ff4327994fcd0a0243efaa)",
+          backgroundImage: "url(/images/home-bandeau.jpg)",
           backgroundRepeat: "no-repeat",
           backgroundPosition: "center",
           backgroundSize: "contain",

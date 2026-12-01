@@ -4,7 +4,7 @@ export const SITE_URL = "https://blousecoala.fr";
 
 // Photo principale de la home (visuel hero, client/pages/Index.tsx), servie en JPEG 1200 px.
 export const DEFAULT_OG_IMAGE =
-  "https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F3db594d5efc34d709b60baa2c75efe10?format=jpeg&width=1200";
+  "https://blousecoala.fr/images/og-home.jpg";
 
 // Valeur devinée : logo carré COALA hébergé sur la boutique Shopify (aucun logo carré dans /public).
 const ORGANIZATION_LOGO = "https://shop.connectlink.fr/cdn/shop/files/Logo_COALA_carre.png";

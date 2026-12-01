@@ -408,7 +408,7 @@ function ProductRange() {
    ProductGo — COALA Go, le gilet pour les métiers de l'urgence
    ============================================================ */
 const GO_LOGO = "/brand/coala-go-logo.png";
-const GO_PHOTO = "https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F1823418be48b425d9d9a58c3de412db6?format=webp&width=900";
+const GO_PHOTO = "/images/coala-go-photo.webp";
 
 const GO_BENEFITS = [
   { titre: "Réduit les efforts sur le dos", detail: "Le système COALA transfère les forces des épaules vers le bassin et le bas du dos." },
