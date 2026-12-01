@@ -1,9 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "@/i18n/Link";
-import type { PageKey } from "@/i18n/routes";
-import { LanguageSwitcher } from "./LanguageSwitcher";
-import { useCopy } from "@/i18n/useCopy";
-import { NAV, type NavCopy } from "@/i18n/content/nav";
+import { Link } from "react-router-dom";
 
 const CartIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -12,10 +8,15 @@ const CartIcon = () => (
   </svg>
 );
 
-const NAV_LINKS: (PageKey & keyof NavCopy)[] = ["product", "howItWorks", "teams", "results", "faq"];
+const NAV_LINKS = [
+  { key: "produit", label: "Nos produits", to: "/la-blouse-coala" },
+  { key: "comment", label: "Comment ça marche", to: "/comment-ca-marche" },
+  { key: "pour-qui", label: "Pour les pros", to: "/j-equipe-une-equipe" },
+  { key: "preuves", label: "Témoignages", to: "/preuves-resultats" },
+  { key: "faq", label: "FAQ", to: "/faq" },
+];
 
 export function NavBar() {
-  const t = useCopy(NAV);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -25,29 +26,28 @@ export function NavBar() {
   }, []);
 
   return (
-    <nav className={`c-nav${scrolled ? " c-nav--scrolled" : ""}`} aria-label={t.mainNav}>
+    <nav className={`c-nav${scrolled ? " c-nav--scrolled" : ""}`} aria-label="Navigation principale">
       <div className="c-nav__inner c-container">
         <div className="c-nav__left">
-          <Link page="home" className="c-logo" aria-label={t.home}>
+          <Link to="/" className="c-logo" aria-label="COALA — Accueil">
             <img
               src="https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2Fb05481afa26c4be590a522f19604a999?format=webp&width=800&height=1200"
               alt="COALA"
               className="c-logo__img"
             />
           </Link>
-          <span className="c-nav__by">{t.by}</span>
+          <span className="c-nav__by">par Connect Link</span>
         </div>
         <ul className="c-nav__links" role="list">
-          {NAV_LINKS.map((page) => (
-            <li key={page}>
-              <Link page={page}>{t[page]}</Link>
+          {NAV_LINKS.map((item) => (
+            <li key={item.key}>
+              <Link to={item.to}>{item.label}</Link>
             </li>
           ))}
         </ul>
         <div className="c-nav__cta">
-          <LanguageSwitcher />
-          <Link page="quote" className="c-btn c-btn--ghost c-btn--sm">
-            {t.quote}
+          <Link to="/devis" className="c-btn c-btn--ghost c-btn--sm">
+            Demander un devis
           </Link>
           <a
             href="https://shop.connectlink.fr"
@@ -55,7 +55,7 @@ export function NavBar() {
             rel="noopener noreferrer"
             className="c-btn c-btn--primary c-btn--sm"
           >
-            <CartIcon /> {t.order}
+            <CartIcon /> Commander
           </a>
         </div>
       </div>

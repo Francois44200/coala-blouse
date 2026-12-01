@@ -1,0 +1,41 @@
+# --- Ancien domaine connectlink.fr -> blousecoala.fr ---
+
+# Version sans www : renvoyée vers www, puis règles ci-dessous
+https://connectlink.fr/*   https://www.connectlink.fr/:splat   301!
+
+# Pages principales
+https://www.connectlink.fr/                    https://blousecoala.fr/                   301!
+https://www.connectlink.fr/solution            https://blousecoala.fr/la-blouse-coala    301!
+https://www.connectlink.fr/histoire            https://blousecoala.fr/a-propos           301!
+https://www.connectlink.fr/demandez-un-devis   https://blousecoala.fr/devis              301!
+https://www.connectlink.fr/contact             https://blousecoala.fr/contact            301!
+https://www.connectlink.fr/mentions-legales    https://blousecoala.fr/mentions-legales   301!
+https://www.connectlink.fr/actualites          https://blousecoala.fr/preuves-resultats  301!
+
+# Articles
+https://www.connectlink.fr/coala-dans-les-ehpad-du-groupe-vyv3                     https://blousecoala.fr/preuves-resultats  301!
+https://www.connectlink.fr/coala-laureat-du-silver-eco-festival-2024               https://blousecoala.fr/preuves-resultats  301!
+https://www.connectlink.fr/connect-link-remporte-le-prix-innovation-et-prevention  https://blousecoala.fr/preuves-resultats  301!
+https://www.connectlink.fr/connect-link-remporte-le-prix-silver-surfer             https://blousecoala.fr/preuves-resultats  301!
+https://www.connectlink.fr/coala-present-le-27-novembre                            https://blousecoala.fr/preuves-resultats  301!
+
+# Fichiers
+https://www.connectlink.fr/V1223%20FR%20PLAQUETTE%20COALA.pdf   https://blousecoala.fr/la-blouse-coala    301!
+https://www.connectlink.fr/_download_/*                         https://blousecoala.fr/comment-ca-marche  301!
+
+# Anciennes pages WooCommerce -> boutique Shopify
+https://www.connectlink.fr/boutique     https://shop.connectlink.fr/          301!
+https://www.connectlink.fr/panier       https://shop.connectlink.fr/cart      301!
+https://www.connectlink.fr/commander    https://shop.connectlink.fr/          301!
+https://www.connectlink.fr/mon-compte   https://shop.connectlink.fr/account   301!
+
+# Résidus WordPress
+https://www.connectlink.fr/author/*      https://blousecoala.fr/a-propos           301!
+https://www.connectlink.fr/category/*    https://blousecoala.fr/preuves-resultats  301!
+https://www.connectlink.fr/feed/*        https://blousecoala.fr/                   301!
+https://www.connectlink.fr/wp-content/*  https://blousecoala.fr/                   301!
+https://www.connectlink.fr/wp-admin/*    https://blousecoala.fr/                   301!
+https://www.connectlink.fr/wp-login.php  https://blousecoala.fr/                   301!
+
+# Filet de sécurité : toute autre URL vers l'accueil
+https://www.connectlink.fr/*   https://blousecoala.fr/   301!

@@ -2,7 +2,17 @@
   command = "npm run build:client"
   publish = "dist/spa"
 
-# Per-locale privacy-policy redirects are generated into dist/spa/_redirects by scripts/prerender.mjs.
+[[redirects]]
+  from = "/politique-confidentialite"
+  to = "https://shop.connectlink.fr/policies/privacy-policy"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cgv"
+  to = "https://shop.connectlink.fr/policies/terms-of-sale"
+  status = 301
+  force = true
 
 # SPA fallback — routes without a pre-rendered page serve the untouched shell
 [[redirects]]

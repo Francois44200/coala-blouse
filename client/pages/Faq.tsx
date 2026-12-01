@@ -1,11 +1,9 @@
 import { useState, useMemo, useEffect, useRef, useId } from "react";
 import { Seo } from "@/components/coala/Seo";
-import { Link } from "@/i18n/Link";
+import { Link } from "react-router-dom";
 import { NavBar } from "@/components/coala/NavBar";
 import { Footer } from "@/components/coala/Footer";
-import { FAQ } from "@/data/faq";
-import { FAQ_PAGE } from "@/i18n/content/faq";
-import { useCopy } from "@/i18n/useCopy";
+import { FAQ_DATA } from "@/data/faq";
 
 /* ── Icons ── */
 const ArrowIcon = ({ className = "" }: { className?: string }) => (
@@ -37,6 +35,7 @@ function useReveal() {
   }, []);
 }
 
+const TOTAL_QUESTIONS = FAQ_DATA.reduce((acc, cat) => acc + cat.items.length, 0);
 
 /* ── Accordion item ── */
 function AccordionItem({
@@ -87,31 +86,31 @@ function AccordionItem({
 
 /* ── Hero ── */
 function FaqHero() {
-  const t = useCopy(FAQ_PAGE).hero;
   return (
     <section className="fq-hero">
       <div className="c-container">
         <div className="fq-hero-inner c-reveal">
           <p className="c-eyebrow" style={{ justifyContent: "center" }}>
-            <span className="c-dot" />{t.eyebrow}
+            <span className="c-dot" />Centre d'aide
           </p>
           <h1 className="c-h1 fq-hero-title">
-            {t.title}
+            Toutes les questions,<br />une <em>réponse</em> chacune.
           </h1>
           <p className="c-lede fq-hero-lede">
-            {t.lede}
+            Six catégories, quelque trente réponses détaillées. Tapez un mot-clé,
+            parcourez par thème, ou écrivez-nous directement si vous ne trouvez pas.
           </p>
           <div className="fq-hero-ctas">
             <a href="#categories" className="c-btn c-btn--ghost">
-              {t.cta} <ArrowIcon className="c-arr" />
+              Parcourir les catégories <ArrowIcon className="c-arr" />
             </a>
           </div>
           <div className="fq-hero-meta">
-            <span>{t.meta[0]}</span>
+            <span>Aidants familiaux</span>
             <span className="fq-sep">·</span>
-            <span>{t.meta[1]}</span>
+            <span>Pros &amp; établissements</span>
             <span className="fq-sep">·</span>
-            <span>{t.meta[2]}</span>
+            <span>Mise à jour mensuelle</span>
           </div>
         </div>
       </div>
@@ -121,9 +120,6 @@ function FaqHero() {
 
 /* ── Main FAQ content ── */
 function FaqContent() {
-  const t = useCopy(FAQ_PAGE);
-  const FAQ_DATA = useCopy(FAQ);
-  const TOTAL_QUESTIONS = FAQ_DATA.reduce((acc, cat) => acc + cat.items.length, 0);
   const [query, setQuery] = useState("");
   const [openId, setOpenId] = useState<string | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
@@ -137,7 +133,7 @@ function FaqContent() {
         (it) => it.q.toLowerCase().includes(q) || it.a.toLowerCase().includes(q)
       ),
     })).filter((cat) => cat.items.length > 0);
-  }, [query, FAQ_DATA]);
+  }, [query]);
 
   const filteredCount = filtered.reduce((acc, cat) => acc + cat.items.length, 0);
 
@@ -159,16 +155,16 @@ function FaqContent() {
                 ref={searchRef}
                 type="search"
                 className="fq-search-input"
-                placeholder={t.search.placeholder(TOTAL_QUESTIONS)}
+                placeholder={`Rechercher dans ${TOTAL_QUESTIONS} questions…`}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                aria-label={t.search.ariaLabel}
+                aria-label="Rechercher dans la FAQ"
               />
               {query && (
                 <button
                   className="fq-search-clear"
                   onClick={() => { setQuery(""); searchRef.current?.focus(); }}
-                  aria-label={t.search.clear}
+                  aria-label="Effacer la recherche"
                 >
                   ×
                 </button>
@@ -177,11 +173,11 @@ function FaqContent() {
             <div className="fq-search-meta">
               {query ? (
                 <>
-                  {t.search.results(filteredCount)} ·{" "}
-                  <button className="fq-link" onClick={() => setQuery("")}>{t.search.showAll}</button>
+                  {filteredCount} résultat{filteredCount !== 1 ? "s" : ""} ·{" "}
+                  <button className="fq-link" onClick={() => setQuery("")}>tout afficher</button>
                 </>
               ) : (
-                <>{t.search.summary(FAQ_DATA.length, TOTAL_QUESTIONS)}</>
+                <>6 catégories · {TOTAL_QUESTIONS} questions au total</>
               )}
             </div>
           </div>
@@ -190,8 +186,8 @@ function FaqContent() {
         {/* Grid: TOC + content */}
         <div className="fq-grid">
           {/* Sidebar TOC */}
-          <aside className="fq-toc c-reveal" aria-label={t.toc.ariaLabel}>
-            <div className="fq-toc-label">{t.toc.label}</div>
+          <aside className="fq-toc c-reveal" aria-label="Catégories">
+            <div className="fq-toc-label">Catégories</div>
             <nav>
               {FAQ_DATA.map((cat) => (
                 <a
@@ -205,9 +201,9 @@ function FaqContent() {
               ))}
             </nav>
             <div className="fq-toc-help">
-              <div className="fq-toc-help-tag">{t.toc.helpTag}</div>
-              <Link page="contact" className="fq-toc-help-link">
-                {t.toc.helpLink} <ArrowIcon className="c-arr" />
+              <div className="fq-toc-help-tag">Pas de réponse ?</div>
+              <Link to="/contact" className="fq-toc-help-link">
+                Écrire à notre équipe <ArrowIcon className="c-arr" />
               </Link>
             </div>
           </aside>
@@ -220,7 +216,7 @@ function FaqContent() {
                   <p className="fq-cat-tag">{cat.label}</p>
                   <h2 className="c-h2">{cat.desc}</h2>
                   <p className="fq-cat-meta">
-                    {t.questionCount(cat.items.length)}
+                    {cat.items.length} question{cat.items.length !== 1 ? "s" : ""}
                   </p>
                 </header>
                 <div className="fq-list" role="list">
@@ -250,13 +246,13 @@ function FaqContent() {
                   </svg>
                 </div>
                 <h3 className="c-h3" style={{ marginTop: 16 }}>
-                  {t.empty.title(query)}
+                  Aucune réponse pour « {query} ».
                 </h3>
                 <p style={{ marginTop: 8, color: "var(--ink-2)" }}>
-                  {t.empty.body}
+                  Reformulez votre recherche, ou écrivez-nous directement.
                 </p>
-                <Link page="contact" className="c-btn c-btn--secondary" style={{ marginTop: 24 }}>
-                  {t.empty.cta} <ArrowIcon className="c-arr" />
+                <Link to="/contact" className="c-btn c-btn--secondary" style={{ marginTop: 24 }}>
+                  Nous écrire <ArrowIcon className="c-arr" />
                 </Link>
               </div>
             )}
@@ -269,15 +265,17 @@ function FaqContent() {
 
 /* ── CrossLink ── */
 function CrossLink() {
-  const t = useCopy(FAQ_PAGE);
-  const pages = ["contact", "quote", "product"] as const;
-  const items = pages.map((page, i) => ({ ...t.crossLinks[i], page }));
+  const items = [
+    { eyebrow: "Toujours pas trouvé ?", title: "Écrire à l'équipe COALA", to: "/contact" },
+    { eyebrow: "Vous équipez une équipe ?", title: "Devis pros sous 48h", to: "/devis" },
+    { eyebrow: "Le produit en détail", title: "Voir la fiche complète", to: "/la-blouse-coala" },
+  ];
 
   return (
     <section className="fp-crosslink">
       <div className="fp-crosslink-grid">
         {items.map((item, i) => (
-          <Link key={i} page={item.page} className="fp-crosslink-card c-reveal" style={{ transitionDelay: `${i * 60}ms` }}>
+          <Link key={i} to={item.to} className="fp-crosslink-card c-reveal" style={{ transitionDelay: `${i * 60}ms` }}>
             <div>
               <div className="fp-crosslink-eyebrow">{item.eyebrow}</div>
               <div className="fp-crosslink-title">{item.title}</div>
@@ -298,7 +296,7 @@ export default function Faq() {
 
   return (
     <div className="coala-page">
-      <Seo page="faq" />
+      <Seo path="/faq" />
 
       <NavBar />
       <main>
