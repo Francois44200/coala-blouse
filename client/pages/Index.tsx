@@ -1,10 +1,8 @@
 import { useState, useEffect } from "react";
 import { Seo } from "@/components/coala/Seo";
-import { Link } from "@/i18n/Link";
+import { Link } from "react-router-dom";
 import { NavBar } from "@/components/coala/NavBar";
 import { Footer } from "@/components/coala/Footer";
-import { useCopy } from "@/i18n/useCopy";
-import { HOME } from "@/i18n/content/home";
 
 /* ============================================================
    Icons
@@ -79,7 +77,6 @@ function useReveal() {
    Hero Visual
    ============================================================ */
 function HeroVisual() {
-  const t = useCopy(HOME).hero;
   return (
     <div style={{ position: "relative", aspectRatio: "5/6", width: "100%" }}>
       <div style={{ position: "absolute", inset: 0, borderRadius: 0, overflow: "hidden", boxShadow: "0 24px 56px -28px rgba(15,39,71,0.32), 0 2px 6px rgba(15,39,71,0.06)", backgroundImage: "url(https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F3db594d5efc34d709b60baa2c75efe10)", backgroundRepeat: "no-repeat", backgroundPosition: "center", backgroundSize: "cover" }}>
@@ -89,8 +86,8 @@ function HeroVisual() {
           <div style={{ fontFamily: "var(--font-sans)", fontSize: 44, fontWeight: 500, letterSpacing: "-0.03em", color: "#0D1F36", lineHeight: 1 }}>
             95<span style={{ fontSize: 22, color: "#C97A52" }}>%</span>
           </div>
-          <div style={{ marginTop: 8, fontSize: 12.5, color: "#2A3B53", lineHeight: 1.35 }}>{t.statLabel}</div>
-          <div style={{ marginTop: 8, fontSize: 11, color: "#6B7891", fontStyle: "italic" }}>{t.statSource}</div>
+          <div style={{ marginTop: 8, fontSize: 12.5, color: "#2A3B53", lineHeight: 1.35 }}>d'impact sur la Santé et les Conditions de Travail des Aidants à Domicile&nbsp;</div>
+          <div style={{ marginTop: 8, fontSize: 11, color: "#6B7891", fontStyle: "italic" }}>Étude ARACT 2026 · n=48 soignants / n=665 patients / Utilisation quotidienne sur 12 mois</div>
         </div>
 
         {/* Reference */}
@@ -122,16 +119,17 @@ function SolutionVisual() {
    Step Images
    ============================================================ */
 const stepImages = [
-  "https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F0a03b36aafd94e879a675579ed372b0d",
-  "https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2Fbc9ace64599c4ec3bb75db9bf60439cf",
-  "https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F3a46e9d90cd840f0a0631429d562624c",
+  { src: "https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F0a03b36aafd94e879a675579ed372b0d", label: "01 / ENFILER" },
+  { src: "https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2Fbc9ace64599c4ec3bb75db9bf60439cf", label: "02 / ACCOMPAGNER" },
+  { src: "https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F3a46e9d90cd840f0a0631429d562624c", label: "03 / TRANSFÉRER" },
 ];
 
-function StepIllu({ n, label }: { n: number; label: string }) {
+function StepIllu({ n }: { n: number }) {
+  const step = stepImages[n];
   return (
     <img
-      src={stepImages[n]}
-      alt={label}
+      src={step.src}
+      alt={step.label}
       loading="lazy"
       decoding="async"
       style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "center" }}
@@ -143,7 +141,6 @@ function StepIllu({ n, label }: { n: number; label: string }) {
    Page Sections
    ============================================================ */
 function Hero() {
-  const t = useCopy(HOME).hero;
   return (
     <section style={{ padding: "48px 0 96px", position: "relative", isolation: "isolate" }}>
       <div aria-hidden="true" style={{ position: "absolute", inset: "-120px -10% auto -10%", height: 540, background: "radial-gradient(60% 70% at 78% 20%, rgba(220,234,255,0.7) 0%, transparent 60%), radial-gradient(50% 60% at 10% 40%, rgba(244,221,205,0.6) 0%, transparent 60%)", zIndex: -1, pointerEvents: "none" }} />
@@ -153,34 +150,36 @@ function Hero() {
           <div>
             <div className="c-tag">
               <span className="c-dot" />
-              {t.tag}
+              Aide textile au transfert · COALA par Connect Link
             </div>
             <h1 className="c-h-display" style={{ marginTop: 28 }}>
-              {t.title}
+              La blouse qui <em>protège</em>{" "}<br />
+              celles et ceux<br />
+              qui aident.
             </h1>
             <p className="c-lede" style={{ marginTop: 28 }}>
-              {t.lede}
+              COALA accompagne les gestes de transfert du quotidien — pour soulager les aidants,
+              sécuriser les personnes accompagnées, et retrouver de la fluidité dans les soins.
             </p>
 
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 40, alignItems: "center" }}>
-              <Link page="family" className="c-btn c-btn--primary c-btn--lg">
-                <UserIcon /> {t.ctaFamily}
+              <Link to="/j-aide-un-proche" className="c-btn c-btn--primary c-btn--lg">
+                <UserIcon /> J'aide un proche
               </Link>
-              <Link page="teams" className="c-btn c-btn--secondary c-btn--lg">
-                <TeamIcon /> {t.ctaTeams}
+              <Link to="/j-equipe-une-equipe" className="c-btn c-btn--secondary c-btn--lg">
+                <TeamIcon /> J'équipe une équipe
               </Link>
-              <Link page="howItWorks" className="c-btn c-btn--ghost">
-                <PlayIcon /> {t.ctaHow} <ArrowIcon className="c-arr" />
+              <Link to="/comment-ca-marche" className="c-btn c-btn--ghost">
+                <PlayIcon /> Voir comment ça marche <ArrowIcon className="c-arr" />
               </Link>
             </div>
 
             <div style={{ marginTop: 36, fontSize: 13.5, color: "var(--muted)", display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
-              {t.trust.map((item, i) => (
-                <span key={item} style={{ display: "contents" }}>
-                  {i > 0 && <span style={{ opacity: 0.5 }}>·</span>}
-                  <span>{item}</span>
-                </span>
-              ))}
+              <span>Innovation française brevetée</span>
+              <span style={{ opacity: 0.5 }}>·</span>
+              <span>Lavable &amp; réutilisable</span>
+              <span style={{ opacity: 0.5 }}>·</span>
+              <span>Utilisé en EHPAD &amp; à domicile</span>
             </div>
           </div>
 
@@ -196,20 +195,20 @@ function Hero() {
 
 function LogosBar() {
   const partners = ["Eurasanté", "VYV³", "ADMR", "AG2R La Mondiale", "BPI France", "Métropole Européenne de Lille", "Groupe AHNAC", "Euramaterials"];
-  const t = useCopy(HOME).logos;
+  const awards = ["French Tech 2023", "Prix Santexpo FHF 2026", "Lauréat Silver Eco Festival 2024", "Prix Janus de l'Institut Français du Design 2026", "Prix Salon SAP 2024"];
   return (
-    <section aria-label={t.ariaLabel} style={{ padding: "24px 0 56px" }}>
+    <section aria-label="Partenaires et distinctions" style={{ padding: "24px 0 56px" }}>
       <div className="c-container c-reveal">
         <div style={{ borderTop: "1px solid var(--hair)", borderBottom: "1px solid var(--hair)", padding: "28px 0" }}>
-          <p style={{ fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)", textAlign: "center", marginBottom: 16 }}>{t.partnersTitle}</p>
+          <p style={{ fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)", textAlign: "center", marginBottom: 16 }}>Déployé avec &amp; soutenu par</p>
           <ul style={{ listStyle: "none", padding: 0, margin: "0 0 20px", display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0", alignItems: "center" }} role="list">
             {partners.map((name) => (
               <li key={name} style={{ padding: "8px 20px", color: "var(--ink-2)", fontSize: 14, fontWeight: 500, borderRight: "1px solid var(--hair)" }}>{name}</li>
             ))}
           </ul>
-          <p style={{ fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)", textAlign: "center", marginBottom: 16 }}>{t.awardsTitle}</p>
+          <p style={{ fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)", textAlign: "center", marginBottom: 16 }}>Primé &amp; reconnu</p>
           <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0", alignItems: "center" }} role="list">
-            {t.awards.map((name) => (
+            {awards.map((name) => (
               <li key={name} style={{ padding: "8px 20px", borderRight: "1px solid var(--hair)", color: "var(--ink-2)", fontSize: 14, fontFamily: "var(--font-serif)", fontStyle: "italic" }}>
                 <span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 16 }}>{name}</span>
               </li>
@@ -222,38 +221,46 @@ function LogosBar() {
 }
 
 function ImageBanner() {
-  const t = useCopy(HOME);
   return (
     <section style={{ padding: "0 0 56px" }}>
+      <div className="c-container">
       <div
         role="img"
-        aria-label={t.bannerAlt}
+        aria-label="Présentation visuelle de COALA"
         className="c-reveal"
         style={{
-          minHeight: 400,
+          aspectRatio: "1392 / 516",
+          width: "100%",
           backgroundImage: "url(https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2Fe02adac6e7ff4327994fcd0a0243efaa)",
           backgroundRepeat: "no-repeat",
           backgroundPosition: "center",
-          backgroundSize: "cover",
+          backgroundSize: "contain",
         }}
       />
+      </div>
     </section>
   );
 }
 
 function Problem() {
-  const t = useCopy(HOME).problem;
-  const cards = t.cards;
+  const cards = [
+    { stat: "94%", label: "des maladies des soignants et aidants sont des TMS", source: "ASSURANCE MALADIE 2025" },
+    { stat: "4 min", label: "la durée moyenne d'un transfert lit→fauteuil à l'aide d'une machine", source: "éTUDE BRCS 2021" },
+    { stat: "×3", label: "la proportion de personnes âgées dépendantes à domicile d'ici 2030", source: "RAPPORT IGAS 2025" },
+  ];
   return (
     <section className="c-section-pad" id="probleme">
       <div className="c-container">
         <div className="c-reveal" style={{ maxWidth: 780 }}>
-          <p className="c-eyebrow"><span className="c-dot" />{t.eyebrow}</p>
+          <p className="c-eyebrow"><span className="c-dot" />Le constat</p>
           <h2 className="c-h1" style={{ marginTop: 14 }}>
-            {t.title}
+            Les transferts du quotidien <em>pèsent</em><br />
+            sur celles et ceux qui aident.
           </h2>
           <p className="c-lede" style={{ marginTop: 20 }}>
-            {t.lede}
+            Lever, déplacer, redresser, accompagner. Chaque jour, des millions de gestes
+            répétés — parfois douloureux, toujours sous tension.
+            COALA s'est conçue à partir de ce terrain-là.
           </p>
         </div>
 
@@ -291,20 +298,25 @@ const LayersIcon = () => (
 );
 
 function Solution() {
-  const t = useCopy(HOME).solution;
-  const icons = [<ShieldIcon />, <WeightIcon />, <LeafIcon />, <LinkIcon />, <ZapIcon />, <LayersIcon />];
-  const benefits = t.benefits.map((b, i) => ({ ...b, icon: icons[i] }));
+  const benefits = [
+    { icon: <ShieldIcon />, title: "Sécurise le geste", body: "Quatre zones de prise renforcées, points d'appui répartis, poignées nettoyables à la lingette desinfectante" },
+    { icon: <WeightIcon />, title: "Soulage l'aidant", body: "Posture non contraignante, effort réparti sur le corps — moins de sollicitation, moins de risque, plus de participation." },
+    { icon: <LeafIcon />, title: "Respecte la personne", body: "Invisible de l'extérieur, imperceptible pour l'aidant qui la porte, participation active de la personne accompagnée favorisée." },
+    { icon: <LinkIcon />, title: "Complémentaire au matériel", body: "Ne remplace pas le lève-personne. S'utilise en complément pour les transferts avec participation partielle." },
+    { icon: <ZapIcon />, title: "Efficace dès la première utilisation", body: "Enfilage en quelques secondes. Aucun temps d'installation, aucun bras de levier, aucun accessoire." },
+    { icon: <LayersIcon />, title: "Adaptable à tous les contextes", body: "Domicile, EHPAD, hôpital, service SAP. Lit, fauteuil, debout, salle de bain — un seul outil." },
+  ];
   return (
     <section className="c-section-pad-lg" id="produit" style={{ background: "var(--bg-elev)" }}>
       <div className="c-container">
         <div className="home-solution-grid">
           <div className="c-reveal">
-            <p className="c-eyebrow"><span className="c-dot" />{t.eyebrow}</p>
+            <p className="c-eyebrow"><span className="c-dot" />La solution</p>
             <h2 className="c-h1" style={{ marginTop: 14 }}>
-              {t.title}
+              Une blouse pensée<br />pour <em>accompagner</em><br />le geste.
             </h2>
             <p className="c-lede" style={{ marginTop: 24 }}>
-              {t.lede}
+              COALA est portée par la personne aidante. Les zones de prise renforcées permettent à la personne accompagnée de saisir à pleines mains et participer activement en toute sécurité— sans forcer, sans matériel lourd, sans installation.
             </p>
             <ul style={{ listStyle: "none", padding: 0, margin: "36px 0 0", display: "flex", flexDirection: "column", gap: 22 }} role="list">
               {benefits.map((b, i) => (
@@ -319,10 +331,10 @@ function Solution() {
             </ul>
             <div style={{ marginTop: 36, display: "flex", gap: 12, flexWrap: "wrap" }}>
               <a href="https://shop.connectlink.fr" target="_blank" rel="noopener noreferrer" className="c-btn c-btn--primary">
-                <CartIcon /> {t.ctaOrder}
+                <CartIcon /> Commander la blouse
               </a>
-              <Link page="product" className="c-btn c-btn--ghost">
-                {t.ctaDetails} <ArrowIcon className="c-arr" />
+              <Link to="/la-blouse-coala" className="c-btn c-btn--ghost">
+                Voir la fiche détaillée <ArrowIcon className="c-arr" />
               </Link>
             </div>
           </div>
@@ -336,16 +348,19 @@ function Solution() {
 }
 
 function HowItWorks() {
-  const t = useCopy(HOME).how;
-  const steps = t.steps.map((step, i) => ({ ...step, n: String(i + 1).padStart(2, "0") }));
+  const steps = [
+    { n: "01", title: "Enfiler", body: "Le soignant porte COALA comme sa blouse habituelle. Enfilage et mise en place rapide, identique à une blouse classique lorsque les tenseurs sont relâchés et les poignées rentrées.", meta: "< 10 Secondes" },
+    { n: "02", title: "Accompagner", body: "La personne aidée identifie et saisie les zones de prise — épaules et hanches. Position basse, dos droit, prise stable, sans contraintes sur le dos et les bras.", meta: "posture non-contraignante des bras et du dos" },
+    { n: "03", title: "Transférer", body: "Le mouvement est guidé. La personne peut participer activement, l'aidant accompagne sans forcer. Lit, fauteuil, debout, sortie de salle de bain.", meta: "geste fluide et sécurisé" },
+  ];
   return (
     <section className="c-section-pad-lg" id="fonctionnement">
       <div className="c-container">
         <div className="c-reveal" style={{ maxWidth: 720 }}>
-          <p className="c-eyebrow"><span className="c-dot" />{t.eyebrow}</p>
-          <h2 className="c-h1" style={{ marginTop: 14 }}>{t.title}</h2>
+          <p className="c-eyebrow"><span className="c-dot" />Comment ça marche</p>
+          <h2 className="c-h1" style={{ marginTop: 14 }}><em>Enfiler.</em> Accompagner. Transférer.</h2>
           <p className="c-lede" style={{ marginTop: 20, maxWidth: "52ch" }}>
-            {t.lede}
+            Trois gestes. Pensés pour être appris en quelques minutes, par n'importe quel aidant — familial ou professionnel.
           </p>
         </div>
 
@@ -362,7 +377,7 @@ function HowItWorks() {
                 </span>
               </div>
               <div className="home-step-illu" style={{ aspectRatio: "4/3", borderRadius: 14, background: "linear-gradient(180deg,var(--navy) 0%,#0A1B2F 100%)", overflow: "hidden" }}>
-                <StepIllu n={i} label={s.imageLabel} />
+                <StepIllu n={i} />
               </div>
             </li>
           ))}
@@ -384,7 +399,7 @@ function HowItWorks() {
               decoding="async"
               style={{ width: 96, height: 56, objectFit: "cover", borderRadius: 999, flexShrink: 0 }}
             />
-            <span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 22 }}>{t.video}</span>
+            <span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 22 }}>Voir la démonstration vidéo (2 min)</span>
           </span>
           <span aria-hidden="true" style={{ width: 44, height: 44, borderRadius: 999, background: "var(--accent)", color: "white", display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
             <PlayIcon />
@@ -396,17 +411,16 @@ function HowItWorks() {
 }
 
 function Parcours() {
-  const t = useCopy(HOME).journeys;
-  const aidantsBullets = t.family.bullets;
-  const prosBullets = t.teams.bullets;
+  const aidantsBullets = ["Conseil avant achat", "Livraison à domicile, retours sous 14 jours", "Facture acquittée pour les démarches d'aide", "Tutoriels vidéo & service client humain"];
+  const prosBullets = ["Démonstration sur site ou par visio", "Broderie et personnalisation en commandes groupées", "Accompagnement formation et retours d'usage", "Modèle COALA Pro dédié et durable"];
 
   return (
     <section className="c-section-pad-lg" id="parcours">
       <div className="c-container">
         <div className="c-reveal" style={{ maxWidth: 720 }}>
-          <p className="c-eyebrow"><span className="c-dot" />{t.eyebrow}</p>
+          <p className="c-eyebrow"><span className="c-dot" />Pour qui</p>
           <h2 className="c-h1" style={{ marginTop: 14 }}>
-            {t.title}
+            Une solution pour les aidants<br />comme pour les <em>professionnels</em>.
           </h2>
         </div>
 
@@ -414,12 +428,12 @@ function Parcours() {
           {/* Aidants card — light */}
           <article id="aidants" className="c-reveal" style={{ padding: 40, borderRadius: 22, background: "linear-gradient(180deg,#FBF7EE 0%,#F5F0E6 100%)", border: "1px solid var(--hair)", display: "flex", flexDirection: "column", minHeight: 560 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 28 }}>
-              <span style={{ fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--muted)" }}>{t.family.kicker}</span>
+              <span style={{ fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--muted)" }}>01 — Aidants familiaux</span>
               <ArrowIcon />
             </div>
-            <h3 className="c-h2" style={{ marginBottom: 16 }}>{t.family.title}</h3>
+            <h3 className="c-h2" style={{ marginBottom: 16 }}>J'aide un proche</h3>
             <p style={{ color: "var(--ink-2)", fontSize: 16, lineHeight: 1.5, maxWidth: "42ch" }}>
-              {t.family.body}
+              Pour celles et ceux qui accompagnent au quotidien. Comprendre, choisir, commander COALA — Profitez de nos tutos bonnes pratiques.
             </p>
             <ul style={{ listStyle: "none", padding: 0, margin: "28px 0 0", display: "flex", flexDirection: "column", gap: 12 }} role="list">
               {aidantsBullets.map((b, i) => (
@@ -431,14 +445,14 @@ function Parcours() {
             </ul>
             <div style={{ marginTop: "auto", paddingTop: 28, borderTop: "1px solid var(--hair)", display: "flex", alignItems: "baseline", gap: 16 }}>
               <span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 42, letterSpacing: "-0.02em", lineHeight: 1, color: "var(--ink)", whiteSpace: "nowrap" }}>1500+</span>
-              <span style={{ fontSize: 13, color: "var(--muted)" }}>{t.family.statLabel}</span>
+              <span style={{ fontSize: 13, color: "var(--muted)" }}>soignants et aidants équipés à domicile</span>
             </div>
             <div style={{ marginTop: 28, display: "flex", gap: 12, flexWrap: "wrap" }}>
-              <Link page="family" className="c-btn c-btn--primary">
-                {t.family.ctaPrimary} <ArrowIcon />
+              <Link to="/j-aide-un-proche" className="c-btn c-btn--primary">
+                Découvrir le parcours aidant <ArrowIcon />
               </Link>
               <a href="https://shop.connectlink.fr" target="_blank" rel="noopener noreferrer" className="c-btn c-btn--ghost">
-                {t.family.ctaOrder} <ArrowIcon className="c-arr" />
+                Commander <ArrowIcon className="c-arr" />
               </a>
             </div>
           </article>
@@ -446,12 +460,12 @@ function Parcours() {
           {/* Pros card — dark */}
           <article id="pros" className="c-reveal" style={{ padding: 40, borderRadius: 22, background: "linear-gradient(180deg,#0F2747 0%,#0A1B2F 100%)", display: "flex", flexDirection: "column", minHeight: 560, transitionDelay: "80ms" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 28 }}>
-              <span style={{ fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(245,240,230,0.6)" }}>{t.teams.kicker}</span>
+              <span style={{ fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(245,240,230,0.6)" }}>02 — Professionnels</span>
               <span style={{ color: "#F5F0E6" }}><ArrowIcon /></span>
             </div>
-            <h3 className="c-h2" style={{ marginBottom: 16, color: "#F5F0E6" }}>{t.teams.title}</h3>
+            <h3 className="c-h2" style={{ marginBottom: 16, color: "#F5F0E6" }}>J'équipe une équipe</h3>
             <p style={{ color: "rgba(245,240,230,0.85)", fontSize: 16, lineHeight: 1.5, maxWidth: "42ch" }}>
-              {t.teams.body}
+              Services à domicile, EHPAD, hôpitaux, Handicap . Devis, démonstration sur site ou visio, déploiement accompagné — pour réduire la pénibilité et prévenir les TMS.
             </p>
             <ul style={{ listStyle: "none", padding: 0, margin: "28px 0 0", display: "flex", flexDirection: "column", gap: 12 }} role="list">
               {prosBullets.map((b, i) => (
@@ -463,14 +477,14 @@ function Parcours() {
             </ul>
             <div style={{ marginTop: "auto", paddingTop: 28, borderTop: "1px solid rgba(245,240,230,0.18)", display: "flex", alignItems: "baseline", gap: 16 }}>
               <span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 42, letterSpacing: "-0.02em", lineHeight: 1, color: "#F5F0E6", whiteSpace: "nowrap" }}>200+</span>
-              <span style={{ fontSize: 13, color: "rgba(245,240,230,0.65)" }}>{t.teams.statLabel}</span>
+              <span style={{ fontSize: 13, color: "rgba(245,240,230,0.65)" }}>structures partenaires déployées</span>
             </div>
             <div style={{ marginTop: 28, display: "flex", gap: 12, flexWrap: "wrap" }}>
-              <Link page="quote" className="c-btn c-btn--accent">
-                {t.teams.ctaPrimary} <ArrowIcon />
+              <Link to="/j-equipe-une-equipe" className="c-btn c-btn--accent">
+                Demander un devis <ArrowIcon />
               </Link>
-              <Link page="contact" search="?type=demo" className="c-btn c-btn--ghost" style={{ color: "#F5F0E6" }}>
-                {t.teams.ctaDemo} <ArrowIcon className="c-arr" />
+              <Link to="/j-equipe-une-equipe" className="c-btn c-btn--ghost" style={{ color: "#F5F0E6" }}>
+                Organiser une démo <ArrowIcon className="c-arr" />
               </Link>
             </div>
           </article>
@@ -481,15 +495,18 @@ function Parcours() {
 }
 
 function Preuves() {
-  const t = useCopy(HOME).proof;
-  const stats = t.stats;
+  const stats = [
+    { val: "95", unit: "%", label: "des utilisateurs qui ont vu s'améliorer leur santé et leurs conditions de travail après 1 an avec COALA", src: "étude ARACT Haut de France 2026" },
+    { val: "0", unit: "", label: "évènement indésirable remontée lors de la prise en charge de 665 patients avec COALA", src: "étude ARACT Haut de France 2026" },
+    { val: "84", unit: "%", label: "Des clients 2025 ont commandé de nouveau en 2026", src: "Données coala" },
+  ];
   return (
     <section className="c-section-pad-lg" id="preuves">
       <div className="c-container">
         <div className="c-reveal" style={{ maxWidth: 720 }}>
-          <p className="c-eyebrow"><span className="c-dot" />{t.eyebrow}</p>
+          <p className="c-eyebrow"><span className="c-dot" />Preuves &amp; résultats</p>
           <h2 className="c-h1" style={{ marginTop: 14 }}>
-            {t.title}
+            Conçue avec le terrain.<br /><em>Éprouvée</em> par celles qui l'utilisent.
           </h2>
         </div>
 
@@ -498,13 +515,15 @@ function Preuves() {
           <article className="c-reveal" style={{ background: "var(--surface)", border: "1px solid var(--hair)", borderRadius: 22, padding: 48, display: "flex", flexDirection: "column" }}>
             <span style={{ color: "var(--accent)", opacity: 0.5, marginBottom: 24, display: "block" }}><QuoteIcon /></span>
             <blockquote style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "clamp(22px,2vw,30px)", lineHeight: 1.25, color: "var(--ink)", margin: 0, letterSpacing: "-0.005em" }}>
-              {t.quote}
+              On l'utilise pour les levers du matin et les passages lit-fauteuil.
+              En une semaine, mes auxiliaires n'ont plus voulu s'en passer — et
+              les résidentes participent davantage au mouvement.
             </blockquote>
             <footer style={{ marginTop: "auto", paddingTop: 36, display: "flex", alignItems: "center", gap: 16 }}>
               <div aria-hidden="true" style={{ width: 48, height: 48, borderRadius: 999, background: "var(--navy)", color: "#F5F0E6", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 500, fontSize: 14, letterSpacing: "0.04em", flexShrink: 0 }}>ED</div>
               <div>
-                <div style={{ fontWeight: 500, color: "var(--ink)", fontSize: 15 }}>{t.quoteAuthor}</div>
-                <div style={{ color: "var(--muted)", fontSize: 13, marginTop: 2 }}>{t.quoteRole}</div>
+                <div style={{ fontWeight: 500, color: "var(--ink)", fontSize: 15 }}>Emmanuelle D.</div>
+                <div style={{ color: "var(--muted)", fontSize: 13, marginTop: 2 }}>Cadre de santé - Nancy</div>
               </div>
             </footer>
           </article>
@@ -527,7 +546,7 @@ function Preuves() {
 
         {/* Press */}
         <div className="c-reveal" style={{ marginTop: 80, paddingTop: 32, borderTop: "1px solid var(--hair)", display: "flex", alignItems: "center", gap: 40, flexWrap: "wrap" }}>
-          <span style={{ fontSize: 12, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)", flexShrink: 0 }}>{t.pressTitle}</span>
+          <span style={{ fontSize: 12, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)", flexShrink: 0 }}>Vu dans la presse</span>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 32, fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: 22, color: "var(--ink-2)" }}>
             {[
               { name: "La Tribune", href: "https://www.youtube.com/watch?v=8uEgNJhQlwQ" },
@@ -553,8 +572,14 @@ function Preuves() {
 }
 
 function HomeFAQ() {
-  const t = useCopy(HOME).faq;
-  const items = t.items;
+  const items = [
+    { q: "COALA remplace-t-elle un lève-personne ?", a: "Non. COALA est une aide textile pour les transferts manuels accompagnés, dans des situations où la personne peut au moins participer partiellement au mouvement. Dans les situations qui exigent une aide mécanique — personne très dépendante, transfert sans participation possible — un lève-personne reste indispensable. COALA vient compléter l'équipement, pas le remplacer." },
+    { q: "Comment choisir la bonne taille ?", a: "Huit tailles de XS à 4XL. COALA est portée par l'aidant ou le soignant : le choix se fait sur son tour de poitrine et sa taille, et non sur ceux de la personne accompagnée. Un guide de tailles précis est disponible sur la page produit. En cas de doute, notre équipe vous conseille avant achat — par email, sans engagement." },
+    { q: "La blouse est-elle lavable ?", a: "Oui. COALA se lave en machine à 40°C et respecte la recommandation HAS r.47 sur l'hygiène des textiles médicaux. Un séchage délicat ou basse température recommandé pour préserver l'imperceptibilité du vêtement technique COALA." },
+    { q: "Peut-on obtenir une facture pour une demande d'aide ou de subvention ?", a: "Oui. Après votre achat, une facture acquittée vous est fournie. Elle peut être utilisée dans vos démarches (APA, PCH, fonds de soutien aux aidants, mutuelles, comités d'entreprise). Notre équipe peut vous orienter, sans jamais promettre automatiquement une prise en charge. Pour les structures, des financements via l'ARS, les Conseils Départementaux et vos organismes de santé prévoyance sont éligibles sur la base de devis. La prescription par votre médecine du travail de COALA comme aménagement de poste pour vos intervenantes offre une prise en charge de 85% par l'assurance maladie." },
+    { q: "Peut-on organiser une démonstration pour notre structure ?", a: "Oui, sur site ou en visio selon votre localisation. Un référent COALA se déplace pour présenter le produit, faire essayer plusieurs tailles et répondre aux questions de vos équipes. La démonstration est gratuite et sans engagement." },
+    { q: "Dans quels cas COALA n'est pas la bonne solution ?", a: "COALA doit permettre au patient de participer activement aux transfert pour préserver la santé de son soignant.\u00a0Pour cela, le patient doit disposer d'un appui, avoir un rapport de poids fonctionnel avec l'aidant et pouvoir s'accrocher avec les 2 mains aux poignées." },
+  ];
   const [openIdx, setOpenIdx] = useState(0);
 
   return (
@@ -562,15 +587,15 @@ function HomeFAQ() {
       <div className="c-container">
         <div className="home-faq-grid">
           <aside className="c-reveal" style={{ position: "sticky", top: 100 }}>
-            <p className="c-eyebrow"><span className="c-dot" />{t.eyebrow}</p>
+            <p className="c-eyebrow"><span className="c-dot" />FAQ</p>
             <h2 className="c-h1" style={{ marginTop: 14 }}>
-              {t.title}
+              Vos questions,<br /><em>nos réponses</em>.
             </h2>
             <p className="c-lede" style={{ marginTop: 20 }}>
-              {t.lede}
+              On répond directement, sans surpromesse — y compris aux questions qu'on nous pose après le buzz.
             </p>
-            <Link page="faq" className="c-btn c-btn--ghost" style={{ marginTop: 24 }}>
-              {t.cta} <ArrowIcon className="c-arr" />
+            <Link to="/faq" className="c-btn c-btn--ghost" style={{ marginTop: 24 }}>
+              Voir toutes les questions <ArrowIcon className="c-arr" />
             </Link>
           </aside>
 
@@ -599,33 +624,37 @@ function HomeFAQ() {
 }
 
 function CTAFinal() {
-  const t = useCopy(HOME).finalCta;
   return (
     <section className="c-section-pad-lg" id="commander">
       <div className="c-container">
         <div className="c-reveal" style={{ position: "relative", borderRadius: 26, overflow: "hidden", padding: "96px 80px", isolation: "isolate" }}>
           <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: -1, background: "radial-gradient(70% 90% at 80% 20%, rgba(45,107,224,0.4) 0%, transparent 60%), radial-gradient(70% 90% at 10% 90%, rgba(201,122,82,0.25) 0%, transparent 60%), linear-gradient(135deg,#0F2747 0%,#0A1B2F 100%)" }} />
           <div style={{ maxWidth: 760 }}>
-            <p className="c-eyebrow" style={{ color: "rgba(245,240,230,0.7)" }}><span className="c-dot" />{t.eyebrow}</p>
+            <p className="c-eyebrow" style={{ color: "rgba(245,240,230,0.7)" }}><span className="c-dot" />Prêt·e ?</p>
             <h2 className="c-h-display" style={{ color: "#F5F0E6", marginTop: 24, maxWidth: "18ch" }}>
-              {t.title}
+              Et si on <em>essayait</em><br />COALA chez vous ?
             </h2>
             <p className="c-lede" style={{ marginTop: 24, color: "rgba(245,240,230,0.78)", maxWidth: "48ch" }}>
-              {t.lede}
+              Un proche à aider, une équipe à équiper, ou simplement une question avant de vous décider. On répond en moins de 24 h.
             </p>
             <div style={{ marginTop: 40, display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
               <a href="https://shop.connectlink.fr" target="_blank" rel="noopener noreferrer" className="c-btn c-btn--accent c-btn--lg">
-                <CartIcon /> {t.ctaOrder}
+                <CartIcon /> Commander la blouse
               </a>
-              <Link page="quote" className="c-btn c-btn--lg" style={{ background: "rgba(255,255,255,0.08)", color: "#F5F0E6", border: "1px solid rgba(255,255,255,0.18)" }}>
-                {t.ctaQuote} <ArrowIcon />
+              <Link to="/devis" className="c-btn c-btn--lg" style={{ background: "rgba(255,255,255,0.08)", color: "#F5F0E6", border: "1px solid rgba(255,255,255,0.18)" }}>
+                Demander un devis <ArrowIcon />
               </Link>
-              <Link page="contact" className="c-btn c-btn--ghost" style={{ color: "rgba(245,240,230,0.85)" }}>
-                {t.ctaAdvice} <ArrowIcon className="c-arr" />
+              <Link to="/contact" className="c-btn c-btn--ghost" style={{ color: "rgba(245,240,230,0.85)" }}>
+                Être conseillé·e avant achat <ArrowIcon className="c-arr" />
               </Link>
             </div>
             <div className="home-trust-grid" style={{ marginTop: 64, paddingTop: 32, borderTop: "1px solid rgba(245,240,230,0.18)" }}>
-              {t.trust.map((t, i) => (
+              {[
+                { strong: "24 h", sub: "délai de réponse moyen" },
+                { strong: "14\u00a0 j", sub: "pour un retour" },
+                { strong: "Facture", sub: "acquittée systématique" },
+                { strong: "Adopté par 1000+ aidants et soignants en France", sub: "", wide: true },
+              ].map((t, i) => (
                 <div key={i} className={t.wide ? "home-trust-grid__wide" : undefined}>
                   <strong style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: t.wide ? 22 : 32, fontWeight: 400, color: "#F5F0E6", display: "block", letterSpacing: "-0.01em", lineHeight: t.wide ? 1.25 : undefined, textWrap: t.wide ? "balance" : undefined }}>{t.strong}</strong>
                   <span style={{ marginTop: 6, display: "block", fontSize: 13, color: "rgba(245,240,230,0.65)" }}>{t.sub}</span>
@@ -647,7 +676,7 @@ export default function Index() {
 
   return (
     <div className="coala-page">
-      <Seo page="home" />
+      <Seo path="/" />
 
       <NavBar />
       <main>

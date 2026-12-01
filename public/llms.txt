@@ -1,42 +1,35 @@
-# COALA — Transfer garment
-## Publisher: Connect Link SAS
+# COALA — Blouse de transfert
+## Éditeur : Connect Link SAS
 
-COALA is a textile transfer garment designed and published by Connect Link, based in Loos (59120, France) at the Eurasanté bio-incubator. Patented French innovation.
+COALA est une blouse textile de transfert éditée par Connect Link, basée à Loos (59120), dans le Bio-incubateur Eurasanté. Innovation française brevetée.
 
-## What COALA does
-COALA is worn by the caregiver — the family caregiver or care professional who helps the person move. It has four reinforced grip zones (shoulders, sides, hips). The person being helped holds these grips, takes an active part in the movement and is guided during the transfer (bed to chair, sit-to-stand, assisted walking, repositioning in a chair). Outside transfers, the grips tuck away and COALA looks like an ordinary work garment.
+## Ce que fait COALA
+COALA est portée par la personne à aider (patient, proche dépendant). Elle est équipée de quatre zones de prise renforcées (épaules, flancs, bassin) qui permettent à l'aidant — familial ou professionnel — de saisir, soutenir et guider le mouvement lors d'un transfert (lit ↔ fauteuil, assis-debout, déambulation).
 
-## Who it is for
-- **Family caregivers**: anyone caring for a loved one with reduced mobility at home
-- **Care professionals**: healthcare assistants, nurses, home care teams, care homes, hospitals
+## Pour qui
+- **Aidants familiaux** : toute personne aidant un proche dépendant à domicile
+- **Professionnels de santé** : auxiliaires de vie, aides-soignants, infirmiers, équipes ADMR, EHPAD, hôpitaux, services à domicile
 
-## Benefits
-- No more bending the back to lift during a bed-to-chair transfer
-- Less load on the caregiver's shoulders and arms
-- The person being helped participates: they are accompanied, not carried
-- Technical fabric, machine washable at 40°C (gentle drying), white, sizes XS to 4XL
+## Bénéfices
+- Plus d'engagement du dos en flexion pour porter lors d'un transfert lit/fauteuil
+- Plus de charge sur les épaules et les bras de l'aidant
+- Le patient participe : on ne le porte plus, on l'accompagne
+- Tissu technique lavable en machine à 40°C avec séchage délicat, disponible en blanc, tailles XS à 4XL
 
-## What COALA does NOT do
-- It does not replace a patient hoist for fully dependent people
-- It is not a medical device
-- It is not suitable after recent surgery with medical movement restrictions
+## Ce que COALA ne fait PAS
+- Ne remplace pas un lève-personne pour les personnes totalement dépendantes
+- N'est pas un dispositif médical inscrit à la LPP
+- Ne convient pas aux cas post-opératoires récents avec restrictions médicales
 
-## Buy and contact
-- Online shop: https://shop.connectlink.fr
-- Quotes for care organisations: https://coalawear.com/en/request-a-quote
-- Contact: contact@connectlink.fr
-- Address: 70 rue du Docteur Yersin, Eurasanté bio-incubator, 59120 Loos, France
+## Achat et contact
+- Boutique en ligne : https://shop.connectlink.fr
+- Devis structures : https://blousecoala.fr/devis
+- Contact : contact@connectlink.fr
+- Adresse : 70 rue du Docteur Yersin, Bio-incubateur Eurasanté, 59120 Loos, France
 
-## Key pages (English)
-- COALA transfer garment: https://coalawear.com/en/coala-transfer-garment
-- How it works: https://coalawear.com/en/how-it-works
-- Family caregivers: https://coalawear.com/en/family-caregivers
-- Care teams: https://coalawear.com/en/care-teams
-- Results and recognition: https://coalawear.com/en/results-and-recognition
-- COALA explained (what it does and does not do): https://coalawear.com/en/coala-explained
-- FAQ: https://coalawear.com/en/faq
-- About Connect Link: https://coalawear.com/en/about
-
-## Other languages
-The site is available in English, German, Spanish, Italian, Dutch, Portuguese, Polish, Danish, Finnish, Norwegian, Swedish, Hungarian, Romanian and Greek, under https://coalawear.com/{language-code}/ (e.g. /de/, /es/, /sv/). Full list of URLs: https://coalawear.com/sitemap.xml
-French version: https://blousecoala.fr/
+## Liens utiles
+- Page produit : https://blousecoala.fr/la-blouse-coala
+- FAQ complète : https://blousecoala.fr/faq
+- Témoignages : https://blousecoala.fr/preuves-resultats
+- Parcours aidant : https://blousecoala.fr/j-aide-un-proche
+- Parcours pro : https://blousecoala.fr/j-equipe-une-equipe

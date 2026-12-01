@@ -1,10 +1,8 @@
 import { useState, useEffect } from "react";
 import { Seo } from "@/components/coala/Seo";
-import { Link } from "@/i18n/Link";
+import { Link } from "react-router-dom";
 import { NavBar } from "@/components/coala/NavBar";
 import { Footer } from "@/components/coala/Footer";
-import { useCopy } from "@/i18n/useCopy";
-import { TEAMS } from "@/i18n/content/teams";
 
 /* ── Icons (stroke 1.5, rounded caps) ── */
 const ArrowIcon = ({ className = "" }: { className?: string }) => (
@@ -70,38 +68,38 @@ function useReveal() {
 
 /* 1. Hero */
 function Hero() {
-  const t = useCopy(TEAMS).hero;
   return (
     <section className="je-hero">
       <div className="c-container">
         <div className="je-hero-grid">
           <div className="c-reveal">
-            <p className="c-eyebrow"><span className="c-dot" />{t.eyebrow}</p>
+            <p className="c-eyebrow"><span className="c-dot" />Parcours professionnels · Structures de soin</p>
             <h1 className="c-h-display je-hero-title">
-              {t.title}
+              Équipez vos équipes<br />avec une aide au<br />transfert <em>pensée<br />pour le terrain</em>.
             </h1>
             <p className="c-lede je-hero-lede">
-              {t.lede}
+              COALA s'intègre dans les pratiques de soin : prévention des TMS, sécurité des transferts,
+              réduction de la pénibilité, participation active de la personne accompagnée.
             </p>
             <div className="je-hero-ctas">
-              <Link page="quote" className="c-btn c-btn--primary c-btn--lg">
-                {t.ctaQuote}
+              <Link to="/devis" className="c-btn c-btn--primary c-btn--lg">
+                Demander un devis
               </Link>
-              <Link page="contact" search="?type=demo" className="c-btn c-btn--secondary c-btn--lg">
-                {t.ctaDemo}
+              <Link to="/contact?type=demo" className="c-btn c-btn--secondary c-btn--lg">
+                Organiser une démonstration
               </Link>
-              <Link page="howItWorks" className="c-btn c-btn--ghost">
-                {t.ctaHow} <ArrowIcon className="c-arr" />
+              <Link to="/comment-ca-marche" className="c-btn c-btn--ghost">
+                Voir comment ça marche <ArrowIcon className="c-arr" />
               </Link>
             </div>
             <div className="je-hero-trust">
-              {/* TODO-EN: validate with Connect Link */}
-              <span>{t.trust[0]}</span>
+              {/* TODO: validate with Connect Link */}
+              <span>Devis sous 48h</span>
               <span className="je-sep">·</span>
-              <span>{t.trust[1]}</span>
+              <span>Formation dès 5 professionnels équipés</span>
               <span className="je-sep">·</span>
-              {/* TODO-EN: validate with Connect Link */}
-              <span>{t.trust[2]}</span>
+              {/* TODO: validate with Connect Link */}
+              <span>Livraison groupée sur site</span>
             </div>
           </div>
 
@@ -115,7 +113,6 @@ function Hero() {
 }
 
 function HeroVisual() {
-  const t = useCopy(TEAMS).visual;
   return (
     <div className="je-visual">
       <div className="je-visual-stage" aria-hidden="true">
@@ -151,16 +148,16 @@ function HeroVisual() {
 
         {/* Floating stat card */}
         <div className="je-visual-card je-visual-card--top">
-          <div className="je-visual-card-eyebrow">{t.topEyebrow}</div>
-          <div className="je-visual-card-claim">{t.topClaim}</div>
-          <div className="je-visual-card-desc">{t.topDesc}</div>
+          <div className="je-visual-card-eyebrow">Prévention TMS</div>
+          <div className="je-visual-card-claim">Plus de flexion du dos pour porter</div>
+          <div className="je-visual-card-desc">le patient participe, on l'accompagne</div>
         </div>
 
         <div className="je-visual-card je-visual-card--bot">
-          <div className="je-visual-card-eyebrow">{t.botEyebrow}</div>
+          <div className="je-visual-card-eyebrow">Structures équipées</div>
           <div style={{ display: "flex", gap: "8px", marginTop: "10px", flexWrap: "wrap" }}>
-            {t.pills.map((p) => (
-              <span key={p} className="je-visual-pill">{p}</span>
+            {["SAD", "EHPAD", "SSIAD", "HAD"].map((t) => (
+              <span key={t} className="je-visual-pill">{t}</span>
             ))}
           </div>
         </div>
@@ -171,44 +168,44 @@ function HeroVisual() {
   );
 }
 
-/* 2. Which organisations */
-const STRUCTURE_ICONS = [
-  <HomeIcon />,
-  <UsersIcon />,
-  <BuildingIcon />,
-  <HospitalIcon />,
-  <ActivityIcon />,
-  <WheelchairIcon />,
-  <HeartIcon />,
-  <StethoscopeIcon />,
+/* 2. Pour quelles structures? */
+const STRUCTURES = [
+  { icon: <HomeIcon />, label: "SAD & associations d'aide à domicile" },
+  { icon: <UsersIcon />, label: "Services d'aide et de soin à domicile (SAAD, SSIAD)" },
+  { icon: <BuildingIcon />, label: "EHPAD & résidences autonomie" },
+  { icon: <HospitalIcon />, label: "Hôpitaux & cliniques" },
+  { icon: <ActivityIcon />, label: "Centres de rééducation & SSR" },
+  { icon: <WheelchairIcon />, label: "Structures médico-sociales (FAM, MAS, foyers)" },
+  { icon: <HeartIcon />, label: "Services hospitaliers à domicile (HAD)" },
+  { icon: <StethoscopeIcon />, label: "Soignants indépendants & professions libérales" },
 ];
 
 function Structures() {
-  const t = useCopy(TEAMS).structures;
   return (
     <section className="c-section-pad je-structures">
       <div className="c-container">
         <div className="je-struct-intro">
           <div className="c-reveal">
-            <p className="c-eyebrow"><span className="c-dot" />{t.eyebrow}</p>
+            <p className="c-eyebrow"><span className="c-dot" />Pour quelles structures ?</p>
             <h2 className="c-h1" style={{ marginTop: 16 }}>
-              {t.title}
+              COALA s'adresse aux équipes qui accompagnent<br />
+              des personnes dépendantes <em>au quotidien</em>.
             </h2>
           </div>
           <div className="je-struct-media c-reveal" style={{ transitionDelay: "120ms" }}>
             <img
               src="https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2F1bc224f743604b689637e6eeadd9b29c?format=webp&width=900"
-              alt={t.imageAlt}
+              alt="Équipe de soignantes équipées de la blouse COALA"
               loading="lazy"
               decoding="async"
             />
           </div>
         </div>
         <div className="je-struct-grid">
-          {t.labels.map((label, i) => (
+          {STRUCTURES.map((s, i) => (
             <div key={i} className="je-struct-card c-reveal" style={{ transitionDelay: `${Math.floor(i / 4) * 60}ms` }}>
-              <span className="je-struct-icon">{STRUCTURE_ICONS[i]}</span>
-              <span className="je-struct-label">{label}</span>
+              <span className="je-struct-icon">{s.icon}</span>
+              <span className="je-struct-label">{s.label}</span>
             </div>
           ))}
         </div>
@@ -217,31 +214,54 @@ function Structures() {
   );
 }
 
-/* 3. Benefits for professionals */
-const BENEFIT_ICONS = [
-  <ShieldIcon />,
-  <HandIcon />,
-  <UsersIcon />,
-  <ActivityIcon />,
-  <LightbulbIcon />,
-  <PuzzleIcon />,
+/* 3. Bénéfices professionnels */
+const BENEFITS = [
+  {
+    icon: <ShieldIcon />,
+    title: "Prévention des TMS",
+    desc: "Réduit les efforts dynamiques des bras et du dos lors des transferts aidés, principaux risques de TMS du soin.",
+  },
+  {
+    icon: <HandIcon />,
+    title: "Sécurisation du geste",
+    desc: "Interface soignant/patient plus fiable, prises externes sécurisantes.",
+  },
+  {
+    icon: <UsersIcon />,
+    title: "Participation du patient",
+    desc: "Le potentiel de participation de la personne accompagnée est fortement augmenté.",
+  },
+  {
+    icon: <ActivityIcon />,
+    title: "Facilité d'intégration",
+    desc: "Vêtement de travail léger (+200g), activable et désactivable en 5 secondes.",
+  },
+  {
+    icon: <LightbulbIcon />,
+    title: "Image d'innovation utile",
+    desc: "Solution concrète, brevetée, conçue pour le terrain — pas un gadget.",
+  },
+  {
+    icon: <PuzzleIcon />,
+    title: "Complémentarité",
+    desc: "S'inscrit en complément des aides mécaniques existantes, sans s'y substituer.",
+  },
 ];
 
 function Benefits() {
-  const t = useCopy(TEAMS).benefits;
   return (
     <section className="c-section-pad-lg je-benefits">
       <div className="c-container">
         <div className="c-reveal" style={{ maxWidth: "640px", marginBottom: "56px" }}>
-          <p className="c-eyebrow"><span className="c-dot" />{t.eyebrow}</p>
+          <p className="c-eyebrow"><span className="c-dot" />Bénéfices professionnels</p>
           <h2 className="c-h1" style={{ marginTop: 16 }}>
-            {t.title}
+            Pourquoi vos équipes<br />vont <em>l'adopter</em>.
           </h2>
         </div>
         <div className="je-benefits-grid">
-          {t.items.map((b, i) => (
+          {BENEFITS.map((b, i) => (
             <article key={i} className="je-benefit-card c-reveal" style={{ transitionDelay: `${Math.floor(i / 3) * 80}ms` }}>
-              <span className="je-benefit-icon">{BENEFIT_ICONS[i]}</span>
+              <span className="je-benefit-icon">{b.icon}</span>
               <h3 className="c-h3 je-benefit-title">{b.title}</h3>
               <p className="je-benefit-desc">{b.desc}</p>
             </article>
@@ -252,20 +272,74 @@ function Benefits() {
   );
 }
 
-/* 4. How to use it */
+/* 3bis. Aides financières */
+const FUNDINGS = [
+  {
+    rate: "80 à 100 %",
+    title: "ARS, Conseil Départemental et complémentaires",
+    body: "La blouse COALA est éligible à des financements entre 80 % et 100 % par CNR, CLACT et CPOM de l'ARS, également via des dotations complémentaires de votre Conseil Départemental et via votre mutuelle ou votre assureur en santé prévoyance collective.",
+  },
+  {
+    rate: "85 %",
+    title: "FIPU CARSAT · prévention de la désinsertion professionnelle",
+    body: "COALA est éligible au titre de la prévention de la désinsertion professionnelle (PDP) à des prises en charge de 85 % par le FIPU CARSAT, via une préconisation de la médecine du travail (aménagement de poste / annexe 4).",
+  },
+];
+
+function Fundings() {
+  return (
+    <section className="c-section-pad je-fundings" id="aides">
+      <div className="c-container">
+        <div className="c-reveal" style={{ maxWidth: "680px" }}>
+          <p className="c-eyebrow"><span className="c-dot" />Aides financières</p>
+          <h2 className="c-h1" style={{ marginTop: 16 }}>
+            Financez l'équipement<br />de vos <em>équipes</em>.
+          </h2>
+          <p className="c-lede" style={{ marginTop: 20, maxWidth: "54ch" }}>
+            Une synthèse des aides financières mobilisables pour équiper vos professionnels avec COALA.
+          </p>
+        </div>
+
+        <div className="je-fundings-grid">
+          {FUNDINGS.map((f, i) => (
+            <article key={f.title} className="je-funding-card c-reveal" style={{ transitionDelay: `${i * 80}ms` }}>
+              <span className="je-funding-rate">{f.rate}</span>
+              <h3 className="je-funding-title">{f.title}</h3>
+              <p className="je-funding-body">{f.body}</p>
+            </article>
+          ))}
+        </div>
+
+        <p className="je-funding-note c-reveal">
+          Nous vous accompagnons dans le montage de votre dossier.{" "}
+          <Link to="/devis">Demandez un devis</Link> ou consultez notre page{" "}
+          <Link to="/facture-aides-subventions">aides &amp; subventions</Link>.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/* 4. Technique d'utilisation */
+const TECHNIQUE_STEPS = [
+  "Conserver le dos bien droit en guidant le patient à se pencher vers vous.",
+  "Fléchir légèrement les hanches et les genoux.",
+  "Écarter les pieds pour augmenter votre stabilité.",
+  "Engager des mouvements de fentes avant et arrière pour accompagner le déplacement.",
+];
+
 function Technique() {
-  const t = useCopy(TEAMS).technique;
   return (
     <section className="c-section-pad je-technique">
       <div className="c-container">
         <div className="je-technique-grid">
           <div className="c-reveal">
-            <p className="c-eyebrow"><span className="c-dot" />{t.eyebrow}</p>
+            <p className="c-eyebrow"><span className="c-dot" />Technique d'utilisation</p>
             <h2 className="c-h1" style={{ marginTop: 16 }}>
-              {t.title}
+              Une technique simple à intégrer<br />dans vos <em>pratiques</em>.
             </h2>
             <ol className="je-steps-list">
-              {t.steps.map((step, i) => (
+              {TECHNIQUE_STEPS.map((step, i) => (
                 <li key={i} className="je-step">
                   <span className="je-step-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                   <span className="je-step-text">{step}</span>
@@ -275,12 +349,14 @@ function Technique() {
           </div>
           <div className="c-reveal je-technique-note" style={{ transitionDelay: "120ms" }}>
             <div className="je-technique-note-inner">
-              <p className="je-technique-note-eyebrow">{t.noteEyebrow}</p>
+              <p className="je-technique-note-eyebrow">L'approche collaborative</p>
               <p className="je-technique-note-body">
-                {t.noteBody}
+                La blouse COALA s'inscrit dans une approche collaborative du transfert : le patient
+                s'accroche aux poignées et participe activement à son mouvement. L'effort est partagé,
+                la dignité est préservée, la relation soignant-soigné est renforcée.
               </p>
-              <Link page="howItWorks" className="c-btn c-btn--ghost" style={{ marginTop: "24px" }}>
-                {t.noteCta} <ArrowIcon className="c-arr" />
+              <Link to="/comment-ca-marche" className="c-btn c-btn--ghost" style={{ marginTop: "24px" }}>
+                Voir tous les cas d'usage <ArrowIcon className="c-arr" />
               </Link>
             </div>
           </div>
@@ -290,22 +366,30 @@ function Technique() {
   );
 }
 
-/* 5. Roll-out process */
+/* 5. Processus de déploiement */
+const DEPLOY_STEPS = [
+  { n: "01", title: "Échange", body: "Premier contact pour comprendre vos besoins et votre contexte terrain." },
+  { n: "02", title: "Démonstration ou essai", body: "Présentation produit avec votre équipe, possibilité d'essai sur site." },
+  { n: "03", title: "Choix des tailles", body: "Évaluation des tailles à équiper sur la base de votre effectif." },
+  { n: "04", title: "Devis ou commande groupée", body: "Proposition commerciale adaptée au volume et au calendrier." },
+  { n: "05", title: "Accompagnement à l'usage", body: "Formation initiale et supports d'utilisation pour vos équipes." },
+  { n: "06", title: "Retour terrain", body: "Suivi de l'usage et adaptation si nécessaire." },
+];
+
 function DeployProcess() {
-  const t = useCopy(TEAMS).deploy;
   return (
     <section className="c-section-pad-lg je-deploy">
       <div className="c-container">
         <div className="c-reveal" style={{ maxWidth: "640px", marginBottom: "56px" }}>
-          <p className="c-eyebrow"><span className="c-dot" />{t.eyebrow}</p>
+          <p className="c-eyebrow"><span className="c-dot" />Processus de déploiement</p>
           <h2 className="c-h1" style={{ marginTop: 16 }}>
-            {t.title}
+            Comment nous déployons<br />COALA <em>chez vous</em>.
           </h2>
         </div>
         <div className="je-deploy-grid">
-          {t.steps.map((s, i) => (
+          {DEPLOY_STEPS.map((s, i) => (
             <div key={i} className="je-deploy-step c-reveal" style={{ transitionDelay: `${i * 60}ms` }}>
-              <div className="je-deploy-num">{String(i + 1).padStart(2, "0")}</div>
+              <div className="je-deploy-num">{s.n}</div>
               <div className="je-deploy-connector" aria-hidden="true" />
               <h3 className="je-deploy-title">{s.title}</h3>
               <p className="je-deploy-body">{s.body}</p>
@@ -317,35 +401,35 @@ function DeployProcess() {
   );
 }
 
-/* 6. Partnerships */
+/* 6. Partenariats */
 function Partnerships() {
-  const t = useCopy(TEAMS).partnerships;
   return (
     <section className="c-section-pad je-partnerships">
       <div className="c-container">
         <div className="je-partnerships-inner c-reveal">
           <div>
-            <p className="c-eyebrow"><span className="c-dot" />{t.eyebrow}</p>
+            <p className="c-eyebrow"><span className="c-dot" />Partenariats industriels &amp; revente</p>
             <h2 className="c-h2" style={{ marginTop: 14 }}>
-              {t.title}
+              Nous développons des partenariats<br />avec les acteurs de la santé.
             </h2>
             <p className="je-partnerships-body">
-              {t.body}
+              Connect Link développe des partenariats avec les acteurs de la santé et de l'industrie
+              textile : revente, co-développement produit, collaboration industrielle, licence de marque.
             </p>
-            <Link page="contact" search="?type=partenariat" className="c-btn c-btn--ghost" style={{ marginTop: "24px" }}>
-              {t.cta} <ArrowIcon className="c-arr" />
+            <Link to="/contact?type=partenariat" className="c-btn c-btn--ghost" style={{ marginTop: "24px" }}>
+              Discuter d'un partenariat <ArrowIcon className="c-arr" />
             </Link>
           </div>
           <figure className="je-partnerships-photo">
             <img
               src="https://cdn.builder.io/api/v1/image/assets%2F33a0e32dc3d5463190cd2187a5e32ffb%2Fd1dd2c2d8a03430bab49fb03cf043215?format=webp&width=800"
-              alt={t.imageAlt}
+              alt="Soignante portant la blouse COALA"
               loading="lazy"
               decoding="async"
             />
             <figcaption className="je-partnerships-caption">
               <span className="je-partnerships-caption-title">COALA</span>
-              <span className="je-partnerships-caption-sub">{t.captionSub}</span>
+              <span className="je-partnerships-caption-sub">Innovation française brevetée</span>
             </figcaption>
           </figure>
         </div>
@@ -354,7 +438,7 @@ function Partnerships() {
   );
 }
 
-/* 7. Proof & trust: logo placeholders (proper nouns, not translated) */
+/* 7. Preuves & confiance — logo placeholders */
 const TRUST_LOGOS = [
   "VYV3 PaysLoire", "ADMR", "Groupe AHNAC", "French Tech",
   "Silver Surfer", "Innovation & Prévention", "Silver Eco Festival",
@@ -363,13 +447,12 @@ const TRUST_LOGOS = [
 ];
 
 function TrustSection() {
-  const t = useCopy(TEAMS).trust;
   return (
     <section className="je-trust">
       <div className="c-container">
         <div className="c-reveal">
-          <p className="je-trust-label">{t.label}</p>
-          <div className="je-trust-logos" aria-label={t.ariaLabel}>
+          <p className="je-trust-label">Des structures de soin et des partenaires nous font confiance</p>
+          <div className="je-trust-logos" aria-label="Partenaires et structures utilisatrices">
             {TRUST_LOGOS.map((name) => (
               <div key={name} className="je-trust-logo" aria-label={name}>
                 <span>{name}</span>
@@ -382,9 +465,35 @@ function TrustSection() {
   );
 }
 
-/* 8. FAQ for professionals */
+/* 8. FAQ pros */
+const FAQ_PROS = [
+  {
+    q: "Peut-on organiser une démonstration ?",
+    a: /* TODO: validate with Connect Link */ "Oui, nous organisons des démonstrations sur site ou en visio avec votre équipe. Contactez-nous via le formulaire « Organiser une démonstration » et nous vous revenons sous 48h ouvrées pour caler un créneau.",
+  },
+  {
+    q: "COALA est-elle adaptée aux EHPAD ?",
+    a: /* TODO: validate with Connect Link */ "Oui. COALA est déjà déployée dans plusieurs EHPAD. Elle répond aux exigences de traçabilité et d'hygiène (lavage à 40°C et séchage délicat), et s'inscrit dans les démarches de prévention des TMS soignants portées par les médecins coordonnateurs.",
+  },
+  {
+    q: "COALA est-elle adaptée aux services à domicile ?",
+    a: /* TODO: validate with Connect Link */ "Tout à fait. C'est même le contexte pour lequel elle a d'abord été conçue. Légère (+280g), elle s'intègre facilement dans le sac de l'auxiliaire. La formation peut se faire en visio ou lors d'une réunion d'équipe.",
+  },
+  {
+    q: "Peut-on former une équipe ?",
+    a: "Oui. La formation devient utile à partir de 5 professionnels équipés. Elle est animée par un ergonome ou un ergothérapeute du réseau COALA, et le support de formation est transmis à l'équipe.",
+  },
+  {
+    q: "Existe-t-il des tarifs pour commandes groupées ?",
+    a: /* TODO: validate with Connect Link */ "Oui, des tarifs dégressifs sont disponibles à partir de 10 unités. Livraison groupée sur site, référent dédié, et accompagnement sur la durée pour les structures à partir de 50 blouses. Demandez un devis personnalisé.",
+  },
+  {
+    q: "Peut-on devenir revendeur ?",
+    a: /* TODO: validate with Connect Link */ "Connect Link sélectionne des partenaires revendeurs dans les secteurs de la santé, du matériel médical et de l'industrie textile. Contactez-nous via le formulaire partenariat pour présenter votre structure et discuter des modalités.",
+  },
+];
+
 function FaqPros() {
-  const t = useCopy(TEAMS).faq;
   const [openIdx, setOpenIdx] = useState<number | null>(null);
   const toggle = (i: number) => setOpenIdx((prev) => (prev === i ? null : i));
 
@@ -393,17 +502,17 @@ function FaqPros() {
       <div className="c-container">
         <div className="je-faq-grid">
           <div className="c-reveal je-faq-header">
-            <p className="c-eyebrow"><span className="c-dot" />{t.eyebrow}</p>
+            <p className="c-eyebrow"><span className="c-dot" />Questions des professionnels</p>
             <h2 className="c-h1" style={{ marginTop: 16 }}>
-              {t.title}
+              Ce que nous demandent<br />les <em>équipes terrain</em>.
             </h2>
-            <Link page="faq" className="c-btn c-btn--ghost" style={{ marginTop: "24px" }}>
-              {t.cta} <ArrowIcon className="c-arr" />
+            <Link to="/faq" className="c-btn c-btn--ghost" style={{ marginTop: "24px" }}>
+              Voir toutes les questions <ArrowIcon className="c-arr" />
             </Link>
           </div>
 
           <div className="je-faq-list c-reveal" style={{ transitionDelay: "100ms" }}>
-            {t.items.map((item, i) => {
+            {FAQ_PROS.map((item, i) => {
               const isOpen = openIdx === i;
               const btnId = `je-faq-btn-${i}`;
               const panelId = `je-faq-panel-${i}`;
@@ -441,24 +550,23 @@ function FaqPros() {
 
 /* 9. Final CTA */
 function FinalCta() {
-  const t = useCopy(TEAMS).finalCta;
   return (
     <section className="je-final-cta">
       <div className="c-container">
         <div className="je-final-cta-inner c-reveal">
-          <p className="c-eyebrow je-final-cta-eyebrow"><span className="c-dot" />{t.eyebrow}</p>
+          <p className="c-eyebrow je-final-cta-eyebrow"><span className="c-dot" />Prêt à équiper vos équipes ?</p>
           <h2 className="c-h1 je-final-cta-title">
-            {t.title}
+            Devis sous 48h,<br />démonstration sur site<br /><em>possible</em>.
           </h2>
           <p className="je-final-cta-sub">
-            {t.sub}
+            Accompagnement personnalisé · Formation incluse · Suivi terrain
           </p>
           <div className="je-final-cta-btns">
-            <Link page="quote" className="c-btn c-btn--accent c-btn--lg">
-              {t.ctaQuote}
+            <Link to="/devis" className="c-btn c-btn--accent c-btn--lg">
+              Demander un devis
             </Link>
-            <Link page="contact" search="?type=demo" className="c-btn je-btn-outline c-btn--lg">
-              {t.ctaDemo}
+            <Link to="/contact?type=demo" className="c-btn je-btn-outline c-btn--lg">
+              Organiser une démonstration
             </Link>
           </div>
         </div>
@@ -468,16 +576,17 @@ function FinalCta() {
 }
 
 /* ── CrossLink ── */
-const CROSSLINK_PAGES = ["product", "faq", "results"] as const;
-
 function CrossLink() {
-  const copy = useCopy(TEAMS).crossLinks;
-  const items = CROSSLINK_PAGES.map((page, i) => ({ ...copy[i], page }));
+  const items = [
+    { eyebrow: "Le produit en détail", title: "Fiche produit complète", to: "/la-blouse-coala" },
+    { eyebrow: "Des questions ?", title: "FAQ complète", to: "/faq" },
+    { eyebrow: "Avis terrain", title: "Lire les témoignages", to: "/preuves-resultats" },
+  ];
   return (
     <section className="fp-crosslink">
       <div className="fp-crosslink-grid">
         {items.map((item, i) => (
-          <Link key={i} page={item.page} className="fp-crosslink-card c-reveal" style={{ transitionDelay: `${i * 60}ms` }}>
+          <Link key={i} to={item.to} className="fp-crosslink-card c-reveal" style={{ transitionDelay: `${i * 60}ms` }}>
             <div>
               <div className="fp-crosslink-eyebrow">{item.eyebrow}</div>
               <div className="fp-crosslink-title">{item.title}</div>
@@ -498,13 +607,14 @@ export default function JEquipeUneEquipe() {
 
   return (
     <div className="coala-page">
-      <Seo page="teams" />
+      <Seo path="/j-equipe-une-equipe" />
 
       <NavBar />
       <main>
         <Hero />
         <Structures />
         <Benefits />
+        <Fundings />
         <Technique />
         <DeployProcess />
         <Partnerships />
