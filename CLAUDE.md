@@ -38,6 +38,7 @@ npm test               # vitest
 - `client/data/faq.ts` : contenu de la FAQ.
 - `client/components/ui/` : seuls les composants réellement utilisés sont gardés (toasts, tooltip). Pour en ajouter un, utiliser shadcn (`components.json`) et ajouter le paquet Radix correspondant.
 - `public/images/` : photos et logo du site. Un `og:image` doit être une URL absolue.
+- `public/3D/index.html` : visionneuse 3D autonome de la blouse (modèle, three.js et polices intégrés au fichier, ~9 Mo), servie sur https://blousecoala.fr/3D/. **Page non référencée** : `noindex` dans la page et en en-tête HTTP (`netlify.toml`), absente du sitemap et de `llms.txt`, aucun lien depuis le site. Ne pas l'ajouter au sitemap ni la lier sans demande.
 
 ## Netlify
 

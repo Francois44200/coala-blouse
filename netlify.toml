@@ -19,3 +19,9 @@
   from = "/*"
   to = "/app.html"
   status = 200
+
+# /3D : visionneuse 3D de la blouse, page non référencée (hors sitemap, aucun lien interne)
+[[headers]]
+  for = "/3D/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
